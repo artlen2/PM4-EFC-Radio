@@ -21,7 +21,7 @@ while (have_posts()) : the_post();
         'member_text',
         'Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.'
     );
-    $member_button = efc_soutenir_field('member_button', 'S’inscrire');
+    $member_button = efc_soutenir_field('member_button', 'S\'inscrire');
     $member_url = efc_soutenir_field('member_url', '#');
     $donate_title = efc_soutenir_field('donate_title', 'Faites un don');
     $donate_badge = efc_soutenir_field('donate_badge', 'Chaque geste compte');
@@ -35,13 +35,13 @@ while (have_posts()) : the_post();
 <!--  -->
 
 <main class="overflow-x-clip bg-violet font-sans text-black">
-    <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
+    <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-violet md:h-24"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
     </svg>
 <!-- texture papier en arriere -->
-    <section class="relative isolate overflow-hidden bg-white" aria-labelledby="member-title">
+    <section class="relative isolate overflow-hidden bg-violet" aria-labelledby="member-title">
         <img src="<?php echo esc_url($asset . 'overlay-texturepapier.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-0 size-full object-cover opacity-40">
         <img src="<?php echo esc_url($asset . 'Star2.png'); ?>" alt="" aria-hidden="true"
@@ -91,7 +91,7 @@ while (have_posts()) : the_post();
 
         <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 pt-5 md:min-h-[42rem] md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] md:gap-10 lg:gap-16">
             <div class="relative flex flex-col items-start md:min-h-[42rem]">
-                <span class="inline-flex rounded-full bg-yellow px-4 py-1.5 text-xs font-black uppercase text-white shadow-sm sm:text-sm">
+                <span class="inline-flex rounded-full bg-purple px-4 py-1.5 text-xs font-black uppercase text-white shadow-sm sm:text-sm">
                     <?php echo esc_html($donate_badge); ?>
                 </span>
                 <h2 id="donate-title" class="relative z-10 mt-4 max-w-xl font-title text-4xl font-black uppercase leading-none text-white drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">
@@ -104,13 +104,13 @@ while (have_posts()) : the_post();
                     class="pointer-events-none relative mt-6 block h-auto w-full max-w-[34rem] self-center md:absolute md:bottom-0 md:left-0 md:z-0 md:mt-0 md:w-[min(58vw,46rem)] md:max-w-none md:self-start">
             </div>
 
-            <div class="relative z-10 mx-auto w-full max-w-xl">
+            <div class="relative z-10 mx-auto w-full max-w-xl md:ml-auto md:mr-0">
                 <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
                     class="pointer-events-none absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
                 <div class="btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
                     <?php if ($donate_form_shortcode !== '') : ?>
                         <div class="mb-5">
-                            <span class="inline-flex rounded-full bg-yellow px-6 py-2 text-sm font-black uppercase text-white shadow-sm sm:px-7 sm:py-2.5 sm:text-base">
+                            <span class="inline-flex rounded-full bg-purple px-6 py-2 text-sm font-black uppercase text-white shadow-sm sm:px-7 sm:py-2.5 sm:text-base">
                                 <?php echo esc_html($donate_badge); ?>
                             </span>
                             <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl"><?php echo esc_html($donate_title); ?></h3>
@@ -123,13 +123,15 @@ while (have_posts()) : the_post();
                         <span class="inline-flex rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white">
                             Formulaire de don
                         </span>
-                        <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl">Le paiement par carte s'en vient !</h3>
+                        <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl">Payer par carte</h3>
                         <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
                             il faut mettre un formulaire de don en pluggin wordpress je crois.
                         </p>
                         <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">
-                            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-violet text-xl text-white" aria-hidden="true">♡</span>
-                            <span>Vos informations de paiement seront traitées de façon sécurisée par le prestataire choisi.</span>
+                            <span class="relative flex size-12 shrink-0 rotate-[-8deg] items-center justify-center rounded-xl border-2 border-purple bg-yellow shadow-[3px_3px_0_#540d6e]" aria-hidden="true">
+                    
+                            </span>
+                            <span>Vos informations de paiement seront traitées de façon sécurisée.</span>
                         </div>
                     <?php endif; ?>
                 </div>

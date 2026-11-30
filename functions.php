@@ -246,7 +246,8 @@ function efc_heure_en_minutes($heure)
     return $heures * 60 + $minutes;
 }
 
-function efc_jour_emission($post_id){
+function efc_jour_emission($post_id)
+{
     $date_texte = get_field('date', $post_id);
 
     if (!is_string($date_texte) || trim($date_texte) === '') {
@@ -263,15 +264,16 @@ function efc_jour_emission($post_id){
     return $jours[(int) $date->format('w')];
 }
 
-function efc_image_en_cours($post_id){
+function efc_image_en_cours($post_id)
+{
     $image = get_field('image', $post_id);
-    if(is_array($image) && !empty($image['url'])){
+    if (is_array($image) && !empty($image['url'])) {
         return $image['url']; //tableau acf
     }
-    if(is_numeric($image)){
+    if (is_numeric($image)) {
         return wp_get_attachment_image_url((int)$image, 'large'); //id d'image
     }
-    if(is_string($image) && $image !== ''){
+    if (is_string($image) && $image !== '') {
         return $image; // si deja une url 
     }
 
@@ -283,7 +285,7 @@ add_action("after_setup_theme", "efc_setup_scripts");
 /* champs pages soutenir */
 function efc_soutenir_admin_fields($post_type, $post)
 {
-    if ($post_type !== 'page' || !$post || $post->post_name !== 'soutenir') {
+    if ($post_type !== 'page' || !$post || get_page_template_slug($post->ID) !== 'templates/template-soutenir.php') {
         return;
     }
 
@@ -317,6 +319,9 @@ function efc_soutenir_admin_fields_html($post)
     echo '<p>Le formulaire de paiement doit provenir du plugin de dons choisi. Ne saisissez jamais de données de carte bancaire dans ce thème.</p>';
     foreach ($fields as $key => $label) {
         $value = get_post_meta($post->ID, '_efc_' . $key, true);
+        if ($key === 'donate_text' && $value === '') {
+            $value = 'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.';
+        }
         echo '<p><label for="efc-' . esc_attr($key) . '" style="display:block;font-weight:600;margin-bottom:4px">' . esc_html($label) . '</label>';
         $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode'], true);
         if ($textarea) {
