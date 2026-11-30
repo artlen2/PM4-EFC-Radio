@@ -356,7 +356,6 @@
 
     <!-- dernieres nouvelles -->
     <section class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] bg-violet bg-cover bg-center">
-<<<<<<< HEAD
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
             <!-- titre et texte -->
             <div class="-rotate-3 mt-3 ">
@@ -376,21 +375,6 @@
             </div>
             <!-- cartes et bouton (colonne de droite) -->
             <div class="w-full min-w-0 max-w-[800px] justify-self-end self-start">
-=======
-        <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 items-start px-4 py-12">
-            <!-- titre et texte -->
-            <div class="-rotate-3 mt-3">
-                <div>
-                    <h2 class="text-orange text-6xl w-110 text-right leading-14 uppercase">Dernières nouvelles</h2>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage2.png'); ?>" alt="img-météo" class="w-60 -mt-35 -translate-x-10 rotate-2">
-                </div>
-                <p class="text-3xl font-light ml-10">Restez branchés sur ce qui fait vibrer La Matanie : 
-                    actualités locales, vie communautaire, culture et sport. 
-                    Toute l'info de chez nous, racontée par votre radio.</p>
-            </div>
-            <!-- cartes et bouton (colonne de droite) -->
-            <div class="min-w-0">
->>>>>>> 85b574f2e47434a859adf2c739bd9ea69edd91a1
                 <!-- trois dernieres nouvelles -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
                     <?php
@@ -418,13 +402,6 @@
                         </a>
                     <?php endforeach; ?>
                 </div>
-<<<<<<< HEAD
-=======
-                <div class="flex mt-8 ml-auto w-[300px]">
-                    <!-- lien vers nouvelles -->
-                    <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_post_type_archive_link('post')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
-                </div>
->>>>>>> 85b574f2e47434a859adf2c739bd9ea69edd91a1
             </div>
         </div>
     </section>
