@@ -344,9 +344,9 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
 
         <!-- Nos Fréquences -->
         <?php if ($nos_frequences_title || $nos_frequences_texte) : ?>
-            <section class="px-6 py-10" aria-labelledby="frequences-title">
+            <section class="px-6 py-10" aria-labelledby="politique-title">
                 <?php if ($nos_frequences_title) : ?>
-                    <h2 id="frequences-title" class="mb-4 font-title font-black uppercase text-yellow">
+                    <h2 id="politique-title" class="mb-4 font-title font-black uppercase text-yellow">
                         <?php echo esc_html($nos_frequences_title); ?>
                     </h2>
                 <?php endif; ?>

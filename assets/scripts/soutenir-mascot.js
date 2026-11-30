@@ -7,6 +7,11 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
     return;
   }
 
+  const noMotion = element.hasAttribute('data-soutenir-no-motion');
+  if (noMotion) {
+    element.classList.remove('donation-float', 'soutenir-star-float');
+  }
+
   element.setAttribute('draggable', 'false');
   element.addEventListener('dragstart', (event) => event.preventDefault());
 
@@ -82,7 +87,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
     const { moved, floats } = dragState;
     dragState = null;
     suppressNextClick = event.type === 'pointerup' && moved;
-    if (moved && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (moved && !noMotion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       element.classList.add('is-falling');
     }
     element.classList.remove('is-dragging');
@@ -97,7 +102,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       }, 500);
     }
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (noMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       restoreFloat(floats);
       return;
     }

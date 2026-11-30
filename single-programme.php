@@ -77,16 +77,15 @@ while (have_posts()) :
     $back_url = wp_get_referer() ?: $url_programmation;
 ?>
 
-        <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-black"  viewBox="0 0 1440 100"
-            preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor"
-                d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-        </svg>
- 
+    <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-black" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
+
     <main
         class="programme-single relative isolate overflow-hidden bg-black px-4 pt-10 pb-28 text-white sm:px-6 sm:pt-14 sm:pb-36 lg:px-8 md:pb-44"
-        style="background-image: linear-gradient(rgba(15, 14, 15, 0.94), rgba(15, 14, 15, 0.94)), url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur.png'); ?>')"
-    >
+        style="background-image: linear-gradient(rgba(15, 14, 15, 0.94), rgba(15, 14, 15, 0.94)), url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur.png'); ?>')">
         <div aria-hidden="true" class="pointer-events-none absolute -right-40 top-16 size-96 rounded-full bg-purple/30 blur-3xl"></div>
         <div class="programme-music-notes" aria-hidden="true">
             <span>♪</span>
@@ -95,12 +94,11 @@ while (have_posts()) :
             <span>♩</span>
             <span>♪</span>
         </div>
-              <img
-                class="programme-character"
-                src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>"
-                alt=""
-                aria-hidden="true"
-            >
+        <img
+            class="programme-character"
+            src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>"
+            alt=""
+            aria-hidden="true">
         <div class="relative z-10 mx-auto w-full max-w-screen-2xl">
             <a href="<?php echo esc_url($back_url); ?>"
                 class="mb-10 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 font-bold bg-orange text-white no-underline transition-colors duration-200 btn-border hover:bg-yellow hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
@@ -124,67 +122,67 @@ while (have_posts()) :
                         </div>
                     </header>
 
-                <?php if ($image_id || $image_url) : ?>
+                    <?php if ($image_id || $image_url) : ?>
                         <figure class="relative mx-auto w-full max-w-2xl p-0">
-                     
-                
+
+
                             <div class="relative z-10 overflow-hidden rounded-[1.75rem] border-4 border-violet bg-white/5">
-                        <?php if ($image_id) : ?>
-                            <?php echo wp_get_attachment_image($image_id, 'large', false, [
-                                'alt' => $image_alt,
+                                <?php if ($image_id) : ?>
+                                    <?php echo wp_get_attachment_image($image_id, 'large', false, [
+                                        'alt' => $image_alt,
                                         'class' => 'block h-auto w-full transform-none object-cover object-center',
-                                'loading' => 'eager',
-                            ]); ?>
-                        <?php else : ?>
-                            <img src="<?php echo esc_url($image_url); ?>"
-                                alt="<?php echo esc_attr($image_alt); ?>"
+                                        'loading' => 'eager',
+                                    ]); ?>
+                                <?php else : ?>
+                                    <img src="<?php echo esc_url($image_url); ?>"
+                                        alt="<?php echo esc_attr($image_alt); ?>"
                                         class="block h-auto w-full object-cover object-center"
-                                loading="eager">
-                        <?php endif; ?>
+                                        loading="eager">
+                                <?php endif; ?>
                             </div>
-                    </figure>
-                <?php endif; ?>
+                        </figure>
+                    <?php endif; ?>
                 </div>
 
                 <div class="programme-details relative mt-12">
                     <div class="grid gap-4 sm:grid-cols-2">
-                    <?php if ($date || $time_start || $time_end) : ?>
-                        <section class="btn-border rounded-3xl bg-orange p-6 text-purple sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300" aria-labelledby="programme-schedule">
-                            <p class="mb-3 text-sm font-extrabold uppercase tracking-[0.18em]">Le rendez-vous</p>
-                            <h2 id="programme-schedule" class="font-title text-3xl font-black uppercase sm:text-4xl">
-                                <?php echo $date ? esc_html($date) : 'Horaire'; ?>
-                            </h2>
-                            <?php if ($time_start || $time_end) : ?>
-                                <p class="mt-2 text-xl font-bold">
-                                    <?php if ($time_start) : ?><?php echo esc_html($time_start); ?><?php endif; ?>
-                                    <?php if ($time_start && $time_end) : ?>–<?php endif; ?>
-                                    <?php if ($time_end) : ?><?php echo esc_html($time_end); ?><?php endif; ?>
-                                </p>
-                            <?php endif; ?>
-                        </section>
-                    <?php endif; ?>
+                        <?php if ($date || $time_start || $time_end) : ?>
+                            <section class="btn-border rounded-3xl bg-orange p-6 text-purple sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300" aria-labelledby="programme-schedule">
+                                <p class="mb-3 text-sm font-extrabold uppercase tracking-[0.18em]">Le rendez-vous</p>
+                                <h2 id="programme-schedule" class="font-title text-3xl font-black uppercase sm:text-4xl">
+                                    <?php echo $date ? esc_html($date) : 'Horaire'; ?>
+                                </h2>
+                                <?php if ($time_start || $time_end) : ?>
+                                    <p class="mt-2 text-xl font-bold">
+                                        <?php if ($time_start) : ?><?php echo esc_html($time_start); ?><?php endif; ?>
+                                        <?php if ($time_start && $time_end) : ?>–<?php endif; ?>
+                                        <?php if ($time_end) : ?><?php echo esc_html($time_end); ?><?php endif; ?>
+                                    </p>
+                                <?php endif; ?>
+                            </section>
+                        <?php endif; ?>
 
 
-                    <!-- partie pour les animateurs qui font l'émission -->
-                    <?php if ($animateurs) : ?>
-                        <section class="rounded-3xl bg-purple p-6 sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300 btn-border" aria-labelledby="programme-hosts">
-                           
-                            <h2 id="programme-hosts" class="font-title text-3xl font-black uppercase sm:text-4xl">Animateurs</h2>
-                            <ul class="mt-4 flex flex-wrap gap-2">
-                                <?php foreach ($animateurs as $animator) : ?>
-                                    <?php
-                                    $animator_name = $animator instanceof WP_Post && function_exists('get_field')
-                                        ? get_field('prenom_nom', $animator->ID)
-                                        : '';
-                                    $animator_name = $animator_name ?: ($animator instanceof WP_Post ? get_the_title($animator) : $animator);
-                                    ?>
-                                    <li class="rounded-full bg-violet px-4 py-2 font-bold text-beige hover:bg-black hover:text-beige transition-colors duration-300">
-                                        <?php echo esc_html($animator_name); ?>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        </section>
-                    <?php endif; ?>
+                        <!-- partie pour les animateurs qui font l'émission -->
+                        <?php if ($animateurs) : ?>
+                            <section class="rounded-3xl bg-purple p-6 sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300 btn-border" aria-labelledby="programme-hosts">
+
+                                <h2 id="programme-hosts" class="font-title text-3xl font-black uppercase sm:text-4xl">Animateurs</h2>
+                                <ul class="mt-4 flex flex-wrap gap-2">
+                                    <?php foreach ($animateurs as $animator) : ?>
+                                        <?php
+                                        $animator_name = $animator instanceof WP_Post && function_exists('get_field')
+                                            ? get_field('prenom_nom', $animator->ID)
+                                            : '';
+                                        $animator_name = $animator_name ?: ($animator instanceof WP_Post ? get_the_title($animator) : $animator);
+                                        ?>
+                                        <li class="rounded-full bg-violet px-4 py-2 font-bold text-beige hover:bg-black hover:text-beige transition-colors duration-300">
+                                            <?php echo esc_html($animator_name); ?>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </section>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -195,10 +193,10 @@ while (have_posts()) :
 
 <?php endwhile; ?>
 
-    <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-black md:h-24 bg-transparent"  viewBox="0 0 1440 100"
-            preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor"
-                d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-        </svg>
+<svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-black md:h-24 bg-transparent" viewBox="0 0 1440 100"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <?php get_footer(); ?>

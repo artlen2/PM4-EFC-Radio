@@ -60,9 +60,9 @@ while (have_posts()) : the_post();
 
         <div class="container relative mx-auto grid min-h-[32rem] items-center gap-5 px-6 py-16 md:min-h-[40rem] md:grid-cols-[minmax(0,1fr)_20rem] md:gap-10 md:px-10 md:py-24">
             <img src="<?php echo esc_url($asset . 'micro.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-                class="soutenir-draggable absolute left-2 top-5 z-10 w-20 md:-left-8 md:top-1/2 md:w-48 md:-translate-y-1/2 lg:-left-46 lg:w-118">
+                class="soutenir-draggable absolute left-2 top-5 z-10 w-24 md:-left-10 md:top-1/2 md:w-56 md:-translate-y-1/2 lg:-left-56 lg:w-128">
 
-            <div class="relative z-10 pt-24 md:py-4 md:pl-40 lg:pl-48">
+            <div class="relative z-10 pt-28 md:py-4 md:pl-48 lg:pl-72">
                 <div class="flex flex-wrap items-center gap-4">
                     <h1 id="member-title" class="font-title text-4xl font-black uppercase text-orange sm:text-5xl md:text-6xl">
                         <?php echo esc_html($member_title); ?>
@@ -125,7 +125,7 @@ while (have_posts()) : the_post();
 
             <article class="relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
                 <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
-                    data-soutenir-draggable class="soutenir-draggable absolute inset-0 size-full object-fill">
+                    data-soutenir-draggable data-soutenir-no-motion class="soutenir-draggable absolute inset-0 size-full object-fill">
                 <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
                     class="soutenir-draggable donation-float donation-float-delayed absolute -right-4 -top-6 z-10 w-12 sm:w-16">
                 <div class="relative z-10">
@@ -144,33 +144,67 @@ while (have_posts()) : the_post();
         </div>
     </section>
 
+<<<<<<< HEAD
     <section class="donation-scene relative isolate left-1/2 z-10 w-screen -translate-x-1/2 overflow-hidden bg-orange px-5 py-16 text-black sm:px-8 md:py-20" aria-labelledby="donate-title">
+=======
+    <section class="donation-scene relative isolate left-1/2 z-10 w-screen -translate-x-1/2 overflow-hidden bg-orange px-4 py-14 text-black sm:px-6 sm:py-16 lg:px-8 lg:py-20" aria-labelledby="donate-title">
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
+        <svg class="pointer-events-none absolute inset-0 z-0 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <pattern id="donation-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M.5 .5H23.5 M.5 .5V23.5" fill="none" stroke="#fff" stroke-opacity=".1" stroke-linecap="butt" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#donation-grid)" />
+        </svg>
+<<<<<<< HEAD
+        <img src="<?php echo esc_url($asset . 'vecteur2.png'); ?>" alt="" aria-hidden="true"
+            class="pointer-events-none absolute left-0 top-[52%] z-0 h-auto w-full max-w-none object-contain">
+=======
+        <div aria-hidden="true"
+            class="pointer-events-none absolute left-[10%] top-[52%] z-0 aspect-[1920/395] w-[80%] bg-[#fff2c7]"
+            style="-webkit-mask-image: url('<?php echo esc_url($asset . 'vecteur2.png'); ?>'); mask-image: url('<?php echo esc_url($asset . 'vecteur2.png'); ?>'); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; transform: rotate(-5deg) scale(1.02);">
+        </div>
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
         <svg class="pointer-events-none absolute inset-x-0 top-0 h-9 w-full text-violet sm:h-12" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 0 H1440 V45 Q1380 100 1320 45 T1200 45 T1080 45 T960 45 T840 45 T720 45 T600 45 T480 45 T360 45 T240 45 T120 45 T0 45 Z" />
         </svg>
         <div class="donation-spark donation-spark-one" aria-hidden="true"></div>
         <div class="donation-spark donation-spark-two" aria-hidden="true"></div>
         <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float absolute left-[4%] top-20 z-0 w-16 sm:left-[7%] sm:w-20">
+<<<<<<< HEAD
+            class="soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
+        <svg data-soutenir-draggable class="soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
+=======
+            class="soutenir-draggable donation-float absolute left-[4%] top-16 z-[5] w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
+        <svg data-soutenir-draggable class="soutenir-draggable donation-float absolute left-[1%] top-36 z-[5] w-14 sm:left-[2%] sm:top-40 sm:w-20"
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
+            viewBox="0 0 100 100" aria-hidden="true">
+            <path fill="#ffd43b" d="M50 0 59 35 88 12 68 42 100 50 68 58 88 88 58 68 50 100 42 68 12 88 32 58 0 50 32 42 12 12 42 35Z" />
+        </svg>
         <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-10 sm:right-[8%] sm:w-14">
+<<<<<<< HEAD
+            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
+=======
+            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-[5] w-16 sm:right-[8%] sm:w-20">
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
 
-        <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 pt-5 md:min-h-[42rem] md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] md:gap-10 lg:gap-16">
-            <div class="relative flex flex-col items-start md:min-h-[42rem]">
-                <span class="inline-flex rounded-full bg-purple px-4 py-1.5 text-xs font-black uppercase text-white shadow-sm sm:text-sm">
+        <div class="relative mx-auto grid w-full max-w-7xl items-center gap-10 pt-5 sm:gap-12 lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] lg:gap-16">
+            <div class="relative flex flex-col items-start lg:min-h-[42rem]">
+                <span class="relative z-10 inline-flex rounded-full bg-purple px-4 py-1.5 text-xs font-black uppercase text-white shadow-sm sm:text-sm">
                     <?php echo esc_html($donate_badge); ?>
                 </span>
                 <h2 id="donate-title" class="relative z-10 mt-4 max-w-xl font-title text-4xl font-black uppercase leading-none text-white drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">
                     <?php echo esc_html($donate_title); ?>
                 </h2>
-                <p class="relative z-10 mt-4 max-w-lg text-base font-semibold leading-relaxed text-black/80 sm:text-lg md:pb-80">
+                <p class="relative z-10 mt-4 max-w-lg text-base font-semibold leading-relaxed text-black/80 sm:text-lg lg:pb-80">
                     <?php echo esc_html($donate_text); ?>
                 </p>
                 <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
-                    class="pointer-events-none relative mt-6 block h-auto w-full max-w-[34rem] self-center md:hidden">
+                    class="pointer-events-none relative z-[1] mt-6 block h-auto w-full max-w-[24rem] self-center sm:max-w-[30rem] lg:hidden">
             </div>
 
-            <div class="relative z-10 mx-auto w-full max-w-xl md:ml-auto md:mr-0">
+            <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
                 <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
                     class="soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
                 <div class="btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
@@ -202,7 +236,11 @@ while (have_posts()) : the_post();
             </div>
         </div>
         <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
-            class="pointer-events-none absolute bottom-0 left-0 z-0 hidden h-auto w-[min(58vw,46rem)] max-w-none md:block">
+<<<<<<< HEAD
+            class="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-auto w-[min(58vw,46rem)] max-w-none md:block">
+=======
+            class="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-auto w-[min(58vw,46rem)] max-w-none lg:block">
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
 
         <svg class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full text-white sm:h-14" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z" />

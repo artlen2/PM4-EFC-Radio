@@ -52,7 +52,9 @@
                 <!-- titre et boule -->
                 <div class="absolute left-1/2 top-[10%] z-10 aspect-[1440/900] w-[min(77vw,130svh)] -translate-x-1/2 lg:scale-115">
                     <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                    <img class="disco-swing absolute left-[80%] bottom-[20%] w-[17%] max-w-none" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
+                    <button type="button" class="disco-party-trigger absolute left-[80%] bottom-[20%] w-[17%] max-w-none cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
+                        <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
+                    </button>
                 </div>
 
 
@@ -60,7 +62,9 @@
                 <!-- titre et boule -->
                 <div class="absolute left-1/2 top-[10%] z-10 aspect-[1440/900] w-[min(77vw,130svh)] -translate-x-1/2 lg:scale-115">
                     <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                    <img class="disco-swing absolute left-[80%] bottom-[20%] w-[17%] max-w-none" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
+                    <button type="button" class="disco-party-trigger absolute left-[80%] bottom-[20%] w-[17%] max-w-none cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
+                        <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
+                    </button>
                 </div>
 
                 <!-- titre des autres pages -->
