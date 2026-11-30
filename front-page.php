@@ -14,7 +14,7 @@
     $meteo = function_exists('efc_get_meteo') ? efc_get_meteo() : null;
 
     ?>
-    <section class="section-meteo flow-root relative z-0 -mt-16 md:-mt-24 pt-16 md:pt-30" style="background: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>') right top / auto 100% no-repeat var(--color-beige);">
+    <section class="section-meteo flow-root relative z-0 -mt-14 md:-mt-22 pt-14 md:pt-28" style="background: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>') right top / auto 100% no-repeat var(--color-beige);">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 items-start px-4 py-12">
 
             <!-- titre et texte -->
@@ -222,7 +222,7 @@
     </div>
 
     <!-- programation -->
-    <section class="clip-waves relative z-10 -mt-(--wave-h) h-[800px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section class="clip-waves relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
             <h2 class="text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="w-60 -mt-20 translate-y-13 scale-110">
@@ -348,7 +348,10 @@
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-
+        <div class="flex mt-4 ml-auto w-[300px]">
+            <!-- lien vers programation -->
+            <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url( get_permalink( get_page_by_title('Programmation'))); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>                           
+        </div>
     </section>
 
     <?php get_footer(); ?>
