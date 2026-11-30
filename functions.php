@@ -285,7 +285,14 @@ add_action("after_setup_theme", "efc_setup_scripts");
 /* champs pages soutenir */
 function efc_soutenir_admin_fields($post_type, $post)
 {
-    if ($post_type !== 'page' || !$post || get_page_template_slug($post->ID) !== 'templates/template-soutenir.php') {
+    if (
+        $post_type !== 'page' ||
+        !$post ||
+        (
+            $post->post_name !== 'soutenir' &&
+            get_page_template_slug($post->ID) !== 'templates/template-soutenir.php'
+        )
+    ) {
         return;
     }
 
@@ -319,6 +326,11 @@ function efc_soutenir_admin_fields_html($post)
         'partner_text' => 'Partenariat — texte descriptif',
         'partner_button' => 'Partenariat — texte du bouton',
         'partner_url' => 'Partenariat — URL du bouton',
+        'community_badge' => 'Partenariat — étiquette de la carte communautaire',
+        'donate_fallback_badge' => 'Don — étiquette sans formulaire',
+        'donate_fallback_title' => 'Don — titre sans formulaire',
+        'donate_fallback_text' => 'Don — texte sans formulaire',
+        'payment_security_text' => 'Don — message de sécurité du paiement',
     ];
 
     $defaults = [
@@ -327,6 +339,11 @@ function efc_soutenir_admin_fields_html($post)
         'partner_title' => 'Devenir partenaire',
         'partner_text' => 'Faites connaître votre entreprise et appuyez la radio communautaire de la Matanie.',
         'partner_button' => 'En savoir plus',
+        'community_badge' => 'La Matanie',
+        'donate_fallback_badge' => 'Formulaire de don',
+        'donate_fallback_title' => 'Payer par carte',
+        'donate_fallback_text' => 'il faut mettre un formulaire de don en pluggin wordpress je crois.',
+        'payment_security_text' => 'Vos informations de paiement seront traitées de façon sécurisée.',
     ];
 
     echo '<p><strong>Modifiez ici le contenu des sections de la page Soutenir.</strong></p>';
@@ -340,7 +357,7 @@ function efc_soutenir_admin_fields_html($post)
             $value = 'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.';
         }
         echo '<p><label for="efc-' . esc_attr($key) . '" style="display:block;font-weight:600;margin-bottom:4px">' . esc_html($label) . '</label>';
-        $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text'], true);
+        $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text', 'donate_fallback_text', 'payment_security_text'], true);
         if ($textarea) {
             echo '<textarea id="efc-' . esc_attr($key) . '" name="efc_' . esc_attr($key) . '" rows="4" style="width:100%">' . esc_textarea($value) . '</textarea>';
         } else {
@@ -378,8 +395,13 @@ function efc_save_soutenir_fields($post_id)
         'partner_text',
         'partner_button',
         'partner_url',
+        'community_badge',
+        'donate_fallback_badge',
+        'donate_fallback_title',
+        'donate_fallback_text',
+        'payment_security_text',
     ];
-    $text_fields = ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text'];
+    $text_fields = ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text', 'donate_fallback_text', 'payment_security_text'];
     $url_fields = ['member_url', 'partner_url'];
 
     foreach ($keys as $key) {

@@ -30,6 +30,11 @@ while (have_posts()) : the_post();
         'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.'
     );
     $donate_form_shortcode = efc_soutenir_field('donate_form_shortcode', '');
+    $community_badge = efc_soutenir_field('community_badge', 'La Matanie');
+    $donate_fallback_badge = efc_soutenir_field('donate_fallback_badge', 'Formulaire de don');
+    $donate_fallback_title = efc_soutenir_field('donate_fallback_title', 'Payer par carte');
+    $donate_fallback_text = efc_soutenir_field('donate_fallback_text', 'il faut mettre un formulaire de don en pluggin wordpress je crois.');
+    $payment_security_text = efc_soutenir_field('payment_security_text', 'Vos informations de paiement seront traitées de façon sécurisée.');
 ?>
 
 <!--  -->
@@ -81,7 +86,7 @@ while (have_posts()) : the_post();
     <?php
     $partner_page = get_page_by_path('annonceurs');
     $community_title = efc_soutenir_field('community_title', 'Une radio proche de sa communauté');
-    $community_text = efc_soutenir_field('community_text', 'Faites rayonner votre entreprise auprès des gens d’ici en soutenant une radio locale.');
+    $community_text = efc_soutenir_field('community_text', 'Faites rayonner votre entreprise auprès des gens d\'ici en soutenant une radio locale.');
     $partner_title = efc_soutenir_field('partner_title', 'Devenir partenaire');
     $partner_text = efc_soutenir_field('partner_text', 'Faites connaître votre entreprise et appuyez la radio communautaire de la Matanie.');
     $partner_button = efc_soutenir_field('partner_button', 'En savoir plus');
@@ -105,7 +110,7 @@ while (have_posts()) : the_post();
 
         <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
             <article class="btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
-                <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white">La Matanie</span>
+                <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white"><?php echo esc_html($community_badge); ?></span>
                 <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
                 <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
                     <?php echo esc_html($community_text); ?>
@@ -156,7 +161,7 @@ while (have_posts()) : the_post();
                     <?php echo esc_html($donate_text); ?>
                 </p>
                 <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
-                    class="pointer-events-none relative mt-6 block h-auto w-full max-w-[34rem] self-center md:absolute md:bottom-0 md:left-0 md:z-0 md:mt-0 md:w-[min(58vw,46rem)] md:max-w-none md:self-start">
+                    class="pointer-events-none relative mt-6 block h-auto w-full max-w-[34rem] self-center md:hidden">
             </div>
 
             <div class="relative z-10 mx-auto w-full max-w-xl md:ml-auto md:mr-0">
@@ -176,20 +181,22 @@ while (have_posts()) : the_post();
                         </div>
                     <?php else : ?>
                         <span class="inline-flex rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white">
-                            Formulaire de don
+                            <?php echo esc_html($donate_fallback_badge); ?>
                         </span>
-                        <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl">Payer par carte</h3>
+                        <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl"><?php echo esc_html($donate_fallback_title); ?></h3>
                         <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
-                            il faut mettre un formulaire de don en pluggin wordpress je crois.
+                            <?php echo esc_html($donate_fallback_text); ?>
                         </p>
                         <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">           
                             </span>
-                            <span>Vos informations de paiement seront traitées de façon sécurisée.</span>
+                            <span><?php echo esc_html($payment_security_text); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>
             </div>
         </div>
+        <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 z-0 hidden h-auto w-[min(58vw,46rem)] max-w-none md:block">
 
         <svg class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full text-white sm:h-14" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z" />
