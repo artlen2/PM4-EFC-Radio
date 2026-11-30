@@ -4,7 +4,7 @@
     <path fill="currentColor"
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
 </svg>
-<main class="container mx-auto px-4 pb-12 bg-beige">
+<main class="container mx-auto px-4 bg-beige">
     <!-- Météo -->
     <?php
     $meteo_announcement = get_field('meteo-announcement');
