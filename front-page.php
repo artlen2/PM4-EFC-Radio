@@ -296,8 +296,7 @@
 
         ?>
 
-        <?php if ($index_en_cours !== null) : // rien à afficher s'il n'y a pas d'émission ?>
-            <?php
+        <?php if ($index_en_cours !== null) : // rien à afficher s'il n'y a pas d'émission 
             // id de l'émission en cours
             $id_en_cours = $emissions_du_jour[$index_en_cours]['id'];
             // on commence une case avant (max = jamais en dessous de 0)
