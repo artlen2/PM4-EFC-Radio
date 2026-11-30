@@ -85,10 +85,12 @@ $vitrine_categories = [
 
 $vitrine_tabs = ['tous' => 'Tous'] + $vitrine_categories;
 
-$active_vitrine = isset($_GET['vitrine']) ? sanitize_key(wp_unslash($_GET['vitrine'])) : 'tous';
+$active_vitrine = isset($_GET['filtre_vitrine']) ? sanitize_key(wp_unslash($_GET['filtre_vitrine'])) : 'tous';
 if (!isset($vitrine_tabs[$active_vitrine])) {
     $active_vitrine = 'tous';
 }
+
+
 
 $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['benevolat'])) : '';
 ?>
@@ -913,7 +915,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 });
 
                 const url = new URL(window.location.href);
-                url.searchParams.set('vitrine', slug);
+                if (slug === 'tous') {
+                    url.searchParams.delete('filtre_vitrine');
+                } else {
+                    url.searchParams.set('filtre_vitrine', slug);
+                }
                 window.history.replaceState({}, '', url);
             });
         });
