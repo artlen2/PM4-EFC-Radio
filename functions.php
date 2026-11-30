@@ -7,6 +7,10 @@ function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
 
+    /*
+     * NOTE : désactivé, car assets/scripts/carousel.js n'existe pas dans le thème (erreur 404).
+     * Pour le remettre : ajouter le fichier carousel.js, puis sortir le code ci-dessous du commentaire.
+     *
     // Script navigation mobile (toutes les pages)
     wp_enqueue_script(
         'efc-nav',
@@ -15,6 +19,7 @@ function efc_enqueue_scripts()
         wp_get_theme()->get('Version'),
         true // charger en footer
     );
+    */
 
     // filtre pour la page programmation
     if (is_page_template('templates/template-programmation.php')) {
