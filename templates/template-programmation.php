@@ -85,16 +85,32 @@ $vitrine_categories = [
 
 $vitrine_tabs = ['tous' => 'Tous'] + $vitrine_categories;
 
+<<<<<<< HEAD
+$active_vitrine = isset($_GET['vitrine']) ? sanitize_key(wp_unslash($_GET['vitrine'])) : 'tous';
+=======
 $active_vitrine = isset($_GET['filtre_vitrine']) ? sanitize_key(wp_unslash($_GET['filtre_vitrine'])) : 'tous';
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
 if (!isset($vitrine_tabs[$active_vitrine])) {
     $active_vitrine = 'tous';
 }
 
+<<<<<<< HEAD
+$benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['benevolat'])) : '';
+?>
+
+<!-- Vague supérieure jaune -->
+<svg class="hero-wave relative z-10 -mt-px -mb-px block h-16 w-full rotate-180 bg-transparent text-yellow md:h-24"
+    viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
+=======
 
 
 $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['benevolat'])) : '';
 ?>
 
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
 
 <main class="overflow-x-clip bg-beige font-sans text-black">
 
@@ -140,6 +156,9 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     $concours_count = count($concours_actifs);
     ?>
 
+<<<<<<< HEAD
+    <section id="concours" class="relative -mt-16 overflow-hidden bg-beige pt-16 md:-mt-24 md:pt-24">
+=======
     <section id="concours" class="relative -mt-px overflow-hidden bg-beige pt-16 pb-12 md:pt-24 md:pb-20">
 
         <!-- Vague jaunes -->
@@ -149,12 +168,17 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
             <path fill="currentColor"
                 d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
         </svg>
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
 
         <?php if ($concours_bg_url) : ?>
             <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 lg:block" aria-hidden="true">
                 <img src="<?php echo esc_url($concours_bg_url); ?>" alt=""
                     class="h-full w-full object-cover opacity-90"
+<<<<<<< HEAD
+                    style="-webkit-mask-image: linear-gradient(to right, #000 35%, transparent 95%); mask-image: linear-gradient(to right, #000 35%, transparent 95%);">
+=======
                     style="-webkit-mask-image: linear-gradient(to right, #000 28%, transparent 95%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 28%, transparent 95%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); mask-composite: intersect;">
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
             </div>
         <?php endif; ?>
 
@@ -180,7 +204,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php endif; ?>
                 </div>
 
-                <!-- titre -->
+<<<<<<< HEAD
+                <!-- Titre + Éclats violets + Intro + Cartes (0, 1, 2 ou 3) -->
+=======
+                <!-- Titre + Éclats violets + Intro + Cartes -->
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
                 <div class="lg:col-span-8">
                     <div class="relative mb-4 inline-block">
                         <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
@@ -274,11 +302,19 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         </div>
     </section>
 
+<<<<<<< HEAD
+    <!-- Vague Beige -> Violet -->
+    <svg class="-mt-px -mb-px block h-12 w-full bg-violet text-beige md:h-20"
+        viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 0 H1440 V58 Q1380 100 1320 58 T1200 58 T1080 58 T960 58 T840 58 T720 58 T600 58 T480 58 T360 58 T240 58 T120 58 T0 58 Z" />
+=======
     <!-- Vague Beige -> Violet (superposée en bas pour éviter de couper l'image de fond) -->
     <svg class="pointer-events-none relative z-20 -mt-12 -mb-px block h-12 w-full bg-transparent text-violet md:-mt-20 md:h-20"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 42 Q 60 0 120 42 T 240 42 T 360 42 T 480 42 T 600 42 T 720 42 T 840 42 T 960 42 T 1080 42 T 1200 42 T 1320 42 T 1440 42 V100 H0 Z" />
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
     </svg>
 
     <!-- ============================================================
@@ -915,11 +951,15 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 });
 
                 const url = new URL(window.location.href);
+<<<<<<< HEAD
+                url.searchParams.set('vitrine', slug);
+=======
                 if (slug === 'tous') {
                     url.searchParams.delete('filtre_vitrine');
                 } else {
                     url.searchParams.set('filtre_vitrine', slug);
                 }
+>>>>>>> 4c1b7014f6679644bf13b81beb2bc0cc71f29ba4
                 window.history.replaceState({}, '', url);
             });
         });

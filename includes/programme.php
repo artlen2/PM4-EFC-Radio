@@ -190,3 +190,22 @@ function efc_get_current_programme(): ?array
     }
     return $schedule['emissions'][$schedule['current_index']] ?? null;
 }
+
+/**
+ * Retourne le permalien de la page qui utilise un template donné (ex: 'templates/template-soutenir.php').
+ */
+function efc_get_template_page_url(string $template_path, string $fallback = '/'): string
+{
+    $pages = get_pages([
+        'meta_key'    => '_wp_page_template',
+        'meta_value'  => $template_path,
+        'number'      => 1,
+        'post_status' => 'publish',
+    ]);
+
+    if (!empty($pages)) {
+        return get_permalink($pages[0]->ID);
+    }
+
+    return home_url($fallback);
+}
