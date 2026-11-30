@@ -61,20 +61,20 @@ $theme_asset = static function (string $relative_path): string {
     return get_theme_file_uri(implode('/', $parts) . '/' . rawurlencode($file));
 };
 
-// Vos vrais fichiers dans assets/objets/
+// Fichiers dans assets/objets/
 $boombox_url   = $theme_asset('assets/objets/Personnage.png');
 $cassette_url  = $theme_asset('assets/objets/Personnage2.png');
 $star_mascot   = $theme_asset('assets/objets/Personnage3.png');
 $micro_url     = $theme_asset('assets/objets/micro.png');
 $megaphone_url = $theme_asset('assets/objets/megaphone23.png');
 $studio_def    = $theme_asset('assets/objets/photo-équipe.png');
+$star_beige    = $theme_asset('assets/objets/Star.png');
 $star_orange   = $theme_asset('assets/objets/Star2.png');
 $star_yellow   = $theme_asset('assets/objets/Star5.png');
-$ellipse_yel   = $theme_asset('assets/objets/Ellipse8.png');
 $ellipse_purp  = $theme_asset('assets/objets/Ellipse9.png');
 $paper_tex_url = $theme_asset('assets/objets/overlay-texturepapier.png');
 
-// Catégories de la Vitrine locale (slug => texte affiché)
+// Catégories de la Vitrine locale
 $vitrine_categories = [
     'commerces'     => 'Commerces',
     'avis-deces'    => 'Avis de décès',
@@ -83,10 +83,8 @@ $vitrine_categories = [
     'annonces'      => 'Annonces',
 ];
 
-// Onglets = "Tous" (toutes les publications) + les catégories
 $vitrine_tabs = ['tous' => 'Tous'] + $vitrine_categories;
 
-// Onglet ouvert : celui de l'URL (?vitrine=emplois), sinon "Tous"
 $active_vitrine = isset($_GET['vitrine']) ? sanitize_key(wp_unslash($_GET['vitrine'])) : 'tous';
 if (!isset($vitrine_tabs[$active_vitrine])) {
     $active_vitrine = 'tous';
@@ -102,18 +100,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
 </svg>
 
-<?php
-/*
- * Structure de la page (comme les autres templates) :
- *   <main> pleine largeur  ->  des sections pleine largeur (fond de couleur)
- *   et dans chaque section un <div class="container mx-auto px-10 py-12 md:py-16"> pour le contenu.
- * Pas de pb-12 sur <main> : la dernière section a un fond texturé qui doit toucher le footer.
- */
-?>
 <main class="overflow-x-clip bg-beige font-sans text-black">
 
     <!-- ============================================================
-         1. CONCOURS EN COURS (Beige + Boombox + Cartes décalées)
+         1. CONCOURS EN COURS (Beige + Boombox + 0 à 3 cartes adaptatives)
          ============================================================ -->
     <?php
     $concours_bg     = $get_acf('concours_bg_image');
@@ -151,41 +141,48 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
     usort($concours_actifs, static fn($a, $b) => $a['end_ts'] <=> $b['end_ts']);
 
-    $featured_concours = array_slice($concours_actifs, 0, 2);
-    $extra_concours    = array_slice($concours_actifs, 2);
+    $concours_count = count($concours_actifs);
     ?>
 
-    <!-- -mt remonte la section sous la vague (même hauteur que la vague), pt compense -->
     <section id="concours" class="relative -mt-16 overflow-hidden bg-beige pt-16 md:-mt-24 md:pt-24">
 
+        <!-- Photo d'ambiance à gauche (ACF: concours_bg_image) -->
         <?php if ($concours_bg_url) : ?>
-            <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-2/5 lg:block" aria-hidden="true">
+            <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 lg:block" aria-hidden="true">
                 <img src="<?php echo esc_url($concours_bg_url); ?>" alt=""
-                    class="h-full w-full object-cover opacity-85"
-                    style="-webkit-mask-image: linear-gradient(to right, #000 40%, transparent 100%); mask-image: linear-gradient(to right, #000 40%, transparent 100%);">
+                    class="h-full w-full object-cover opacity-90"
+                    style="-webkit-mask-image: linear-gradient(to right, #000 35%, transparent 95%); mask-image: linear-gradient(to right, #000 35%, transparent 95%);">
             </div>
         <?php endif; ?>
+
+        <!-- Lignes pointillées blanches décoratives -->
+        <svg class="pointer-events-none absolute inset-0 h-full w-full text-white/75" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-40 520 C 260 400, 420 120, 820 170 C 1180 215, 1340 60, 1480 120"
+                stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" />
+            <path d="M220 700 C 560 560, 920 680, 1480 440"
+                stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" />
+        </svg>
 
         <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
-                <!-- Mascotte Boombox (Personnage.png) -->
+                <!-- Mascotte Boombox retournée vers la droite -->
                 <div class="flex justify-center lg:col-span-4 lg:justify-start">
                     <?php if ($boombox_url) : ?>
                         <img src="<?php echo esc_url($boombox_url); ?>"
                             alt="Mascotte boombox de la radio"
-                            class="w-56 max-w-full drop-shadow-md sm:w-72 lg:w-80"
+                            class="w-60 max-w-full drop-shadow-md sm:w-72 lg:w-84"
+                            style="transform: scaleX(-1);"
                             loading="eager">
                     <?php endif; ?>
                 </div>
 
-                <!-- Titre + Éclats violets + Intro + Cartes décalées -->
+                <!-- Titre + Éclats violets + Intro + Cartes (0, 1, 2 ou 3) -->
                 <div class="lg:col-span-8">
                     <div class="relative mb-4 inline-block">
                         <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
                             <path d="M24 6L6 2M22 18L2 18M24 30L6 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
                         </svg>
-                        <!-- h2 (le h1 de la page est dans le hero du header) -->
                         <h2 class="block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
                             Concours en cours
                         </h2>
@@ -198,19 +195,24 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         <?php echo esc_html($get_acf('concours_intro', false, 'Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.')); ?>
                     </p>
 
-                    <?php if (!empty($featured_concours)) : ?>
-                        <div class="flex flex-col gap-10">
-                            <?php foreach ($featured_concours as $idx => $item) :
+                    <?php if ($concours_count > 0) : ?>
+                        <div class="flex flex-col gap-12 pb-6">
+                            <?php foreach ($concours_actifs as $idx => $item) :
                                 $c_post    = $item['post'];
                                 $end_dt    = $item['end_dt'];
-                                $offset    = ($idx % 2 === 0) ? 'md:ml-10' : 'md:mr-10';
-                                $excerpt   = wp_trim_words(wp_strip_all_tags(strip_shortcodes($c_post->post_content)), 24, '…');
+                                $excerpt   = wp_trim_words(wp_strip_all_tags(strip_shortcodes($c_post->post_content)), 22, '…');
                                 $ends_soon = $end_dt && ($end_dt->getTimestamp() - $now_ts) <= 7 * DAY_IN_SECONDS;
+
+                                // Pas de décalage s'il n'y a qu'un seul concours ; zig-zag pour 2 ou 3
+                                $offset = '';
+                                if ($concours_count >= 2) {
+                                    $offset = ($idx % 2 === 0) ? 'md:ml-12 md:mr-0' : 'md:ml-0 md:mr-12';
+                                }
                             ?>
-                                <article class="relative rounded-2xl border-2 border-black/10 bg-white p-4 shadow-sm sm:p-5 <?php echo esc_attr($offset); ?>">
+                                <article class="relative rounded-2xl bg-white p-4 shadow-md sm:p-5 <?php echo esc_attr($offset); ?>">
                                     <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                                         <?php if (has_post_thumbnail($c_post->ID)) : ?>
-                                            <div class="h-44 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-40">
+                                            <div class="h-44 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
                                                 <?php echo get_the_post_thumbnail($c_post->ID, 'medium', [
                                                     'class'   => 'h-full w-full object-cover',
                                                     'loading' => 'lazy',
@@ -242,7 +244,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                         </div>
                                     </div>
 
-                                    <div class="mt-3 flex justify-end sm:-mb-8 sm:mt-1">
+                                    <div class="mt-3 flex justify-end sm:-mb-8 sm:mr-2 sm:mt-1">
                                         <a href="<?php echo esc_url(get_permalink($c_post->ID)); ?>"
                                             class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
                                             Voir plus
@@ -252,78 +254,21 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                             <?php endforeach; ?>
                         </div>
                     <?php else : ?>
-                        <div class="rounded-2xl border-2 border-black bg-white p-6">
-                            <p class="text-base font-semibold text-black">
-                                Aucun concours en cours pour le moment. Restez à l’écoute !
+                        <div class="max-w-xl rounded-2xl bg-white p-6 shadow-md sm:p-8">
+                            <span class="mb-3 inline-block rounded-full bg-violet px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                                Bientôt
+                            </span>
+                            <h3 class="mb-2 font-title text-xl font-black uppercase text-black">
+                                Aucun concours en cours pour le moment
+                            </h3>
+                            <p class="text-sm leading-relaxed text-black/80 sm:text-base">
+                                Restez à l’écoute de la Radio Communautaire de La Matanie pour ne pas manquer nos prochains tirages et cadeaux !
                             </p>
                         </div>
                     <?php endif; ?>
                 </div>
 
             </div>
-
-            <!-- Grille supplémentaire si plus de 2 concours actifs -->
-            <?php if (!empty($extra_concours)) : ?>
-                <div class="mt-20 border-t-2 border-black/10 pt-12">
-                    <h3 class="mb-6 font-title text-2xl font-black uppercase text-purple sm:text-3xl">
-                        Autres concours en cours
-                    </h3>
-
-                    <ul class="grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
-                        <?php foreach ($extra_concours as $item) :
-                            $c_post   = $item['post'];
-                            $start_dt = $item['start_dt'];
-                            $end_dt   = $item['end_dt'];
-                            $excerpt  = wp_trim_words(wp_strip_all_tags(strip_shortcodes($c_post->post_content)), 18, '…');
-                        ?>
-                            <li class="min-w-0">
-                                <article class="news-card flex h-full flex-col overflow-hidden rounded-[2rem] border-[3px] border-purple bg-white p-5">
-                                    <?php if (has_post_thumbnail($c_post->ID)) : ?>
-                                        <div class="mb-4 aspect-video overflow-hidden rounded-2xl">
-                                            <?php echo get_the_post_thumbnail($c_post->ID, 'medium_large', [
-                                                'class'   => 'news-card__image h-full w-full object-cover',
-                                                'loading' => 'lazy',
-                                            ]); ?>
-                                        </div>
-                                    <?php endif; ?>
-
-                                    <h4 class="mb-2 font-title text-lg font-black uppercase leading-snug text-orange">
-                                        <?php echo esc_html(get_the_title($c_post->ID)); ?>
-                                    </h4>
-
-                                    <?php if ($excerpt) : ?>
-                                        <p class="mb-4 text-sm leading-relaxed text-black/80">
-                                            <?php echo esc_html($excerpt); ?>
-                                        </p>
-                                    <?php endif; ?>
-
-                                    <?php if ($start_dt || $end_dt) : ?>
-                                        <dl class="mb-5 mt-auto space-y-1.5 border-y border-black/10 py-3 text-xs sm:text-sm">
-                                            <?php if ($start_dt) : ?>
-                                                <div class="flex justify-between gap-2">
-                                                    <dt class="font-bold text-black/65">Début :</dt>
-                                                    <dd class="text-right text-black"><?php echo esc_html(wp_date('j M Y · H \h i', $start_dt->getTimestamp())); ?></dd>
-                                                </div>
-                                            <?php endif; ?>
-                                            <?php if ($end_dt) : ?>
-                                                <div class="flex justify-between gap-2">
-                                                    <dt class="font-bold text-black/65">Expire le :</dt>
-                                                    <dd class="text-right font-bold text-purple"><?php echo esc_html(wp_date('j M Y · H \h i', $end_dt->getTimestamp())); ?></dd>
-                                                </div>
-                                            <?php endif; ?>
-                                        </dl>
-                                    <?php endif; ?>
-
-                                    <a href="<?php echo esc_url(get_permalink($c_post->ID)); ?>"
-                                        class="btn-press mt-auto inline-flex w-fit items-center justify-center rounded-full bg-yellow px-5 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
-                                        Participer →
-                                    </a>
-                                </article>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
         </div>
     </section>
 
@@ -348,7 +293,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     $bingo_regles = $get_acf('bingo_reglements');
     $bingo_pdf    = $get_acf('bingo_reglements_pdf');
     $pdf_url      = is_array($bingo_pdf) ? ($bingo_pdf['url'] ?? '') : $bingo_pdf;
-    $star_beige   = $theme_asset('assets/objets/Star.png');
     ?>
 
     <section id="radio-bingo"
@@ -360,7 +304,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 <?php if ($pub_img_url) : ?>
                     <aside class="hidden w-36 shrink-0 lg:block" aria-label="Commanditaire">
                         <a href="<?php echo esc_url($pub_url ?: '#'); ?>" target="_blank" rel="noopener noreferrer"
-                            class="block overflow-hidden rounded-xl border-2 border-black bg-white shadow-md">
+                            class="block overflow-hidden rounded-xl bg-white shadow-md">
                             <img src="<?php echo esc_url($pub_img_url); ?>" alt="Commanditaire Radio Bingo" class="h-auto w-full object-cover" loading="lazy">
                         </a>
                     </aside>
@@ -370,11 +314,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <h2 class="mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-white sm:text-5xl lg:text-6xl">
                         Radio Bingo
                     </h2>
-                    <p class="mb-10 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg lg:mb-14">
+                    <p class="mb-8 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg lg:mb-10">
                         <?php echo esc_html($get_acf('bingo_intro', false, 'Une partie hebdomadaire en direct sur nos ondes. Vérifiez l’horaire et les règlements avant le tirage !')); ?>
                     </p>
 
-                    <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+                    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
 
                         <!-- Carte Calendrier HORAIRES + micro.png + Star.png -->
                         <div class="relative lg:col-span-5">
@@ -406,32 +350,32 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                             <?php if ($micro_url) : ?>
                                 <img src="<?php echo esc_url($micro_url); ?>" alt=""
-                                    class="pointer-events-none absolute -bottom-7 -left-7 z-20 w-24 sm:-left-10 sm:w-28"
+                                    class="pointer-events-none absolute -bottom-7 -left-7 z-20 w-28 sm:-left-10 sm:w-32"
                                     aria-hidden="true">
                             <?php endif; ?>
                         </div>
 
-                        <!-- Bulle blanche RÈGLEMENTS + Personnage3.png au-dessus (le pt laisse la place à l'étoile) -->
-                        <div class="relative pt-48 lg:col-span-7 lg:pt-56">
+                        <!-- Bulle blanche RÈGLEMENTS + Personnage3.png posée directement sur le bord supérieur -->
+                        <div class="relative mt-24 lg:col-span-7 lg:mt-16">
                             <?php if ($ellipse_purp) : ?>
                                 <img src="<?php echo esc_url($ellipse_purp); ?>" alt=""
-                                    class="pointer-events-none absolute top-4 right-4 z-0 w-32 sm:right-6 sm:w-36"
+                                    class="pointer-events-none absolute -top-24 right-4 z-0 w-32 sm:-top-28 sm:right-6 sm:w-36"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_mascot) : ?>
                                 <img src="<?php echo esc_url($star_mascot); ?>" alt=""
-                                    class="pointer-events-none absolute -top-2 right-10 z-0 w-44 sm:right-14 sm:w-52"
+                                    class="pointer-events-none absolute -top-28 right-10 z-0 w-44 sm:-top-32 sm:right-14 sm:w-52"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_orange) : ?>
                                 <img src="<?php echo esc_url($star_orange); ?>" alt=""
-                                    class="pointer-events-none absolute top-14 -right-6 z-0 hidden w-24 sm:block"
+                                    class="pointer-events-none absolute -top-12 -right-8 z-0 hidden w-24 sm:block"
                                     aria-hidden="true">
                             <?php endif; ?>
 
-                            <div class="relative z-10 rounded-[2rem] border-[3px] border-black bg-white p-6 text-black shadow-[0_6px_0_#0f0e0f] sm:p-8">
+                            <div class="relative z-10 rounded-[2rem] bg-white p-6 text-black shadow-lg sm:p-8">
                                 <span class="mb-3 inline-block rounded-full bg-orange px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                                     En cours
                                 </span>
@@ -458,10 +402,9 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     </a>
                                 <?php endif; ?>
 
-                                <!-- Pointe de bulle BD avec bordure noire -->
-                                <svg class="pointer-events-none absolute right-10 -bottom-5 h-5 w-8" viewBox="0 0 32 20" fill="none" aria-hidden="true">
-                                    <path d="M2 0H30L18 18L2 0Z" fill="#fefdfd" />
-                                    <path d="M2 0L18 18L30 0" stroke="#0f0e0f" stroke-width="3" stroke-linejoin="round" />
+                                <!-- Pointe de bulle blanche (sans bordure noire, fidèle à la maquette) -->
+                                <svg class="pointer-events-none absolute right-10 -bottom-5 h-5 w-8 drop-shadow-sm" viewBox="0 0 32 20" fill="none" aria-hidden="true">
+                                    <path d="M2 0H30L18 18L2 0Z" fill="#ffffff" />
                                 </svg>
                             </div>
                         </div>
@@ -496,9 +439,9 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     ?>
 
     <section id="achat-cartes" class="relative overflow-hidden bg-orange text-white">
-        <div class="relative container mx-auto px-10 py-12 md:py-16">
-            <!-- Cercle décoratif derrière le titre (comme sur communauté.png) -->
-            <div class="pointer-events-none absolute -top-10 left-1/2 hidden h-44 w-44 rounded-full bg-white/15 lg:block" aria-hidden="true"></div>
+        <div class="relative container mx-auto px-10 py-14 md:py-20">
+            <!-- Cercle décoratif derrière le titre -->
+            <div class="pointer-events-none absolute top-6 left-[55%] hidden h-44 w-44 rounded-full bg-white/15 lg:block" aria-hidden="true"></div>
 
             <div class="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
@@ -507,18 +450,18 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <div class="relative w-full max-w-xs">
                         <?php if ($star_yellow) : ?>
                             <img src="<?php echo esc_url($star_yellow); ?>" alt=""
-                                class="pointer-events-none absolute -bottom-8 -left-8 z-0 w-36"
+                                class="pointer-events-none absolute -bottom-10 -left-10 z-0 w-40"
                                 aria-hidden="true">
                         <?php endif; ?>
 
                         <?php if ($megaphone_url) : ?>
                             <img src="<?php echo esc_url($megaphone_url); ?>" alt=""
-                                class="pointer-events-none absolute -top-10 -left-10 z-20 w-32 sm:w-36"
+                                class="pointer-events-none absolute -top-12 -left-12 z-20 w-40 sm:w-48"
                                 aria-hidden="true">
                         <?php endif; ?>
 
                         <?php if ($studio_img_url) : ?>
-                            <figure class="relative z-10 m-0 aspect-square overflow-hidden rounded-3xl border-2 border-black/20 shadow-md">
+                            <figure class="relative z-10 m-0 aspect-square overflow-hidden rounded-3xl shadow-md">
                                 <img src="<?php echo esc_url($studio_img_url); ?>"
                                     alt="Équipe en studio à la Radio Communautaire de La Matanie"
                                     class="h-full w-full object-cover"
@@ -543,7 +486,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         </div>
                     <?php else : ?>
                         <a href="<?php echo esc_url($achat_url ?: '#'); ?>"
-                            class="btn-press inline-flex items-center justify-center rounded-full bg-purple px-10 py-3.5 text-base font-bold leading-none text-white hover:bg-yellow hover:text-black">
+                            class="btn-press inline-flex items-center justify-center rounded-full bg-violet px-10 py-3.5 text-base font-bold leading-none text-white hover:bg-yellow hover:text-black">
                             Acheter
                         </a>
                     <?php endif; ?>
@@ -554,7 +497,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php if ($cassette_url) : ?>
                         <img src="<?php echo esc_url($cassette_url); ?>"
                             alt="Mascotte cassette audio"
-                            class="w-44 max-w-full sm:w-52"
+                            class="w-48 max-w-full sm:w-60"
                             loading="lazy">
                     <?php endif; ?>
                 </div>
@@ -572,7 +515,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
     <!-- ============================================================
          4. VITRINE LOCALE (Fond papier texturé)
-         Onglet "Tous" = toutes les publications, les autres = une catégorie
          ============================================================ -->
     <?php
     $vitrine_posts = get_posts([
@@ -583,7 +525,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         'order'          => 'DESC',
     ]);
 
-    // Chaque publication une seule fois, avec ses catégories (slugs + textes)
     $vitrine_items = [];
     foreach ($vitrine_posts as $v_post) {
         $v_slugs = array_values(array_filter(
@@ -598,7 +539,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         ];
     }
 
-    // Publications de chaque onglet : "tous" = tout, sinon celles de la catégorie
     $vitrine_by_tab = ['tous' => $vitrine_items];
     foreach ($vitrine_categories as $cat_slug => $cat_label) {
         $vitrine_by_tab[$cat_slug] = array_values(array_filter(
@@ -641,7 +581,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 <?php endforeach; ?>
             </div>
 
-            <!-- Panneaux (un par onglet, un seul visible à la fois) -->
+            <!-- Panneaux -->
             <?php foreach ($vitrine_tabs as $slug => $label) :
                 $is_active = ($active_vitrine === $slug);
                 $items     = $vitrine_by_tab[$slug];
@@ -653,7 +593,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php echo $is_active ? '' : 'hidden'; ?>>
 
                     <?php if (!empty($items)) : ?>
-                        <ul class="grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                        <ul class="grid list-none grid-cols-1 items-start gap-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
                             <?php foreach ($items as $item) :
                                 $v_post   = $item['post'];
                                 $v_labels = $item['labels'];
@@ -667,7 +607,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                 $v_contact    = $get_acf('vitrine_contact', $v_post->ID);
                             ?>
                                 <li class="min-w-0">
-                                    <article class="news-card flex h-full flex-col overflow-hidden rounded-[2rem] border-[3px] border-purple bg-white p-6">
+                                    <article class="news-card flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-purple bg-white p-6">
                                         <?php if ($v_img_url) : ?>
                                             <div class="mb-4 aspect-video overflow-hidden rounded-2xl">
                                                 <img src="<?php echo esc_url($v_img_url); ?>"
@@ -677,7 +617,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                             </div>
                                         <?php endif; ?>
 
-                                        <!-- Catégorie(s) de la publication (utile dans l'onglet "Tous") -->
                                         <?php if ($v_labels) : ?>
                                             <div class="mb-2 flex flex-wrap gap-2">
                                                 <?php foreach ($v_labels as $v_label) : ?>
@@ -705,7 +644,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                         <?php endif; ?>
 
                                         <?php if ($v_contact) : ?>
-                                            <p class="mt-auto border-t border-black/10 pt-3 text-xs font-semibold text-black/75 sm:text-sm">
+                                            <p class="mt-2 border-t border-black/10 pt-3 text-xs font-semibold text-black/75 sm:text-sm">
                                                 <?php echo esc_html($v_contact); ?>
                                             </p>
                                         <?php endif; ?>
@@ -737,8 +676,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
     <!-- ============================================================
          5. FORMULAIRE BÉNÉVOLAT
-         (pas de padding en haut : la section est collée sous la Vitrine, même fond)
-         Le formulaire est traité par includes/forms.php
          ============================================================ -->
     <section id="benevolat"
         class="relative bg-[#f8f7f3] bg-[linear-gradient(to_right,rgba(15,14,15,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,14,15,0.04)_1px,transparent_1px)] bg-[size:2.75rem_2.75rem]"
@@ -857,7 +794,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 </main>
 
 <script>
-    // Onglets de la Vitrine locale : affiche le panneau choisi et met l'URL à jour (?vitrine=...)
     document.addEventListener('DOMContentLoaded', () => {
         const tabs = document.querySelectorAll('[data-vitrine-tab]');
         const panels = document.querySelectorAll('[data-vitrine-panel]');

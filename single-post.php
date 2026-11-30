@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Individual news articles — regular WordPress posts.
+ * Individual news articles - regular WordPress posts.
  */
 
 get_header();
