@@ -125,7 +125,7 @@ while (have_posts()) : the_post();
                         </span>
                         <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl">Le paiement par carte s'en vient !</h3>
                         <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
-                            Le formulaire de don apparaîtra ici dès qu'un plugin de paiement sécurisé sera choisi et connecté.
+                            il faut mettre un formulaire de don en pluggin wordpress je crois.
                         </p>
                         <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">
                             <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-violet text-xl text-white" aria-hidden="true">♡</span>
