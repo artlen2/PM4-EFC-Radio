@@ -125,7 +125,7 @@ while (have_posts()) : the_post();
 
             <article class="relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
                 <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
-                    data-soutenir-draggable class="soutenir-draggable absolute inset-0 size-full object-fill">
+                    data-soutenir-draggable data-soutenir-no-motion class="soutenir-draggable absolute inset-0 size-full object-fill">
                 <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
                     class="soutenir-draggable donation-float donation-float-delayed absolute -right-4 -top-6 z-10 w-12 sm:w-16">
                 <div class="relative z-10">
@@ -145,15 +145,29 @@ while (have_posts()) : the_post();
     </section>
 
     <section class="donation-scene relative isolate left-1/2 z-10 w-screen -translate-x-1/2 overflow-hidden bg-orange px-5 py-16 text-black sm:px-8 md:py-20" aria-labelledby="donate-title">
+        <svg class="pointer-events-none absolute inset-0 z-0 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <pattern id="donation-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M.5 .5H23.5 M.5 .5V23.5" fill="none" stroke="#fff" stroke-opacity=".1" stroke-linecap="butt" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#donation-grid)" />
+        </svg>
+        <img src="<?php echo esc_url($asset . 'vecteur2.png'); ?>" alt="" aria-hidden="true"
+            class="pointer-events-none absolute left-0 top-[52%] z-0 h-auto w-full max-w-none object-contain">
         <svg class="pointer-events-none absolute inset-x-0 top-0 h-9 w-full text-violet sm:h-12" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 0 H1440 V45 Q1380 100 1320 45 T1200 45 T1080 45 T960 45 T840 45 T720 45 T600 45 T480 45 T360 45 T240 45 T120 45 T0 45 Z" />
         </svg>
         <div class="donation-spark donation-spark-one" aria-hidden="true"></div>
         <div class="donation-spark donation-spark-two" aria-hidden="true"></div>
         <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float absolute left-[4%] top-20 z-0 w-16 sm:left-[7%] sm:w-20">
+            class="soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
+        <svg data-soutenir-draggable class="soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
+            viewBox="0 0 100 100" aria-hidden="true">
+            <path fill="#ffd43b" d="M50 0 59 35 88 12 68 42 100 50 68 58 88 88 58 68 50 100 42 68 12 88 32 58 0 50 32 42 12 12 42 35Z" />
+        </svg>
         <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-10 sm:right-[8%] sm:w-14">
+            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
 
         <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 pt-5 md:min-h-[42rem] md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] md:gap-10 lg:gap-16">
             <div class="relative flex flex-col items-start md:min-h-[42rem]">
@@ -202,7 +216,7 @@ while (have_posts()) : the_post();
             </div>
         </div>
         <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
-            class="pointer-events-none absolute bottom-0 left-0 z-0 hidden h-auto w-[min(58vw,46rem)] max-w-none md:block">
+            class="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-auto w-[min(58vw,46rem)] max-w-none md:block">
 
         <svg class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full text-white sm:h-14" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z" />
