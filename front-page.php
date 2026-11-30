@@ -305,7 +305,7 @@
             $cartes = array_slice($emissions_du_jour, $depart, 4);
             ?>
 
-            <div class="flex items-end gap-4 overflow-x-auto px-4 pb-4 md:justify-center">
+            <div class="flex items-end gap-4 overflow-x-auto px-4 pb-4 mt-12 md:justify-center-safe md:px-0">
                 <?php foreach ($cartes as $carte) :
                     // vrai si c'est l'émission en cours
                     $est_en_cours = $carte['id'] === $id_en_cours;
@@ -317,18 +317,18 @@
                 ?>
                     <!-- card (plus large si en cours, transparente si passée) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
-                        class="shrink-0 no-underline <?php echo $est_en_cours ? 'w-[85vw] md:w-[520px]' : 'w-[200px]'; ?> <?php echo $est_passee ? 'opacity-40' : ''; ?>">
+                        class="shrink-0 no-underline <?php echo $est_en_cours ? 'w-[550px]' : 'w-[300px]'; ?> <?php echo $est_passee ? 'opacity-40' : ''; ?>">
 
                         <!-- heure (violet si en cours) -->
                         <p class="archivo mb-2 text-3xl <?php echo $est_en_cours ? 'text-violet' : 'text-gray-400'; ?>">
                             <?php echo esc_html($heure); ?>
                         </p>
 
-                        <div class="flex h-[180px] overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
+                        <div class="flex h-[250px] overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
-                                    class="h-full object-cover rounded-[1.5rem] <?php echo $est_en_cours ? 'w-[45%]' : 'w-full'; ?>">
+                                    class="h-full shrink-0 object-cover rounded-[1.5rem] <?php echo $est_en_cours ? ':w-[300px]' : 'w-full'; ?>">
                             <?php endif; ?>
 
                             <!-- infos, seulement pour l'émission en cours -->
@@ -336,9 +336,9 @@
                                 // description, sinon le contenu
                                 $description = get_field('description', $carte['id']) ?: get_post_field('post_content', $carte['id']);
                             ?>
-                                <div class="flex flex-1 flex-col justify-center gap-2 p-5 text-white">
+                                <div class="flex min-w-0 flex-1 flex-col justify-center gap-2 p-4 text-white md:p-5">
                                     <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase">Maintenant</span>
-                                    <h3 class="archivo text-xl uppercase"><?php echo esc_html($carte['titre']); ?></h3>
+                                    <h3 class="archivo text-lg uppercase"><?php echo esc_html($carte['titre']); ?></h3>
                                     <!-- coupe à 25 mots -->
                                     <p class="text-sm"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($description), 25)); ?></p>
                                 </div>
