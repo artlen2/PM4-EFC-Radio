@@ -142,7 +142,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
     <section id="concours" class="relative -mt-px overflow-hidden bg-beige pt-16 pb-12 md:pt-24 md:pb-20">
 
-        <!-- Vague supérieure jaune posée PAR-DESSUS le haut de la section -->
+        <!-- Vague jaunes -->
         <svg class="hero-wave pointer-events-none z-20 block h-16 w-full rotate-180 text-yellow md:h-24"
             style="position: absolute; top: -1px; left: 0; background: transparent;"
             viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
@@ -158,7 +158,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
             </div>
         <?php endif; ?>
 
-        <!-- Lignes pointillées blanches décoratives -->
+        <!-- lignes pointiller -->
         <svg class="pointer-events-none absolute inset-0 h-full w-full text-white/75" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M-40 520 C 260 400, 420 120, 820 170 C 1180 215, 1340 60, 1480 120"
                 stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" />
@@ -169,7 +169,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
-                <!-- Mascotte Boombox retournée vers la droite -->
+                <!-- mascotte -->
                 <div class="flex justify-center lg:col-span-4 lg:justify-start">
                     <?php if ($boombox_url) : ?>
                         <img src="<?php echo esc_url($boombox_url); ?>"
@@ -180,7 +180,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php endif; ?>
                 </div>
 
-                <!-- Titre + Éclats violets + Intro + Cartes -->
+                <!-- titre -->
                 <div class="lg:col-span-8">
                     <div class="relative mb-4 inline-block">
                         <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
@@ -264,7 +264,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                 Aucun concours en cours pour le moment
                             </h3>
                             <p class="text-sm leading-relaxed text-black/80 sm:text-base">
-                                Restez à l’écoute de la Radio Communautaire de La Matanie pour ne pas manquer nos prochains tirages et cadeaux !
+                                Restez à l'écoute de la Radio Communautaire de La Matanie pour ne pas manquer nos prochains tirages et cadeaux !
                             </p>
                         </div>
                     <?php endif; ?>

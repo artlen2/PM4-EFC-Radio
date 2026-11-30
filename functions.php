@@ -449,6 +449,11 @@ remove_action('wp_head', 'wp_shortlink_wp_head');
 // Cacher la version des assets utilisés
 function mytheme_hide_assets_version($src)
 {
+    $disco_party_script_url = get_template_directory_uri() . '/assets/scripts/disco-party.js';
+    if (strpos($src, $disco_party_script_url) === 0) {
+        return $src;
+    }
+
     $parts = explode('?', $src);
     return $parts[0];
 }
