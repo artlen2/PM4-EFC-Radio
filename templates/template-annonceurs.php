@@ -152,6 +152,7 @@ get_header(); ?>
                         </div>
 
                     </article>
+                </article>
 
             </section>
 

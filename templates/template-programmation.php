@@ -3,11 +3,11 @@
 get_header();
 ?>
 
-   <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-yellow md:h-24 bg-transparent"  viewBox="0 0 1440 100"
-            preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor"
-                d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-        </svg>
+<svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-yellow md:h-24 bg-transparent" viewBox="0 0 1440 100"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <main class="container mx-auto px-4 pt-12 bg-beige">
 
@@ -82,12 +82,11 @@ get_header();
                                 class="inline-flex h-12 shrink-0 appearance-none items-center justify-center rounded-full border-2 border-solid border-transparent bg-transparent px-4 font-title font-black uppercase leading-none text-black transition-colors duration-200 hover:border-orange hover:text-orange focus-visible:border-orange focus-visible:text-orange sm:h-14 sm:px-5  aria-pressed:border-orange aria-pressed:text-orange"
                                 type="button"
                                 data-programme-day="<?php echo esc_attr($day_slug); ?>"
-                                aria-pressed="<?php echo $day_slug === 'lundi' ? 'true' : 'false'; ?>"
-                            ><?php echo esc_html($day_label); ?></button>
+                                aria-pressed="<?php echo $day_slug === 'lundi' ? 'true' : 'false'; ?>"><?php echo esc_html($day_label); ?></button>
                         <?php endforeach; ?>
                     </div>
                 </nav>
-            
+
 
                 <div class="grid gap-12 md:gap-16">
                     <?php
@@ -137,13 +136,15 @@ get_header();
                                 }
                                 $timestamp = false;
                                 $date_text = trim((string) $possible_date);
-                                foreach ([
-                                    'Ymd',
-                                    'Y-m-d',
-                                    'd/m/Y',
-                                    'd-m-Y',
-                                    'm/d/Y',
-                                ] as $date_format) {
+                                foreach (
+                                    [
+                                        'Ymd',
+                                        'Y-m-d',
+                                        'd/m/Y',
+                                        'd-m-Y',
+                                        'm/d/Y',
+                                    ] as $date_format
+                                ) {
                                     $parsed_date = DateTimeImmutable::createFromFormat('!' . $date_format, $date_text, wp_timezone());
                                     $errors = DateTimeImmutable::getLastErrors();
                                     if ($parsed_date && (!$errors || ($errors['warning_count'] === 0 && $errors['error_count'] === 0))) {
@@ -185,7 +186,7 @@ get_header();
         </svg>
 
 
-                <!-- formulaire de projet -->
+        <!-- formulaire de projet -->
         <div class="mx-auto grid w-full max-w-7xl items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
             <div class="max-w-md">
                 <h2 class="font-title text-3xl font-black uppercase leading-tight text-yellow sm:text-4xl lg:text-5xl">Tu as un projet?</h2>
@@ -200,7 +201,7 @@ get_header();
                 if ($project_status === 'envoye') :
                 ?>
 
-                <!-- sécurise l'envois / champs de renseignements -->
+                    <!-- sécurise l'envois / champs de renseignements -->
                     <p class="mb-4 rounded-xl bg-green-100 p-3 text-green-900" role="status" aria-live="polite">Merci! Ta proposition a bien été envoyée.</p>
                 <?php elseif ($project_status === 'invalide') : ?>
                     <p class="mb-4 rounded-xl bg-red-100 p-3  text-red-900" role="alert">Vérifie les champs et l'adresse courriel, puis réessaie.</p>
@@ -240,8 +241,9 @@ get_header();
         </div>
 
         <svg class="absolute left-0 top-full h-12 w-full text-violet md:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor" d="M0 0 H1440 V58 Q1380 100 1320 58 T1200 58 T1080 58 T960 58 T840 58 T720 58 T600 58 T480 58 T360 58 T240 58 T120 58 T0 58 Z"/>
+            <path fill="currentColor" d="M0 0 H1440 V58 Q1380 100 1320 58 T1200 58 T1080 58 T960 58 T840 58 T720 58 T600 58 T480 58 T360 58 T240 58 T120 58 T0 58 Z" />
         </svg>
     </section>
+</main>
 
-    <?php get_footer(); ?>
+<?php get_footer(); ?>
