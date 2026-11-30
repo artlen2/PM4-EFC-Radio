@@ -11,17 +11,12 @@ get_header();
 
 <main class="container mx-auto px-4 pt-12 bg-beige">
 
-
-
     <section class="relative left-1/2 w-screen -translate-x-1/2 px-4 py-12">
         <div class="mx-auto max-w-6xl">
             <h2 class="mb-6 block max-w-full break-words font-bold uppercase leading-tight text-orange text-4xl sm:mb-8 sm:text-5xl lg:text-6xl archivo"><?php the_title(); ?></h2>
             <div class="mb-10 max-w-4xl text-base font-light leading-relaxed sm:mb-12 sm:text-lg md:text-xl">
                 <?php the_content(); ?>
             </div>
-
-
-
 
             <?php
             $programmes = new WP_Query([

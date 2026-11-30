@@ -168,7 +168,16 @@ Version: 1.0
   width: 1.15rem;
   aspect-ratio: 1;
   background-color: var(--color-yellow);
-  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 36%);
+  clip-path: polygon(
+    50% 0,
+    62% 36%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 36%
+  );
   pointer-events: none;
   animation: donation-twinkle 2.4s ease-in-out infinite;
 }
@@ -185,7 +194,15 @@ Version: 1.0
   animation-delay: -1.2s;
 }
 
-.donation-form-content :is(input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea) {
+.donation-form-content
+  :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea
+  ) {
   width: 100%;
   min-height: 2.75rem;
   border: 2px solid var(--color-black);
@@ -194,7 +211,15 @@ Version: 1.0
   padding: 0.65rem 0.8rem;
 }
 
-.donation-form-content :is(input[type="submit"], button[type="submit"], .give-btn, .wpforms-submit, .simpay-payment-btn, .woocommerce button.button) {
+.donation-form-content
+  :is(
+    input[type="submit"],
+    button[type="submit"],
+    .give-btn,
+    .wpforms-submit,
+    .simpay-payment-btn,
+    .woocommerce button.button
+  ) {
   min-height: 3.5rem;
   border: 2px solid var(--color-black);
   border-radius: 9999px;
@@ -206,26 +231,53 @@ Version: 1.0
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 6px 0 var(--color-black);
-  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
 }
 
-.donation-form-content :is(input[type="submit"], button[type="submit"], .give-btn, .wpforms-submit, .simpay-payment-btn, .woocommerce button.button):hover {
+.donation-form-content
+  :is(
+    input[type="submit"],
+    button[type="submit"],
+    .give-btn,
+    .wpforms-submit,
+    .simpay-payment-btn,
+    .woocommerce button.button
+  ):hover {
   transform: translateY(6px);
   box-shadow: 0 0 0 var(--color-black);
 }
 
-.donation-form-content :is(input[type="submit"], button[type="submit"], .give-btn, .wpforms-submit, .simpay-payment-btn, .woocommerce button.button):active {
+.donation-form-content
+  :is(
+    input[type="submit"],
+    button[type="submit"],
+    .give-btn,
+    .wpforms-submit,
+    .simpay-payment-btn,
+    .woocommerce button.button
+  ):active {
   transform: translateY(6px);
   box-shadow: 0 0 0 var(--color-black);
 }
 
-.donation-form-content :is(input[type="submit"], button[type="submit"], .give-btn, .wpforms-submit, .simpay-payment-btn, .woocommerce button.button):focus-visible {
+.donation-form-content
+  :is(
+    input[type="submit"],
+    button[type="submit"],
+    .give-btn,
+    .wpforms-submit,
+    .simpay-payment-btn,
+    .woocommerce button.button
+  ):focus-visible {
   outline: 3px solid var(--color-purple);
   outline-offset: 3px;
 }
 
 @keyframes donation-float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(-5deg);
   }
   50% {
@@ -234,7 +286,8 @@ Version: 1.0
 }
 
 @keyframes donation-twinkle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.45;
     transform: scale(0.75) rotate(0);
   }
@@ -889,7 +942,6 @@ main.programme-single {
   }
 }
 
-\images\pape-bg.jpg
 @media (prefers-reduced-motion: reduce) {
   .news-single .news-return__link,
   .news-single .news-return__arrow {

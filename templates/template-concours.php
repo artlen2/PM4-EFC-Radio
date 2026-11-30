@@ -103,7 +103,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 <main class="overflow-x-clip bg-beige font-sans text-black">
 
     <!-- ============================================================
-         1. CONCOURS EN COURS (Beige + Boombox + 0 à 3 cartes adaptatives)
+         1. CONCOURS EN COURS
          ============================================================ -->
     <?php
     $concours_bg     = $get_acf('concours_bg_image');
@@ -155,7 +155,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
             </div>
         <?php endif; ?>
 
-        <!-- Lignes pointillées blanches décoratives -->
+        <!-- Lignes pointillées -->
         <svg class="pointer-events-none absolute inset-0 h-full w-full text-white/75" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="none" aria-hidden="true">
             <path d="M-40 520 C 260 400, 420 120, 820 170 C 1180 215, 1340 60, 1480 120"
                 stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" />
@@ -177,7 +177,6 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php endif; ?>
                 </div>
 
-                <!-- Titre + Éclats violets + Intro + Cartes (0, 1, 2 ou 3) -->
                 <div class="lg:col-span-8">
                     <div class="relative mb-4 inline-block">
                         <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
@@ -514,7 +513,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     </svg>
 
     <!-- ============================================================
-         4. VITRINE LOCALE (Fond papier texturé)
+         4. VITRINE LOCALE (Fond papier texturé — Masonry & Cartes unifiées)
          ============================================================ -->
     <?php
     $vitrine_posts = get_posts([
@@ -524,6 +523,14 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         'orderby'        => 'date',
         'order'          => 'DESC',
     ]);
+
+    $vitrine_badge_styles = [
+        'commerces'     => 'bg-orange text-white',
+        'avis-deces'    => 'bg-black text-white',
+        'anniversaires' => 'bg-yellow text-black',
+        'emplois'       => 'bg-purple text-white',
+        'annonces'      => 'bg-violet text-white',
+    ];
 
     $vitrine_items = [];
     foreach ($vitrine_posts as $v_post) {
@@ -535,7 +542,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         $vitrine_items[] = [
             'post'   => $v_post,
             'slugs'  => $v_slugs,
-            'labels' => array_map(static fn($slug) => $vitrine_categories[$slug], $v_slugs),
+            'badges' => array_map(static fn($slug) => [
+                'slug'  => $slug,
+                'label' => $vitrine_categories[$slug],
+                'class' => $vitrine_badge_styles[$slug] ?? 'bg-purple text-white',
+            ], $v_slugs),
         ];
     }
 
@@ -548,17 +559,45 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     }
     ?>
 
+    <style>
+        .vitrine-masonry {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .vitrine-masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .vitrine-masonry {
+                column-count: 3;
+            }
+        }
+
+        .vitrine-masonry>li {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+
     <section id="vitrine-locale"
         class="relative bg-[#f8f7f3] bg-[linear-gradient(to_right,rgba(15,14,15,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,14,15,0.04)_1px,transparent_1px)] bg-[size:2.75rem_2.75rem]"
         <?php echo $paper_tex_url ? 'style="background-image: url(' . esc_url($paper_tex_url) . '); background-size: cover;"' : ''; ?>>
 
         <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
-            <h2 class="mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-purple sm:text-5xl lg:text-6xl">
-                Vitrine locale
-            </h2>
-            <p class="mb-8 max-w-2xl text-base leading-relaxed text-black/80 sm:text-lg">
-                <?php echo esc_html($get_acf('vitrine_intro', false, 'Commerces d’ici, avis de décès, anniversaires, emplois et petites annonces de La Matanie.')); ?>
-            </p>
+            <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <h2 class="mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-purple sm:text-5xl lg:text-6xl">
+                        Vitrine locale
+                    </h2>
+                    <p class="max-w-2xl text-base leading-relaxed text-black/80 sm:text-lg">
+                        <?php echo esc_html($get_acf('vitrine_intro', false, 'Commerces d’ici, avis de décès, anniversaires, emplois et petites annonces de La Matanie.')); ?>
+                    </p>
+                </div>
+            </div>
 
             <!-- Onglets -->
             <div role="tablist" aria-label="Catégories de la vitrine locale" class="mb-10 flex flex-wrap gap-3">
@@ -572,11 +611,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         aria-controls="panel-<?php echo esc_attr($slug); ?>"
                         aria-selected="<?php echo $is_active ? 'true' : 'false'; ?>"
                         data-vitrine-tab="<?php echo esc_attr($slug); ?>"
-                        class="btn-press cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition-colors <?php echo $is_active ? 'bg-yellow text-black' : 'bg-white text-black hover:bg-yellow'; ?>">
-                        <?php echo esc_html($label); ?>
-                        <?php if ($count > 0) : ?>
-                            <span class="ml-1 text-xs opacity-70">(<?php echo (int) $count; ?>)</span>
-                        <?php endif; ?>
+                        class="btn-press inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors <?php echo $is_active ? 'bg-yellow text-black' : 'bg-white text-black hover:bg-yellow'; ?> <?php echo ($count === 0 && !$is_active) ? 'opacity-65' : ''; ?>">
+                        <span><?php echo esc_html($label); ?></span>
+                        <span class="rounded-full bg-black/10 px-2 py-0.5 text-[11px] font-extrabold leading-none">
+                            <?php echo (int) $count; ?>
+                        </span>
                     </button>
                 <?php endforeach; ?>
             </div>
@@ -593,72 +632,112 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php echo $is_active ? '' : 'hidden'; ?>>
 
                     <?php if (!empty($items)) : ?>
-                        <ul class="grid list-none grid-cols-1 items-start gap-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                        <ul class="vitrine-masonry list-none p-0">
                             <?php foreach ($items as $item) :
                                 $v_post   = $item['post'];
-                                $v_labels = $item['labels'];
+                                $v_badges = $item['badges'];
+                                $v_url    = get_permalink($v_post->ID);
+                                $v_date   = get_the_date('j M Y', $v_post->ID);
 
+                                // Image : ACF vitrine_image sinon Image mise en avant WP
                                 $v_img     = $get_acf('vitrine_image', $v_post->ID);
                                 $v_img_url = is_array($v_img) ? ($v_img['url'] ?? '') : $v_img;
-                                $v_img_alt = is_array($v_img) && !empty($v_img['alt']) ? $v_img['alt'] : get_the_title($v_post->ID);
+                                if (!$v_img_url && has_post_thumbnail($v_post->ID)) {
+                                    $v_img_url = get_the_post_thumbnail_url($v_post->ID, 'medium_large');
+                                }
+                                $v_img_alt = (is_array($v_img) && !empty($v_img['alt'])) ? $v_img['alt'] : get_the_title($v_post->ID);
 
-                                $v_desc       = $get_acf('vitrine_description', $v_post->ID);
+                                // Description : ACF vitrine_description sinon Extrait ou Contenu WP
+                                $v_desc_raw = $get_acf('vitrine_description', $v_post->ID);
+                                if (!$v_desc_raw) {
+                                    $v_desc_raw = $v_post->post_excerpt ?: strip_shortcodes($v_post->post_content);
+                                }
+                                $v_desc = $v_desc_raw ? wp_trim_words(wp_strip_all_tags($v_desc_raw), 24, '…') : '';
+
                                 $v_sous_titre = $get_acf('vitrine_sous_titre', $v_post->ID);
                                 $v_contact    = $get_acf('vitrine_contact', $v_post->ID);
                             ?>
                                 <li class="min-w-0">
-                                    <article class="news-card flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-purple bg-white p-6">
+                                    <article class="group overflow-hidden rounded-3xl border-2 border-black bg-white shadow-[0_5px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1">
                                         <?php if ($v_img_url) : ?>
-                                            <div class="mb-4 aspect-video overflow-hidden rounded-2xl">
+                                            <a href="<?php echo esc_url($v_url); ?>" class="relative block aspect-[16/10] overflow-hidden border-b-2 border-black bg-beige">
                                                 <img src="<?php echo esc_url($v_img_url); ?>"
                                                     alt="<?php echo esc_attr($v_img_alt); ?>"
-                                                    class="news-card__image h-full w-full object-cover"
+                                                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                                                     loading="lazy">
+
+                                                <?php if ($v_badges) : ?>
+                                                    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                                        <?php foreach ($v_badges as $badge) : ?>
+                                                            <span class="inline-block rounded-full border border-black/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-sm <?php echo esc_attr($badge['class']); ?>">
+                                                                <?php echo esc_html($badge['label']); ?>
+                                                            </span>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </a>
+                                        <?php endif; ?>
+
+                                        <div class="p-5 sm:p-6">
+                                            <!-- En-tête (badges si pas d'image + date) -->
+                                            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                                <?php if (!$v_img_url && $v_badges) : ?>
+                                                    <div class="flex flex-wrap gap-1.5">
+                                                        <?php foreach ($v_badges as $badge) : ?>
+                                                            <span class="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider <?php echo esc_attr($badge['class']); ?>">
+                                                                <?php echo esc_html($badge['label']); ?>
+                                                            </span>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                <?php else : ?>
+                                                    <span></span>
+                                                <?php endif; ?>
+
+                                                <time datetime="<?php echo esc_attr(get_the_date('c', $v_post->ID)); ?>"
+                                                    class="text-xs font-semibold text-black/50">
+                                                    <?php echo esc_html($v_date); ?>
+                                                </time>
                                             </div>
-                                        <?php endif; ?>
 
-                                        <?php if ($v_labels) : ?>
-                                            <div class="mb-2 flex flex-wrap gap-2">
-                                                <?php foreach ($v_labels as $v_label) : ?>
-                                                    <span class="inline-block w-fit rounded-full bg-purple px-3 py-1 text-xs font-bold uppercase text-white">
-                                                        <?php echo esc_html($v_label); ?>
-                                                    </span>
-                                                <?php endforeach; ?>
+                                            <h3 class="mb-1.5 font-title text-xl font-black uppercase leading-snug text-black">
+                                                <a href="<?php echo esc_url($v_url); ?>" class="transition-colors hover:text-orange">
+                                                    <?php echo esc_html(get_the_title($v_post->ID)); ?>
+                                                </a>
+                                            </h3>
+
+                                            <?php if ($v_sous_titre) : ?>
+                                                <p class="mb-2.5 text-sm font-bold text-purple">
+                                                    <?php echo esc_html($v_sous_titre); ?>
+                                                </p>
+                                            <?php endif; ?>
+
+                                            <?php if ($v_desc) : ?>
+                                                <p class="mb-4 text-sm leading-relaxed text-black/80">
+                                                    <?php echo esc_html($v_desc); ?>
+                                                </p>
+                                            <?php endif; ?>
+
+                                            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-3.5">
+                                                <?php if ($v_contact) : ?>
+                                                    <p class="text-xs font-semibold text-black/70">
+                                                        <?php echo esc_html($v_contact); ?>
+                                                    </p>
+                                                <?php else : ?>
+                                                    <span></span>
+                                                <?php endif; ?>
+
+                                                <a href="<?php echo esc_url($v_url); ?>"
+                                                    class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-4 py-2 text-xs font-bold leading-none text-black hover:bg-orange hover:text-white">
+                                                    Voir plus →
+                                                </a>
                                             </div>
-                                        <?php endif; ?>
-
-                                        <h3 class="mb-2 font-title text-xl font-black leading-snug text-orange">
-                                            <?php echo esc_html(get_the_title($v_post->ID)); ?>
-                                        </h3>
-
-                                        <?php if ($v_sous_titre) : ?>
-                                            <p class="mb-2 text-sm font-bold text-purple">
-                                                <?php echo esc_html($v_sous_titre); ?>
-                                            </p>
-                                        <?php endif; ?>
-
-                                        <?php if ($v_desc) : ?>
-                                            <p class="mb-4 text-sm leading-relaxed text-black/80 sm:text-base">
-                                                <?php echo esc_html(wp_trim_words(wp_strip_all_tags($v_desc), 22, '…')); ?>
-                                            </p>
-                                        <?php endif; ?>
-
-                                        <?php if ($v_contact) : ?>
-                                            <p class="mt-2 border-t border-black/10 pt-3 text-xs font-semibold text-black/75 sm:text-sm">
-                                                <?php echo esc_html($v_contact); ?>
-                                            </p>
-                                        <?php endif; ?>
-
-                                        <a href="<?php echo esc_url(get_permalink($v_post->ID)); ?>"
-                                            class="btn-press mt-4 inline-flex w-fit items-center justify-center rounded-full bg-yellow px-5 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
-                                            Voir plus →
-                                        </a>
+                                        </div>
                                     </article>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
                     <?php else : ?>
-                        <div class="rounded-[2rem] border-2 border-black bg-white p-8 shadow-[0_6px_0_#0f0e0f]">
+                        <div class="max-w-xl rounded-3xl border-2 border-black bg-white p-8 shadow-[0_5px_0_#0f0e0f]">
                             <p class="text-base font-semibold text-black">
                                 <?php if ($slug === 'tous') : ?>
                                     Aucune publication pour le moment.
