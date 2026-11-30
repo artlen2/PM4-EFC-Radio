@@ -328,7 +328,7 @@
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
-                                    class="h-full shrink-0 object-cover rounded-[1.5rem] <?php echo $est_en_cours ? ':w-[300px]' : 'w-full'; ?>">
+                                    class="h-full shrink-0 object-cover <?php echo $est_en_cours ? ':w-[300px]' : 'w-full'; ?>">
                             <?php endif; ?>
 
                             <!-- infos, seulement pour l'émission en cours -->
