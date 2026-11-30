@@ -313,17 +313,34 @@ function efc_soutenir_admin_fields_html($post)
         'donate_badge' => 'Don — étiquette',
         'donate_text' => 'Don — texte descriptif',
         'donate_form_shortcode' => 'Don — shortcode du formulaire de paiement',
+        'community_title' => 'Partenariat — titre du bloc communautaire',
+        'community_text' => 'Partenariat — texte du bloc communautaire',
+        'partner_title' => 'Partenariat — titre',
+        'partner_text' => 'Partenariat — texte descriptif',
+        'partner_button' => 'Partenariat — texte du bouton',
+        'partner_url' => 'Partenariat — URL du bouton',
+    ];
+
+    $defaults = [
+        'community_title' => 'Une radio proche de sa communauté',
+        'community_text' => 'Faites rayonner votre entreprise auprès des gens d’ici en soutenant une radio locale.',
+        'partner_title' => 'Devenir partenaire',
+        'partner_text' => 'Faites connaître votre entreprise et appuyez la radio communautaire de la Matanie.',
+        'partner_button' => 'En savoir plus',
     ];
 
     echo '<p><strong>Modifiez ici le contenu des sections de la page Soutenir.</strong></p>';
     echo '<p>Le formulaire de paiement doit provenir du plugin de dons choisi. Ne saisissez jamais de données de carte bancaire dans ce thème.</p>';
     foreach ($fields as $key => $label) {
         $value = get_post_meta($post->ID, '_efc_' . $key, true);
+        if ($value === '' && isset($defaults[$key])) {
+            $value = $defaults[$key];
+        }
         if ($key === 'donate_text' && $value === '') {
             $value = 'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.';
         }
         echo '<p><label for="efc-' . esc_attr($key) . '" style="display:block;font-weight:600;margin-bottom:4px">' . esc_html($label) . '</label>';
-        $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode'], true);
+        $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text'], true);
         if ($textarea) {
             echo '<textarea id="efc-' . esc_attr($key) . '" name="efc_' . esc_attr($key) . '" rows="4" style="width:100%">' . esc_textarea($value) . '</textarea>';
         } else {
@@ -355,9 +372,15 @@ function efc_save_soutenir_fields($post_id)
         'donate_badge',
         'donate_text',
         'donate_form_shortcode',
+        'community_title',
+        'community_text',
+        'partner_title',
+        'partner_text',
+        'partner_button',
+        'partner_url',
     ];
-    $text_fields = ['member_text', 'donate_text', 'donate_form_shortcode'];
-    $url_fields = ['member_url'];
+    $text_fields = ['member_text', 'donate_text', 'donate_form_shortcode', 'community_text', 'partner_text'];
+    $url_fields = ['member_url', 'partner_url'];
 
     foreach ($keys as $key) {
         if (!isset($_POST['efc_' . $key])) {
