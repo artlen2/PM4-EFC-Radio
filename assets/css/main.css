@@ -166,21 +166,21 @@ Version: 1.0
   animation: soutenir-star-float 3.8s ease-in-out infinite;
 }
 
-.soutenir-star-bounce {
-  animation: soutenir-star-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
 .soutenir-draggable {
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-drag: none;
+  will-change: translate;
+}
+
+.soutenir-draggable:is(.is-dragging, .is-falling) {
+  animation-play-state: paused !important;
+  z-index: 40 !important;
 }
 
 .soutenir-draggable.is-dragging {
-  animation-play-state: paused !important;
   cursor: grabbing !important;
-  z-index: 40 !important;
 }
 
 .soutenir-star-particle {
@@ -272,18 +272,6 @@ Version: 1.0
   }
 }
 
-@keyframes soutenir-star-bounce {
-  0%, 100% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.16);
-  }
-  65% {
-    transform: scale(0.92);
-  }
-}
-
 @keyframes soutenir-star-burst {
   0% {
     opacity: 0;
@@ -313,8 +301,7 @@ Version: 1.0
 @media (prefers-reduced-motion: reduce) {
   .donation-float,
   .donation-spark,
-  .soutenir-star-float,
-  .soutenir-star-bounce {
+  .soutenir-star-float {
     animation: none;
   }
 }
