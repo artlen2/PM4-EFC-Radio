@@ -7,6 +7,15 @@ function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
 
+    $disco_party_script = get_template_directory() . '/assets/scripts/disco-party.js';
+    wp_enqueue_script(
+        'efc-disco-party',
+        get_template_directory_uri() . '/assets/scripts/disco-party.js',
+        [],
+        filemtime($disco_party_script),
+        true
+    );
+
     /*
      * NOTE : désactivé, car assets/scripts/carousel.js n'existe pas dans le thème (erreur 404).
      * Pour le remettre : ajouter le fichier carousel.js, puis sortir le code ci-dessous du commentaire.
