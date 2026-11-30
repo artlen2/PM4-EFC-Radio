@@ -47,11 +47,14 @@ get_header(); ?>
                         <?php echo esc_html($titre ?: get_the_title()); ?>
                     </h1>
 
+                    <!-- asset décoratif -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
                         alt="texture de point overlay"
-                        class=" w-60 absolute top-250 soutenir-mascot-jump">
+                        class=" w-60 absolute top-280 left-290 data-soutenir-mascot">
 
                     <div class="grid gap-6 md:grid-cols-2 pb-12">
+
+
 
                         <!-- logos -->
                         <?php if ($logo_image_url || $logo_url) : ?>
@@ -114,15 +117,19 @@ get_header(); ?>
 
 
                         <div class="flex flex-col items-center ml-32 md:block">
+                            <!-- asset décoratif -->
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                                 alt="" aria-hidden="true"
                                 class="w-16 self-end z-1  md:w-38 md:absolute md:-top-20 md:right-56">
 
                             <h2 class="text-4xl md:text-6xl text-violet rotate-[-3deg]   ">On jase?</h2>
 
+                            <!-- asset décoratif -->
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                                 alt="main qui tient un téléphone"
                                 class="rotate-[30deg] w-32 mt-6 md:mt-0 md:w-50 md:ml-30 ">
+
+                            <!-- asset décoratif -->
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                                 alt="texture de point overlay"
                                 class="rotate-[30deg] w-110 absolute top-10 mix-blend-overlay brightness-1000 scale-90   ">
