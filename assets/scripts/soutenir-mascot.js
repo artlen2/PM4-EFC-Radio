@@ -47,7 +47,6 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
     };
 
     element.classList.add('is-dragging');
-    event.preventDefault();
     element.setPointerCapture(event.pointerId);
   });
 
@@ -78,9 +77,14 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       return;
     }
 
+
+    // float
     const { moved, floats } = dragState;
     dragState = null;
     suppressNextClick = event.type === 'pointerup' && moved;
+    if (moved && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      element.classList.add('is-falling');
+    }
     element.classList.remove('is-dragging');
 
     if (element.hasPointerCapture(event.pointerId)) {
@@ -94,6 +98,13 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      restoreFloat(floats);
+      return;
+    }
+
+    // si il bouge
+
+    if (!moved) {
       restoreFloat(floats);
       return;
     }
@@ -139,7 +150,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
 
       if (velocity === 0) {
         settleFrame = 0;
-        restoreFloat(floats);
+        restoreFloat(floats, true);
         return;
       }
 
@@ -149,12 +160,15 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
     settleFrame = requestAnimationFrame(fallAndBounce);
   };
 
-  const restoreFloat = (floats) => {
+  const restoreFloat = (floats, startFloating = false) => {
+    element.classList.remove('is-falling');
     if (floats.donation) {
       element.classList.add('donation-float');
     }
     if (floats.star) {
       element.classList.add('soutenir-star-float');
+    } else if (startFloating && !floats.donation) {
+      element.classList.add('donation-float');
     }
   };
 
