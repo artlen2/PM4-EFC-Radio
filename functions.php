@@ -240,11 +240,7 @@ function efc_heure_en_minutes($heure)
 
     return $heures * 60 + $minutes;
 }
-/**
- * Retourne le jour de la semaine d'une émission
- * à partir de son champ "date"
- * Retourne null si la date est vide 
- */
+
 function efc_jour_emission($post_id){
     $date_texte = get_field('date', $post_id);
 
