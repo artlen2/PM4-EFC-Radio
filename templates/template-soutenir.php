@@ -35,13 +35,13 @@ while (have_posts()) : the_post();
 <!--  -->
 
 <main class="overflow-x-clip bg-violet font-sans text-black">
-    <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-violet md:h-24"
+    <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
     </svg>
 <!-- texture papier en arriere -->
-    <section class="relative isolate overflow-hidden bg-violet" aria-labelledby="member-title">
+    <section class="relative isolate overflow-hidden bg-white" aria-labelledby="member-title">
         <img src="<?php echo esc_url($asset . 'overlay-texturepapier.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-0 size-full object-cover opacity-40">
         <img src="<?php echo esc_url($asset . 'Star2.png'); ?>" alt="" aria-hidden="true"
@@ -75,6 +75,61 @@ while (have_posts()) : the_post();
                         class="block w-full object-contain" loading="lazy">
                 </button>
             </div>
+        </div>
+    </section>
+
+    <?php
+    $partner_page = get_page_by_path('annonceurs');
+    $community_title = efc_soutenir_field('community_title', 'Une radio proche de sa communauté');
+    $community_text = efc_soutenir_field('community_text', 'Faites rayonner votre entreprise auprès des gens d’ici en soutenant une radio locale.');
+    $partner_title = efc_soutenir_field('partner_title', 'Devenir partenaire');
+    $partner_text = efc_soutenir_field('partner_text', 'Faites connaître votre entreprise et appuyez la radio communautaire de la Matanie.');
+    $partner_button = efc_soutenir_field('partner_button', 'En savoir plus');
+    $partner_url = efc_soutenir_field('partner_url', $partner_page ? get_permalink($partner_page) : home_url('/annonceurs/'));
+    ?>
+    <svg class="-mb-px block h-12 w-full bg-white text-violet md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
+    </svg>
+    <section class="relative isolate overflow-hidden bg-violet px-5 py-16 sm:px-8 sm:py-20 md:min-h-[38rem] md:py-20" aria-labelledby="partner-cta-title">
+        <!-- les vecteurs/assets de fond -->
+        <svg class="pointer-events-none absolute inset-0 size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
+                fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
+        </svg>
+        <img src="<?php echo esc_url($asset . 'Ellipse9.png'); ?>" alt="" aria-hidden="true"
+            class="donation-float pointer-events-none absolute left-[22%] top-8 w-40 sm:w-56 md:left-[29%] md:top-10 md:w-64">
+        <img src="<?php echo esc_url($asset . 'Ellipse10.png'); ?>" alt="" aria-hidden="true"
+            class="donation-float donation-float-delayed pointer-events-none absolute -right-10 top-8 w-44 sm:right-[4%] sm:top-10 sm:w-56">
+        <img src="<?php echo esc_url($asset . 'Star5.png'); ?>" alt="" aria-hidden="true"
+            class="donation-float pointer-events-none absolute bottom-4 right-[8%] w-28 sm:right-[12%] sm:w-36">
+
+        <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
+            <article class="btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
+                <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white">La Matanie</span>
+                <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
+                <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
+                    <?php echo esc_html($community_text); ?>
+                </p>
+            </article>
+
+            <article class="relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
+                <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 size-full object-fill">
+                <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
+                    class="donation-float donation-float-delayed pointer-events-none absolute -right-4 -top-6 z-10 w-12 sm:w-16">
+                <div class="relative z-10">
+                    <h2 id="partner-cta-title" class="font-title text-3xl font-black uppercase leading-tight text-orange sm:text-4xl">
+                        <?php echo esc_html($partner_title); ?>
+                    </h2>
+                    <p class="mt-4 max-w-sm font-semibold leading-relaxed text-orange sm:text-lg">
+                        <?php echo esc_html($partner_text); ?>
+                    </p>
+                    <a href="<?php echo esc_url($partner_url); ?>"
+                        class="btn-press mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-yellow px-6 py-3 font-title text-lg font-black text-white no-underline">
+                        <?php echo esc_html($partner_button); ?>
+                    </a>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -127,9 +182,7 @@ while (have_posts()) : the_post();
                         <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
                             il faut mettre un formulaire de don en pluggin wordpress je crois.
                         </p>
-                        <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">
-                            <span class="relative flex size-12 shrink-0 rotate-[-8deg] items-center justify-center rounded-xl border-2 border-purple bg-yellow shadow-[3px_3px_0_#540d6e]" aria-hidden="true">
-                    
+                        <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">           
                             </span>
                             <span>Vos informations de paiement seront traitées de façon sécurisée.</span>
                         </div>
