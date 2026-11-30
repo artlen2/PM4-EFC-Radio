@@ -222,7 +222,7 @@
     </div>
 
     <!-- programation -->
-    <section class="clip-waves relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
             <h2 class="text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="w-60 -mt-20 translate-y-13 scale-110">
@@ -305,7 +305,7 @@
             $cartes = array_slice($emissions_du_jour, $depart, 4);
             ?>
 
-            <div class="flex items-end gap-4 overflow-x-auto px-4 pb-4 mt-12 md:justify-center-safe md:px-0">
+            <div class="flex items-end gap-3 overflow-x-auto px-8 pb-4 mt-12 md:justify-center-safe md:px-0 ">
                 <?php foreach ($cartes as $carte) :
                     // vrai si c'est l'émission en cours
                     $est_en_cours = $carte['id'] === $id_en_cours;
@@ -353,5 +353,7 @@
             <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url( get_permalink( get_page_by_title('Programmation'))); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>                           
         </div>
     </section>
-
+    
+    <!-- dernieres nouvelles -->
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) h-[600px] bg-violet bg-cover bg-center"></section>
     <?php get_footer(); ?>
