@@ -42,7 +42,7 @@ get_header(); ?>
             <section class="bg-orange px-4 py-10 ">
 
                 <!-- asset décoratif -->
-                <svg class="pointer-events-none absolute inset-0 top-250 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+                <svg class="pointer-events-none absolute inset-0 top-240 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
                         fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
                 </svg>
@@ -56,7 +56,7 @@ get_header(); ?>
                     <!-- asset décoratif -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
                         alt="asset bonhomme"
-                        class=" w-60 absolute top-280 left-290 data-soutenir-mascot">
+                        class=" w-60 absolute top-280 left-290 donation-float ">
 
                     <!-- asset décoratif -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star.png"
@@ -117,6 +117,13 @@ get_header(); ?>
                 preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor"
                     d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+            </svg>
+
+
+            <!-- asset décoratif -->
+            <svg class="pointer-events-none absolute inset-0 top-450 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
+                    fill="none" stroke="#e0cafe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
             </svg>
 
 
