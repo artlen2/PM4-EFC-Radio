@@ -303,7 +303,7 @@
             $depart = max(0, $index_en_cours - 1);
             // 4 émissions : avant, maintenant, après, après
             $cartes = array_slice($emissions_du_jour, $depart, 4);
-            ?>
+        ?>
 
             <div class="flex items-end gap-3 overflow-x-auto px-8 pb-4 mt-12 md:justify-center-safe md:px-0 ">
                 <?php foreach ($cartes as $carte) :
@@ -350,10 +350,59 @@
         <?php endif; ?>
         <div class="flex mt-4 ml-auto w-[300px]">
             <!-- lien vers programation -->
-            <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url( get_permalink( get_page_by_title('Programmation'))); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>                           
+            <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_permalink(get_page_by_title('Programmation'))); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
         </div>
     </section>
-    
+
     <!-- dernieres nouvelles -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) h-[600px] bg-violet bg-cover bg-center"></section>
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] bg-violet bg-cover bg-center">
+        <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
+            <!-- titre et texte -->
+            <div class="-rotate-3 mt-3 ">
+                <div class="flex items-end gap-3 mb-12">
+
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone23.png'); ?>" alt="img-nouvelles" class="w-80 absolute translate-y-70 -translate-x-60 rotate-2">
+                    <h2 class="text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
+                </div>
+                <p class="text-3xl font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
+                    actualités locales, vie communautaire, culture et sport.
+                    Toute l'info de chez nous, racontée par votre radio.</p>
+                <div class="flex items-center gap-4 mt-8 ml-[35px]">
+                    <!-- lien vers nouvelles -->
+                    <a class="flex shrink-0 w-[250px] items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_post_type_archive_link('post')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/arrow.png'); ?>" alt="flêche" class="w-25 h-auto shrink-0">
+                </div>
+            </div>
+            <!-- cartes et bouton (colonne de droite) -->
+            <div class="w-full min-w-0 max-w-[800px] justify-self-end self-start">
+                <!-- trois dernieres nouvelles -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+                    <?php
+                    $dernieres_nouvelles = get_posts([
+                        'post_type' => 'post',
+                        'numberposts' => 3,
+                        'orderby' => 'date',
+                        'order' => 'DESC',
+                    ]);
+
+                    foreach ($dernieres_nouvelles as $nouvelle) :
+                        $image = get_the_post_thumbnail_url($nouvelle->ID, 'medium');
+                        $titre = get_the_title($nouvelle);
+                        $date = get_the_date('j F Y', $nouvelle);
+                        $lien = get_permalink($nouvelle);
+                    ?>
+                        <a href="<?php echo esc_url($lien); ?>" class="min-w-0 no-underline">
+                            <div class="flex h-[250px] overflow-hidden rounded-[1.5rem] bg-gray-200">
+                                <?php if ($image) : ?>
+                                    <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" class="h-full w-full object-cover">
+                                <?php endif; ?>
+                            </div>
+                            <p class="archivo mb-2 text-white text-sm mt-2"><?php echo esc_html($date); ?></p>
+                            <h3 class="text-lg font-bold uppercase"><?php echo esc_html($titre); ?></h3>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </section>
     <?php get_footer(); ?>
