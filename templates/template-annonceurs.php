@@ -38,16 +38,18 @@ get_header(); ?>
 
 
         <div>
+            <!-- asset décoratif -->
+            <svg class="pointer-events-none absolute inset-0 top-240 z-[0]  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
+                    fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
+            </svg>
 
-            <section class="bg-orange px-4 py-10 ">
 
-                <!-- asset décoratif -->
-                <svg class="pointer-events-none absolute inset-0 top-240 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
-                        fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
-                </svg>
+            <section class="bg-orange px-4 py-10  ">
 
-                <div class="container mx-auto ">
+
+
+                <div class="container mx-auto z-[20]">
 
                     <h1 class="text-4xl md:text-7xl font-bold text-white my-24 text-right rotate-[3deg] relative">
                         <?php echo esc_html($titre ?: get_the_title()); ?>
@@ -147,7 +149,7 @@ get_header(); ?>
                             <!-- asset décoratif -->
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                                 alt="main qui tient un téléphone"
-                                class="rotate-[30deg] w-32 mt-6 md:mt-0 md:w-50 md:ml-30 ">
+                                class="rotate-[30deg] w-32 mt-6  donation-float md:mt-0 md:w-50 md:ml-30 ">
 
                             <!-- asset décoratif -->
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
