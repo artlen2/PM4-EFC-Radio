@@ -43,9 +43,13 @@ get_header(); ?>
 
                 <div class="container mx-auto">
 
-                    <h1 class="text-4xl md:text-7xl font-bold text-white my-24 text-right rotate-[3deg]">
+                    <h1 class="text-4xl md:text-7xl font-bold text-white my-24 text-right rotate-[3deg] relative">
                         <?php echo esc_html($titre ?: get_the_title()); ?>
                     </h1>
+
+                    <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
+                        alt="texture de point overlay"
+                        class=" w-60 absolute top-250 soutenir-mascot-jump">
 
                     <div class="grid gap-6 md:grid-cols-2 pb-12">
 
@@ -114,14 +118,14 @@ get_header(); ?>
                                 alt="" aria-hidden="true"
                                 class="w-16 self-end z-1  md:w-38 md:absolute md:-top-20 md:right-56">
 
-                            <h2 class="text-4xl md:text-6xl text-violet rotate-[-3deg] ">On jase?</h2>
+                            <h2 class="text-4xl md:text-6xl text-violet rotate-[-3deg]   ">On jase?</h2>
 
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                                 alt="main qui tient un téléphone"
                                 class="rotate-[30deg] w-32 mt-6 md:mt-0 md:w-50 md:ml-30 ">
                             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                                 alt="texture de point overlay"
-                                class="rotate-[30deg] w-110 absolute top-0 mix-blend-overlay opacity-75  ">
+                                class="rotate-[30deg] w-110 absolute top-10 mix-blend-overlay brightness-1000 scale-90   ">
 
                         </div>
 
@@ -136,14 +140,14 @@ get_header(); ?>
 
                                 <h2 class="text-5xl text-beige mb-8 mt-24 md:w-100">Équipe des ventes :</h2>
 
-                                <ul class="w-full md:w-100">
-                                    <li class="mb-6 text-beige break-words">COURRIEL :
-                                        <a class="hover:text-yellow ease-in-out duration-200" href="mailto:radiolamatanie@gmail.com">
+                                <ul class="w-full md:w-100 ">
+                                    <li class="mb-8  ">
+                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px]" href="mailto:radiolamatanie@gmail.com">
                                             <?php echo esc_html($courriel); ?></a>
                                     </li>
 
-                                    <li class="mb-6 text-beige">TÉLÉPHONE :
-                                        <a class="hover:text-yellow ease-in-out duration-200" href="tel:+15812327434">
+                                    <li class="mb-6 ">
+                                        <a class=" bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] " href="tel:+15812327434">
                                             <?php echo esc_html($telephone); ?></a>
                                     </li>
                                 </ul>
@@ -163,5 +167,11 @@ get_header(); ?>
 
 
 </main>
+
+<svg class="hero-wave -mt-px -mb-px block h-12 w-full rotate-180 text-beige md:h-16" viewBox="0 20 1440 80"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <?php get_footer(); ?>
