@@ -84,4 +84,7 @@
             <?php endif; ?>
         </section>
 
+        <!-- cache la ligne entre le hero et la vague (toutes les pages) -->
+        <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
+
     </div>
