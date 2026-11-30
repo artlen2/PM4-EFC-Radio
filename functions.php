@@ -317,6 +317,9 @@ function efc_soutenir_admin_fields_html($post)
     echo '<p>Le formulaire de paiement doit provenir du plugin de dons choisi. Ne saisissez jamais de données de carte bancaire dans ce thème.</p>';
     foreach ($fields as $key => $label) {
         $value = get_post_meta($post->ID, '_efc_' . $key, true);
+        if ($key === 'donate_text' && $value === '') {
+            $value = 'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.';
+        }
         echo '<p><label for="efc-' . esc_attr($key) . '" style="display:block;font-weight:600;margin-bottom:4px">' . esc_html($label) . '</label>';
         $textarea = in_array($key, ['member_text', 'donate_text', 'donate_form_shortcode'], true);
         if ($textarea) {
