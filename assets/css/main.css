@@ -104,6 +104,49 @@ Version: 1.0
   }
 }
 
+.disco-party-trigger:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.disco-confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.disco-confetti {
+  position: absolute;
+  top: -1.5rem;
+  left: var(--confetti-left);
+  width: var(--confetti-width);
+  height: var(--confetti-height);
+  border-radius: var(--confetti-radius);
+  background: var(--confetti-color);
+  opacity: 0;
+  animation: disco-confetti-fall var(--confetti-duration) var(--confetti-delay) linear forwards;
+}
+
+@keyframes disco-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -2rem, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-drift), 110vh, 0) rotate(var(--confetti-rotation));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disco-swing {
+    animation: none;
+  }
+}
+
 /* mascotte disque soutenir */
 .soutenir-mascot-jump {
   animation: soutenir-mascot-jump 650ms cubic-bezier(0.2, 0.8, 0.25, 1);
