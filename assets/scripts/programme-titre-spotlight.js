@@ -3,7 +3,7 @@
 
 
 document.querySelectorAll('.programme-titre-spotlight').forEach((title) => {
-  const letters = title.querySelectorAll('.programme-heading__letter');
+  const letters = title.querySelectorAll('.programme-titre-lettre');
   let animationFrame = 0;
 
   title.addEventListener('pointermove', (event) => {

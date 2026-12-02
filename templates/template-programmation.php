@@ -43,9 +43,11 @@ if ($marquee_text === '') {
 <main class="programme-page overflow-x-clip bg-beige text-black">
     <section class="programme-hero relative bg-beige px-4 pt-10 pb-8 sm:px-6 md:pt-14 md:pb-10 lg:px-8">
         <div class="mx-auto max-w-6xl">
-            <!-- chaque lettre peut sauter et le titre change de couleur au hover -->
+            <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
+            <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
+            <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
             <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-orange" aria-label="Programmation">
-                <?php foreach (str_split('Programmation') as $letter) : ?><span class="programme-heading__letter" data-letter-bounce role="button" tabindex="0" aria-label="Faire rebondir la lettre <?php echo esc_attr($letter); ?>"><?php echo esc_html($letter); ?></span><?php endforeach; ?>
+                <?php foreach (str_split('Programmation') as $letter) : ?><span class="programme-titre-lettre" role="button" tabindex="0" aria-label="Faire rebondir la lettre <?php echo esc_attr($letter); ?>"><?php echo esc_html($letter); ?></span><?php endforeach; ?>
             </h1>
             <p class="mt-4 max-w-2xl text-base font-bold text-black/70 sm:text-lg">
                 Lorem ipsum ici

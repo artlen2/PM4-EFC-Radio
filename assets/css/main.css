@@ -697,13 +697,13 @@ main.programme-single {
   padding-bottom: 2rem;
 }
 
-.programme-heading__letter {
+.programme-titre-lettre {
   display: inline-block;
   cursor: pointer;
   transform-origin: center bottom;
 }
 
-.programme-heading.programme-titre-spotlight .programme-heading__letter {
+.programme-heading.programme-titre-spotlight .programme-titre-lettre {
   color: var(--color-orange);
   background-image: radial-gradient(
     circle 5rem at var(--spot-x, -20rem) var(--spot-y, -20rem),
@@ -720,13 +720,13 @@ main.programme-single {
   letter-spacing: -0.035em;
 }
 
-.programme-heading__letter:focus-visible {
+.programme-titre-lettre:focus-visible {
   border-radius: 0.15em;
   outline: 3px solid var(--color-black);
   outline-offset: 3px;
 }
 
-.programme-heading__letter.is-bouncing {
+.programme-titre-lettre.is-bouncing {
   animation: programme-letter-bounce 560ms cubic-bezier(.28,.84,.42,1);
 }
 
@@ -1000,7 +1000,7 @@ body.admin-bar .programme-page .programme-marquee {
   .programme-marquee__track,
   .programme-card { animation: none; }
 
-  .programme-heading__letter.is-bouncing { animation: none; }
+  .programme-titre-lettre.is-bouncing { animation: none; }
 
   .programme-side-art img { transition: none; }
 }
