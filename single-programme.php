@@ -113,7 +113,7 @@ while (have_posts()) :
                             Au programme
                         </p>
                         <h1 class="min-w-0 break-words font-title text-[clamp(2rem,5.5vw,4.5rem)] font-black uppercase leading-[1.05] text-orange [overflow-wrap:anywhere]">
-                            <span class="programme-title">
+                            <span class="programme-titre-spotlight">
                                 <?php echo esc_html($title); ?>
                             </span>
                         </h1>

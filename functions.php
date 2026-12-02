@@ -2,17 +2,40 @@
 
 require_once "includes/post-types.php";
 require_once "includes/meteo.php";
+require_once "includes/programme.php";
+
+if (function_exists('acf_add_local_field_group')) {
+    acf_add_local_field_group([
+        'key' => 'group_programmation_page',
+        'title' => 'Programmation — contenu',
+        'fields' => [[
+            'key' => 'field_programmation_texte_defilant',
+            'label' => 'Texte animé en haut de la programmation',
+            'name' => 'texte_defilant',
+            'type' => 'text',
+            'instructions' => 'Texte affiché dans la bande qui défile au-dessus de la grille.',
+            'default_value' => 'En direct ★ Communautaire ★ Local ★ 100 % libre',
+        ]],
+        'location' => [[[
+            'param' => 'page_template',
+            'operator' => '==',
+            'value' => 'templates/template-programmation.php',
+        ]]],
+        'position' => 'normal',
+        'style' => 'seamless',
+    ]);
+}
 
 function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
 
-    $disco_party_script = get_template_directory() . '/assets/scripts/disco-party.js';
+    $disco_confettis_script = get_template_directory() . '/assets/scripts/disco-confettis.js';
     wp_enqueue_script(
-        'efc-disco-party',
-        get_template_directory_uri() . '/assets/scripts/disco-party.js',
+        'efc-disco-confettis',
+        get_template_directory_uri() . '/assets/scripts/disco-confettis.js',
         [],
-        filemtime($disco_party_script),
+        filemtime($disco_confettis_script),
         true
     );
 
@@ -31,7 +54,7 @@ function efc_enqueue_scripts()
     */
 
     // filtre pour la page programmation
-    if (is_page_template('templates/template-programmation.php')) {
+    if (is_page_template('templates/template-programmation.php') || is_page('programmation')) {
         $programme_filter_script = get_template_directory() . '/assets/scripts/programme-filtre.js';
         wp_enqueue_script(
             'efc-programme-filter',
@@ -40,26 +63,36 @@ function efc_enqueue_scripts()
             filemtime($programme_filter_script),
             true
         );
+
+        $programme_heading_script = get_template_directory() . '/assets/scripts/programme-lettre-sautante.js';
+        wp_enqueue_script(
+            'efc-programme-heading-bounce',
+            get_template_directory_uri() . '/assets/scripts/programme-lettre-sautante.js',
+            [],
+            filemtime($programme_heading_script),
+            true
+        );
+
     }
 
-    if (is_singular('programme')) {
-        $programme_title_script = get_template_directory() . '/assets/scripts/programme-title-spotlight.js';
+    if (is_singular('programme') || is_page_template('templates/template-programmation.php') || is_page('programmation')) {
+        $programme_titre_script = get_template_directory() . '/assets/scripts/programme-titre-spotlight.js';
         wp_enqueue_script(
-            'efc-programme-title-spotlight',
-            get_template_directory_uri() . '/assets/scripts/programme-title-spotlight.js',
+            'efc-programme-titre-spotlight',
+            get_template_directory_uri() . '/assets/scripts/programme-titre-spotlight.js',
             [],
-            filemtime($programme_title_script),
+            filemtime($programme_titre_script),
             true
         );
     }
 
     if (is_page('soutenir') || is_page_template('templates/template-soutenir.php')) {
-        $soutenir_mascot_script = get_template_directory() . '/assets/scripts/soutenir-mascot.js';
+        $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
         wp_enqueue_script(
-            'efc-soutenir-mascot',
-            get_template_directory_uri() . '/assets/scripts/soutenir-mascot.js',
+            'efc-soutenir-mascotte',
+            get_template_directory_uri() . '/assets/scripts/soutenir-mascotte.js',
             [],
-            filemtime($soutenir_mascot_script),
+            filemtime($soutenir_mascotte_script),
             true
         );
     }
@@ -449,8 +482,8 @@ remove_action('wp_head', 'wp_shortlink_wp_head');
 // Cacher la version des assets utilisés
 function mytheme_hide_assets_version($src)
 {
-    $disco_party_script_url = get_template_directory_uri() . '/assets/scripts/disco-party.js';
-    if (strpos($src, $disco_party_script_url) === 0) {
+    $disco_confettis_script_url = get_template_directory_uri() . '/assets/scripts/disco-confettis.js';
+    if (strpos($src, $disco_confettis_script_url) === 0) {
         return $src;
     }
 

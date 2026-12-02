@@ -1,10 +1,14 @@
-let discoShakeAnimation;
 
-document.querySelectorAll('.disco-party-trigger').forEach((button) => {
+// anim confettis sur boule disco ref> https://confetti.js.org/#stars
+
+
+let animationSecousseDisco;
+
+document.querySelectorAll('.disco-confettis-trigger').forEach((button) => {
   button.addEventListener('click', () => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      discoShakeAnimation?.cancel();
-      discoShakeAnimation = button.animate(
+      animationSecousseDisco?.cancel();
+      animationSecousseDisco = button.animate(
         [
           { transform: 'translate3d(0, 0, 0)' },
           { transform: 'translate3d(-1px, 0.5px, 0)' },

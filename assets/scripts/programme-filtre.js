@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
-  const filters = document.querySelectorAll('[data-programme-day]');
-  const cards = document.querySelectorAll('.programme-card');
+  const filters = Array.from(document.querySelectorAll('[data-programme-day]'));
+  const cards = Array.from(document.querySelectorAll('.programme-card'));
   const emptyState = document.querySelector('.programme-empty-state');
 
-  if (!filters.length || !cards.length || !emptyState) {
+  if (!filters.length || !cards.length) {
     return;
   }
 
@@ -49,8 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
     filters.forEach(function (filter) {
       filter.setAttribute('aria-pressed', String(filter.dataset.programmeDay === day));
     });
-    emptyState.hidden = visibleCards > 0;
-    emptyState.style.display = visibleCards > 0 ? 'none' : 'block';
+    if (emptyState) {
+      emptyState.hidden = visibleCards > 0;
+      emptyState.style.display = visibleCards > 0 ? 'none' : 'block';
+    }
   };
 
   filters.forEach(function (filter) {
@@ -59,7 +61,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  filterByDay('lundi');
+  const activeFilter = filters.find(function (filter) {
+    return filter.getAttribute('aria-pressed') === 'true';
+  });
+  filterByDay(activeFilter ? activeFilter.dataset.programmeDay : 'lundi');
 });
 
 // cache et ouvre les cartes en fonctions du jour sélectionné (le filtre)

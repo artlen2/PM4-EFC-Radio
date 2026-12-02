@@ -1,21 +1,29 @@
-document.querySelectorAll('.programme-title').forEach((title) => {
+
+//  spotlight en hover sur les lettres/titre
+
+
+document.querySelectorAll('.programme-titre-spotlight').forEach((title) => {
+  const letters = title.querySelectorAll('.programme-heading__letter');
   let animationFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
 
   title.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') {
       return;
     }
 
-    const bounds = title.getBoundingClientRect();
-    pointerX = event.clientX - bounds.left;
-    pointerY = event.clientY - bounds.top;
-
     if (!animationFrame) {
       animationFrame = window.requestAnimationFrame(() => {
-        title.style.setProperty('--spot-x', `${pointerX}px`);
-        title.style.setProperty('--spot-y', `${pointerY}px`);
+        if (letters.length) {
+          letters.forEach((letter) => {
+            const bounds = letter.getBoundingClientRect();
+            letter.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+            letter.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+          });
+        } else {
+          const bounds = title.getBoundingClientRect();
+          title.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+          title.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+        }
         animationFrame = 0;
       });
     }
@@ -24,8 +32,11 @@ document.querySelectorAll('.programme-title').forEach((title) => {
   title.addEventListener('pointerleave', () => {
     window.cancelAnimationFrame(animationFrame);
     animationFrame = 0;
-    title.style.setProperty('--spot-x', '-20rem');
-    title.style.setProperty('--spot-y', '-20rem');
+    const targets = letters.length ? letters : [title];
+    targets.forEach((target) => {
+      target.style.setProperty('--spot-x', '-20rem');
+      target.style.setProperty('--spot-y', '-20rem');
+    });
   });
 });
 
@@ -89,4 +100,4 @@ document.querySelectorAll('.programme-character').forEach((character) => {
 });
 
 
-// animation de spotlight au hover sur titre, tu le mets pis tu change la couleur comme tu veux
+// Effet de projecteur interactif sur le titre du programme.

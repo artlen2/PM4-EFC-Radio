@@ -64,7 +64,7 @@ $theme_asset = static function (string $relative_path): string {
 // Fichiers dans assets/objets/
 $boombox_url   = $theme_asset('assets/objets/Personnage.png');
 $cassette_url  = $theme_asset('assets/objets/Personnage2.png');
-$star_mascot   = $theme_asset('assets/objets/Personnage3.png');
+$star_mascotte = $theme_asset('assets/objets/Personnage3.png');
 $micro_url     = $theme_asset('assets/objets/micro.png');
 $megaphone_url = $theme_asset('assets/objets/megaphone23.png');
 $studio_def    = $theme_asset('assets/objets/photo-équipe.png');
@@ -365,8 +365,8 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     aria-hidden="true">
                             <?php endif; ?>
 
-                            <?php if ($star_mascot) : ?>
-                                <img src="<?php echo esc_url($star_mascot); ?>" alt=""
+                            <?php if ($star_mascotte) : ?>
+                                <img src="<?php echo esc_url($star_mascotte); ?>" alt=""
                                     class="pointer-events-none absolute -top-28 right-10 z-0 w-44 sm:-top-32 sm:right-14 sm:w-52"
                                     aria-hidden="true">
                             <?php endif; ?>

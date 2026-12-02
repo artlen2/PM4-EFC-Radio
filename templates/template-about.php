@@ -304,17 +304,17 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
     </svg>
 
     <!-- Mission (page title + text). Full-width violet band so it joins the waves above and below -->
-    <?php $mascot_rel = radio_find_asset('assets/objets/Personnage2.png'); ?>
+    <?php $mascotte_rel = radio_find_asset('assets/objets/Personnage2.png'); ?>
     <section class="bg-violet text-white" aria-labelledby="mission-title">
         <div class="container mx-auto px-10 py-12 md:py-16">
 
-            <!-- Title + mascot side by side (the mascot is decorative) -->
+            <!-- Titre et mascotte décorative côte à côte -->
             <div class="flex flex-wrap items-center gap-4">
                 <h1 id="mission-title" class="font-title font-black uppercase text-white">
                     <?php echo esc_html($mission_title ?: get_the_title()); ?>
                 </h1>
-                <?php if ($mascot_rel) : ?>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mascot_rel); ?>"
+                <?php if ($mascotte_rel) : ?>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mascotte_rel); ?>"
                         alt="" aria-hidden="true" class="radio-icon -scale-x-100 -rotate-6">
                 <?php endif; ?>
             </div>

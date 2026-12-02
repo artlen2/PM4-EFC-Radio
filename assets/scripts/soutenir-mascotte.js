@@ -190,16 +190,16 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
   });
 });
 
-document.querySelectorAll('[data-soutenir-mascot]').forEach((button) => {
+document.querySelectorAll('[data-soutenir-mascotte]').forEach((button) => {
   button.addEventListener('click', () => {
-    const mascot = button.querySelector('img');
-    if (!mascot) {
+    const mascotte = button.querySelector('img');
+    if (!mascotte) {
       return;
     }
 
-    mascot.classList.remove('soutenir-mascot-jump');
-    void mascot.offsetWidth;
-    mascot.classList.add('soutenir-mascot-jump');
+    mascotte.classList.remove('soutenir-mascotte-saut');
+    void mascotte.offsetWidth;
+    mascotte.classList.add('soutenir-mascotte-saut');
   });
 });
 
