@@ -109,7 +109,6 @@ while (have_posts()) :
                 <div class="grid items-center gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-14">
                     <header class="relative z-10">
                         <p class="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-yellow">
-                            <span aria-hidden="true" class="size-2 rounded-full bg-orange motion-safe:animate-pulse"></span>
                             Au programme
                         </p>
                         <h1 class="min-w-0 break-words font-title text-[clamp(2rem,5.5vw,4.5rem)] font-black uppercase leading-[1.05] text-orange [overflow-wrap:anywhere]">
