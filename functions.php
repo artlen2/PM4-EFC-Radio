@@ -4,28 +4,6 @@ require_once "includes/post-types.php";
 require_once "includes/meteo.php";
 require_once "includes/programme.php";
 
-if (function_exists('acf_add_local_field_group')) {
-    acf_add_local_field_group([
-        'key' => 'group_programmation_page',
-        'title' => 'Programmation — contenu',
-        'fields' => [[
-            'key' => 'field_programmation_texte_defilant',
-            'label' => 'Texte animé en haut de la programmation',
-            'name' => 'texte_defilant',
-            'type' => 'text',
-            'instructions' => 'Texte affiché dans la bande qui défile au-dessus de la grille.',
-            'default_value' => 'En direct ★ Communautaire ★ Local ★ 100 % libre',
-        ]],
-        'location' => [[[
-            'param' => 'page_template',
-            'operator' => '==',
-            'value' => 'templates/template-programmation.php',
-        ]]],
-        'position' => 'normal',
-        'style' => 'seamless',
-    ]);
-}
-
 function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
