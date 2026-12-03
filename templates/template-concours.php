@@ -74,22 +74,21 @@ $star_yellow   = $theme_asset('assets/objets/Star5.png');
 $ellipse_purp  = $theme_asset('assets/objets/Ellipse9.png');
 $paper_tex_url = $theme_asset('assets/objets/overlay-texturepapier.png');
 
-// Catégories de la Vitrine locale
+// Catégories de la Vitrine locale ("Annonces" en premier)
 $vitrine_categories = [
+    'annonces'      => 'Annonces',
     'commerces'     => 'Commerces',
     'avis-deces'    => 'Avis de décès',
     'anniversaires' => 'Anniversaires',
     'emplois'       => 'Emplois',
-    'annonces'      => 'Annonces',
 ];
 
-$vitrine_tabs = ['tous' => 'Tous'] + $vitrine_categories;
+$vitrine_tabs = $vitrine_categories;
 
-$active_vitrine = isset($_GET['filtre_vitrine']) ? sanitize_key(wp_unslash($_GET['filtre_vitrine'])) : 'tous';
+$active_vitrine = isset($_GET['filtre_vitrine']) ? sanitize_key(wp_unslash($_GET['filtre_vitrine'])) : 'annonces';
 if (!isset($vitrine_tabs[$active_vitrine])) {
-    $active_vitrine = 'tous';
+    $active_vitrine = 'annonces';
 }
-
 
 
 $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['benevolat'])) : '';
@@ -567,7 +566,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         ];
     }
 
-    $vitrine_by_tab = ['tous' => $vitrine_items];
+    $vitrine_by_tab = [];
     foreach ($vitrine_categories as $cat_slug => $cat_label) {
         $vitrine_by_tab[$cat_slug] = array_values(array_filter(
             $vitrine_items,
@@ -762,11 +761,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php else : ?>
                         <div class="max-w-xl rounded-3xl border-2 border-black bg-white p-8 shadow-[0_5px_0_#0f0e0f]">
                             <p class="text-base font-semibold text-black">
-                                <?php if ($slug === 'tous') : ?>
-                                    Aucune publication pour le moment.
-                                <?php else : ?>
-                                    Aucune publication dans « <?php echo esc_html($label); ?> » pour le moment.
-                                <?php endif; ?>
+                                Aucune publication dans « <?php echo esc_html($label); ?> » pour le moment.
                             </p>
                         </div>
                     <?php endif; ?>
@@ -915,7 +910,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 });
 
                 const url = new URL(window.location.href);
-                if (slug === 'tous') {
+                if (slug === 'annonces') {
                     url.searchParams.delete('filtre_vitrine');
                 } else {
                     url.searchParams.set('filtre_vitrine', slug);
