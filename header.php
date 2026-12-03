@@ -32,10 +32,8 @@
             position: absolute;
             inset: 0;
             z-index: -1;
-            background-color: rgba(255, 134, 0, 0.95);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 4px 20px rgba(15, 14, 15, 0.14);
+            background-color: var(--color-orange, #ff8600);
+            filter: drop-shadow(0 4px 12px rgba(15, 14, 15, 0.14));
             opacity: 0;
             pointer-events: none;
             transition: opacity 250ms ease;
@@ -46,19 +44,95 @@
             opacity: 1;
         }
 
-        #site-nav-menu.is-mobile-open {
-            background-color: rgba(255, 134, 0, 0.95);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 10px 20px rgba(15, 14, 15, 0.14);
+        .site-header-wave {
+            position: absolute;
+            top: calc(100% - 1px);
+            left: 0;
+            width: 100%;
+            height: 1.25rem;
+            color: var(--color-orange, #ff8600);
+            transform: rotate(180deg);
+            pointer-events: none;
         }
 
+        #site-header-bg .site-header-wave {
+            display: block;
+        }
+
+        #site-nav-menu .site-header-wave {
+            display: none;
+        }
+
+        #site-nav-menu.is-mobile-open {
+            background-color: var(--color-orange, #ff8600);
+            filter: drop-shadow(0 8px 14px rgba(15, 14, 15, 0.14));
+        }
+
+        #site-nav-menu.is-mobile-open .site-header-wave {
+            display: block;
+        }
+
+        /* Sous-menus */
+        #site-nav-menu .menu-item-has-children {
+            position: relative;
+        }
+
+        /* Mobile : sous-menu indenté proprement dans le menu burger */
+        #site-nav-menu .sub-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-top: 0.25rem;
+            margin-left: 0.75rem;
+            padding-left: 0.75rem;
+            border-left: 2px solid rgba(254, 242, 202, 0.45);
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .site-header-wave {
+                height: 1.65rem;
+            }
+        }
+
+        /* Desktop (lg+) : sous-menu caché, affiché uniquement au survol / focus */
         @media (min-width: 1024px) {
             #site-nav-menu.is-mobile-open {
                 background-color: transparent;
-                backdrop-filter: none;
-                -webkit-backdrop-filter: none;
-                box-shadow: none;
+                filter: none;
+            }
+
+            #site-nav-menu.is-mobile-open .site-header-wave {
+                display: none;
+            }
+
+            #site-nav-menu .sub-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 50;
+                min-width: 12.5rem;
+                margin-top: 0;
+                margin-left: 0;
+                padding: 0.65rem 0.9rem;
+                border-left: 0;
+                border-radius: 1rem;
+                background-color: var(--color-orange, #ff8600);
+                box-shadow: 0 10px 24px rgba(15, 14, 15, 0.18);
+                font-size: 1.05rem;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(6px);
+                transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+            }
+
+            #site-nav-menu .menu-item-has-children:hover>.sub-menu,
+            #site-nav-menu .menu-item-has-children:focus-within>.sub-menu {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
             }
         }
     </style>
@@ -67,8 +141,13 @@
     <div class="relative">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond animé d'opacité 0 -> 1 au scroll ou à l'ouverture du menu -->
-            <div id="site-header-bg" aria-hidden="true"></div>
+            <!-- Fond + vague du bas (opacité 0 -> 1 au scroll ou à l'ouverture du menu) -->
+            <div id="site-header-bg" aria-hidden="true">
+                <svg class="site-header-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                    <path fill="currentColor"
+                        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+                </svg>
+            </div>
 
             <nav class="relative flex w-full items-center justify-between gap-4 px-4 py-3 md:px-8" aria-label="Navigation principale">
 
@@ -83,7 +162,7 @@
                     ?>
                 </a>
 
-                <!-- Menu principal (même style sur PC et mobile) -->
+                <!-- Menu principal (même style sur PC et mobile + vague en bas sur mobile) -->
                 <div id="site-nav-menu"
                     class="hidden absolute inset-x-0 top-full w-full px-6 pb-6 pt-2 text-beige lg:static lg:block lg:w-auto lg:bg-transparent lg:p-0">
                     <?php
@@ -93,6 +172,10 @@
                         'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
                     ));
                     ?>
+                    <svg class="site-header-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+                    </svg>
                 </div>
 
                 <!-- Recherche + bouton burger à droite -->
@@ -157,6 +240,12 @@
 
                 btn.addEventListener('click', () => {
                     setOpen(btn.getAttribute('aria-expanded') !== 'true');
+                });
+
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') {
+                        setOpen(false);
+                    }
                 });
 
                 document.addEventListener('keydown', (e) => {
