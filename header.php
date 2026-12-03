@@ -83,8 +83,7 @@
         </section>
 
         <!-- la boule reste fixe  -->
-        <!-- <div class="disco-fixed-page"> -->
-        <div>
+        <div class="disco-swing">
             <button type="button" class="disco-confettis-trigger disco-fixed cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
                 <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
             </button>
