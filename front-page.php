@@ -33,28 +33,80 @@
             </div>
 
             <!-- météo -->
-            <?php if ($meteo) : ?>
-                <div class="relative min-w-0 bg-white rounded-[3rem] p-6 lg:p-8">
+            <?php if ($meteo) :
+                $wind_deg_map = [
+                    'N' => 0,
+                    'NNE' => 22.5,
+                    'NE' => 45,
+                    'ENE' => 67.5,
+                    'E' => 90,
+                    'ESE' => 112.5,
+                    'SE' => 135,
+                    'SSE' => 157.5,
+                    'S' => 180,
+                    'SSO' => 202.5,
+                    'SSW' => 202.5,
+                    'SO' => 225,
+                    'SW' => 225,
+                    'OSO' => 247.5,
+                    'WSW' => 247.5,
+                    'O' => 270,
+                    'W' => 270,
+                    'ONO' => 292.5,
+                    'WNW' => 292.5,
+                    'NO' => 315,
+                    'NW' => 315,
+                    'NNO' => 337.5,
+                    'NNW' => 337.5,
+                ];
+                $dir_key  = strtoupper(trim((string) ($meteo['direction'] ?? '')));
+                $wind_deg = $wind_deg_map[$dir_key] ?? null;
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/soleil.png'); ?>" alt="" class="pointer-events-none absolute -top-16 right-28 w-40 hidden md:block">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/nuage.png'); ?>" alt="" class="pointer-events-none absolute -top-14 -right-12 w-64 hidden md:block">
+                $tz_meteo = new DateTimeZone(defined('EFC_METEO_FUSEAU') ? EFC_METEO_FUSEAU : 'America/Toronto');
+                $to_ts    = static function ($val) use ($tz_meteo): ?int {
+                    if (is_numeric($val)) {
+                        return (int) $val;
+                    }
+                    if (is_string($val) && trim($val) !== '') {
+                        try {
+                            return (new DateTimeImmutable(trim($val), $tz_meteo))->getTimestamp();
+                        } catch (Throwable $e) {
+                            return null;
+                        }
+                    }
+                    return null;
+                };
+                $lever_ts   = $to_ts($meteo['lever'] ?? null);
+                $coucher_ts = $to_ts($meteo['coucher'] ?? null);
+                $now_meteo  = current_time('timestamp');
+                $sun_pct    = null;
+                if ($lever_ts && $coucher_ts && $coucher_ts > $lever_ts) {
+                    $sun_pct = max(0, min(1, ($now_meteo - $lever_ts) / ($coucher_ts - $lever_ts)));
+                }
+            ?>
+                <div id="meteo-widget" class="meteo-widget relative min-w-0 bg-white rounded-[3rem] p-6 lg:p-8">
+
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/soleil.png'); ?>" alt="" class="meteo-sun-spin pointer-events-none absolute -top-16 right-28 w-40 hidden md:block">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/nuage.png'); ?>" alt="" class="meteo-cloud-float pointer-events-none absolute -top-14 -right-12 w-64 hidden md:block">
 
                     <h2 class="text-5xl uppercase mb-3 text-orange-light">Météo</h2>
 
                     <div class="flex flex-col gap-6">
 
-                        <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-10 bg-blue text-white rounded-[2rem] p-4 lg:p-6">
-                            <!-- icone à changer pour la météo -->
+                        <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-8 xl:gap-10 bg-blue text-white rounded-[2rem] p-5 lg:p-6">
                             <!-- maintenant -->
-                            <div class="flex flex-col">
-                                <h3 class="text-2xl uppercase leading-none">Matane, QC</h3>
-                                <!-- doc human_time_diff : https://developer.wordpress.org/reference/functions/human_time_diff/ -->
-                                <p class="text-xs opacity-80">Mis à jour il y a <?php echo esc_html(human_time_diff($meteo['mis_a_jour'])); ?></p>
-                                <div class="flex flex-1 items-center justify-end gap-3 -translate-y-5">
-                                    <img class="w-24 h-24" src="<?php echo esc_url(efc_meteo_icone($meteo['code'], $meteo['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($meteo['code'])); ?>">
-                                    <p class="font-title font-black text-6xl leading-none"><?php echo esc_html($meteo['temp']); ?>°</p>
+                            <div class="flex flex-col justify-between gap-2">
+                                <div>
+                                    <h3 class="text-2xl uppercase leading-none">Matane, QC</h3>
+                                    <p class="mt-1 text-xs opacity-80">Mis à jour il y a <?php echo esc_html(human_time_diff($meteo['mis_a_jour'])); ?></p>
                                 </div>
-                                <p class="text-xs opacity-90 -mt-6">Ressenti <?php echo esc_html($meteo['ressenti']); ?>° · Max <?php echo esc_html($meteo['max']); ?>° · Min <?php echo esc_html($meteo['min']); ?>°</p>
+                                <div class="flex items-center justify-end gap-3 py-2 sm:py-0 sm:-translate-y-2">
+                                    <img class="meteo-icon-float w-20 h-20 sm:w-24 sm:h-24" src="<?php echo esc_url(efc_meteo_icone($meteo['code'], $meteo['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($meteo['code'])); ?>">
+                                    <p class="font-title font-black text-6xl leading-none">
+                                        <span data-meteo-count="<?php echo esc_attr($meteo['temp']); ?>"><?php echo esc_html($meteo['temp']); ?></span>°
+                                    </p>
+                                </div>
+                                <p class="text-xs opacity-90 sm:-mt-3">Ressenti <?php echo esc_html($meteo['ressenti']); ?>° · Max <?php echo esc_html($meteo['max']); ?>° · Min <?php echo esc_html($meteo['min']); ?>°</p>
                             </div>
 
                             <!-- prochaines heures -->
@@ -62,11 +114,22 @@
                                 <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Prochaines heures</h4>
                                 <ul class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                                     <?php foreach ($meteo['prochaines'] as $i => $heure) : ?>
-                                        <li class="flex flex-col items-center gap-1 rounded-2xl py-5 px-3 text-black <?php echo $i === 0 ? 'bg-beige' : 'bg-white'; ?>">
-                                            <p class="text-xs font-bold text-black/60 whitespace-nowrap"><?php echo $i === 0 ? 'En direct' : esc_html(wp_date('G \h', $heure['heure'], new DateTimeZone(EFC_METEO_FUSEAU))); ?></p>
+                                        <li class="meteo-hour-card flex flex-col items-center gap-1 rounded-2xl py-5 px-3 text-black <?php echo $i === 0 ? 'bg-beige ring-2 ring-yellow/80' : 'bg-white'; ?>"
+                                            style="transition-delay: <?php echo (int) ($i * 55); ?>ms;">
+                                            <p class="flex items-center gap-1 text-xs font-bold text-black/65 whitespace-nowrap">
+                                                <?php if ($i === 0) : ?>
+                                                    <span class="meteo-live-dot inline-block size-2 rounded-full bg-orange" aria-hidden="true"></span>
+                                                    <span>En direct</span>
+                                                <?php else : ?>
+                                                    <?php echo esc_html(wp_date('G \h', $heure['heure'], new DateTimeZone(EFC_METEO_FUSEAU))); ?>
+                                                <?php endif; ?>
+                                            </p>
                                             <img class="w-8 h-8" src="<?php echo esc_url(efc_meteo_icone($heure['code'], $heure['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($heure['code'])); ?>">
-                                            <p class="font-title font-black text-4xl leading-none  text-black"><?php echo esc_html($heure['temp']); ?>°</p>
-                                            <p class="flex items-center gap-1 text-xs font-bold text-blue"><img class="w-3 h-3" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/icons/mini-pluie.svg'); ?>" alt="Probabilité de pluie"><?php echo esc_html($heure['pluie']); ?> %</p>
+                                            <p class="font-title font-black text-4xl leading-none text-black"><?php echo esc_html($heure['temp']); ?>°</p>
+                                            <p class="flex items-center gap-1 text-xs font-bold text-blue">
+                                                <img class="w-3 h-3" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/icons/mini-pluie.svg'); ?>" alt="Probabilité de pluie">
+                                                <?php echo esc_html($heure['pluie']); ?> %
+                                            </p>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
@@ -77,11 +140,20 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
                             <!-- vent -->
-                            <div class="flex flex-col gap-4 min-h-56 bg-[#EFF0F4] rounded-[2rem] p-6">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-56 bg-[#EFF0F4] rounded-[2rem] p-6">
                                 <div>
-                                    <h4 class="text-sm text-yellow font-title font-black uppercase tracking-wide mb-2">Vent</h4>
+                                    <div class="mb-2 flex items-center justify-between">
+                                        <h4 class="text-sm text-yellow font-title font-black uppercase tracking-wide">Vent</h4>
+                                        <?php if ($wind_deg !== null) : ?>
+                                            <span class="inline-flex size-8 items-center justify-center rounded-full bg-white text-black shadow-xs" title="Direction : <?php echo esc_attr($meteo['direction']); ?>" aria-hidden="true">
+                                                <svg class="size-4 transition-transform duration-700" style="transform: rotate(<?php echo esc_attr($wind_deg); ?>deg);" viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M12 2L19 21L12 17L5 21L12 2Z" />
+                                                </svg>
+                                            </span>
+                                        <?php endif; ?>
+                                    </div>
                                     <p class="flex items-baseline gap-2">
-                                        <span class="font-title font-black text-7xl leading-none"><?php echo esc_html($meteo['vent']); ?></span>
+                                        <span class="font-title font-black text-7xl leading-none" data-meteo-count="<?php echo esc_attr($meteo['vent']); ?>"><?php echo esc_html($meteo['vent']); ?></span>
                                         <span class="text-lg font-bold">km/h</span>
                                     </p>
                                 </div>
@@ -89,18 +161,18 @@
                             </div>
 
                             <!-- humidité -->
-                            <div class="flex flex-col gap-4 min-h-56 bg-[#3d3b3b] text-white rounded-[2rem] p-6">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-56 bg-[#3d3b3b] text-white rounded-[2rem] p-6">
                                 <div>
                                     <h4 class="text-sm text-blue font-title font-black uppercase tracking-wide mb-2">Humidité</h4>
                                     <p class="flex items-baseline gap-2 text-white">
-                                        <span class="font-title font-black text-7xl leading-none"><?php echo esc_html($meteo['humidite']); ?></span>
+                                        <span class="font-title font-black text-7xl leading-none" data-meteo-count="<?php echo esc_attr($meteo['humidite']); ?>"><?php echo esc_html($meteo['humidite']); ?></span>
                                         <span class="text-lg font-bold">%</span>
                                     </p>
                                 </div>
                                 <div class="mt-auto flex flex-col gap-3">
-                                    <!-- barre humidité -->
-                                    <div class="h-2 rounded-full bg-white/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr($meteo['humidite']); ?>">
-                                        <div class="h-full rounded-full bg-blue" style="width: <?php echo esc_attr($meteo['humidite']); ?>%"></div>
+                                    <!-- barre humidité animée -->
+                                    <div class="h-2.5 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr($meteo['humidite']); ?>">
+                                        <div class="meteo-humidity-fill h-full rounded-full bg-blue" data-meteo-bar="<?php echo esc_attr($meteo['humidite']); ?>"></div>
                                     </div>
                                     <p class="text-sm">Point de rosée <?php echo esc_html($meteo['rosee']); ?>°</p>
                                 </div>
@@ -108,34 +180,31 @@
 
                             <!-- marée -->
                             <?php if ($meteo['maree']) : ?>
-                                <div class="relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-56 bg-blue text-white rounded-[2rem] p-6">
+                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-56 bg-blue text-white rounded-[2rem] p-6">
                                     <div class="relative">
                                         <h4 class="text-sm text-beige font-title font-black uppercase tracking-wide mb-2">Marée</h4>
                                         <!-- montante / descendante -->
-                                        <?php if ($meteo['maree']['montante']) : ?>
-                                            <p class="font-title font-black text-2xl  uppercase leading-none wrap-break-word">Montante</p>
-                                        <?php else : ?>
-                                            <p class="font-title font-black text-lg  uppercase leading-none wrap-break-word">Descendante</p>
-                                        <?php endif; ?>
+                                        <p class="flex items-center gap-2 font-title font-black text-2xl uppercase leading-none wrap-break-word">
+                                            <span><?php echo $meteo['maree']['montante'] ? 'Montante' : 'Descendante'; ?></span>
+                                            <span class="inline-block <?php echo $meteo['maree']['montante'] ? 'meteo-tide-arrow--up' : 'meteo-tide-arrow--down'; ?>" aria-hidden="true">
+                                                <?php echo $meteo['maree']['montante'] ? '↑' : '↓'; ?>
+                                            </span>
+                                        </p>
                                     </div>
                                     <!-- vagues -->
-                                    <!-- src: https://codepen.io/andyfitz/pen/aZrKdV -->
                                     <div class="absolute inset-x-0 bottom-0" aria-hidden="true">
                                         <svg class="block w-full h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
                                             <defs>
                                                 <path id="maree-vague" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
                                             </defs>
                                             <g class="maree-parallax">
-                                                <!-- vague de derrière -->
                                                 <use href="#maree-vague" x="50" y="0" fill="#ABCEE6" />
-                                                <!-- vague du devant -->
                                                 <use href="#maree-vague" x="50" y="8" fill="#FFF0CB" />
                                             </g>
                                         </svg>
-                                        <!-- bloc plein sous les vagues, même couleur que la vague du devant -->
                                         <div class="h-16 -mt-px bg-[#FFF0CB]"></div>
                                     </div>
-                                    <p class="relative mt-auto text-sm text-blue">
+                                    <p class="relative mt-auto text-sm font-semibold text-blue">
                                         <?php echo $meteo['maree']['montante'] ? 'Pleine mer' : 'Basse mer'; ?>
                                         à <?php echo esc_html(efc_meteo_heure($meteo['maree']['heure'])); ?>
                                     </p>
@@ -144,8 +213,19 @@
 
                             <!-- soleil et voir plus -->
                             <div class="flex flex-col gap-4">
-                                <div class="flex flex-col gap-4 bg-yellow rounded-[2rem] p-6">
+                                <div class="meteo-tile flex flex-col gap-3 bg-yellow rounded-[2rem] p-6">
                                     <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Soleil</h4>
+
+                                    <?php if ($sun_pct !== null) :
+                                        $sun_x = round(50 - 36 * cos($sun_pct * M_PI), 1);
+                                        $sun_y = round(36 - 30 * sin($sun_pct * M_PI), 1);
+                                    ?>
+                                        <svg class="mx-auto w-full max-w-44 h-12 overflow-visible" viewBox="0 0 100 44" aria-hidden="true">
+                                            <path d="M 14 36 A 36 30 0 0 1 86 36" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />
+                                            <circle cx="<?php echo esc_attr($sun_x); ?>" cy="<?php echo esc_attr($sun_y); ?>" r="5.5" fill="#fefdfd" stroke="#ff8600" stroke-width="2.5" />
+                                        </svg>
+                                    <?php endif; ?>
+
                                     <div class="grid grid-cols-2 gap-4">
                                         <div>
                                             <p class="text-sm text-black/60">Lever</p>
@@ -159,12 +239,67 @@
                                 </div>
 
                                 <!-- lien vers un site météo -->
-                                <a class="flex flex-1 items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="https://meteo.gc.ca/fr/location/index.html?coords=48.849,-67.533" target="_blank" rel="noopener noreferrer">Voir plus</a>
+                                <a class="flex flex-1 items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold hover:bg-yellow" href="https://meteo.gc.ca/fr/location/index.html?coords=48.849,-67.533" target="_blank" rel="noopener noreferrer">Voir plus</a>
                             </div>
 
                         </div>
                     </div>
                 </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const widget = document.getElementById('meteo-widget');
+                        if (!widget) return;
+
+                        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        const animateMeteo = () => {
+                            widget.classList.add('is-visible');
+
+                            const bar = widget.querySelector('[data-meteo-bar]');
+                            if (bar) {
+                                requestAnimationFrame(() => {
+                                    bar.style.width = bar.dataset.meteoBar + '%';
+                                });
+                            }
+
+                            if (reduced) return;
+
+                            widget.querySelectorAll('[data-meteo-count]').forEach((el) => {
+                                const target = parseInt(el.dataset.meteoCount, 10);
+                                if (Number.isNaN(target)) return;
+                                const duration = 700;
+                                const start = performance.now();
+                                const tick = (now) => {
+                                    const progress = Math.min(1, (now - start) / duration);
+                                    const eased = 1 - Math.pow(1 - progress, 3);
+                                    el.textContent = Math.round(target * eased);
+                                    if (progress < 1) {
+                                        requestAnimationFrame(tick);
+                                    } else {
+                                        el.textContent = target;
+                                    }
+                                };
+                                requestAnimationFrame(tick);
+                            });
+                        };
+
+                        if (reduced || !('IntersectionObserver' in window)) {
+                            animateMeteo();
+                            return;
+                        }
+
+                        const observer = new IntersectionObserver((entries) => {
+                            if (entries[0].isIntersecting) {
+                                animateMeteo();
+                                observer.disconnect();
+                            }
+                        }, {
+                            threshold: 0.15
+                        });
+
+                        observer.observe(widget);
+                    });
+                </script>
             <?php endif; ?>
 
         </div>

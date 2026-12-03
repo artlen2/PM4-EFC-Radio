@@ -23,10 +23,25 @@ $programmes = get_posts([
 ]);
 
 $active_day = 'lundi';
+$project_copy = [
+    'heading' => function_exists('get_field') ? (get_field('programme_project_heading') ?: 'T’as un projet ?') : 'T’as un projet ?',
+    'description' => function_exists('get_field') ? (get_field('programme_project_description') ?: 'Une idée d’émission, une chronique, un événement à faire connaître ou l’envie de devenir bénévole ? La radio, c’est aussi la tienne. Remplis le formulaire et notre équipe te recontactera pour en jaser.') : 'Une idée d’émission, une chronique, un événement à faire connaître ou l’envie de devenir bénévole ? La radio, c’est aussi la tienne. Remplis le formulaire et notre équipe te recontactera pour en jaser.',
+    'form_heading' => function_exists('get_field') ? (get_field('programme_project_form_heading') ?: 'Dépose ton projet') : 'Dépose ton projet',
+    'name_label' => function_exists('get_field') ? (get_field('programme_project_name_label') ?: 'Nom') : 'Nom',
+    'title_label' => function_exists('get_field') ? (get_field('programme_project_title_label') ?: 'Titre du projet') : 'Titre du projet',
+    'message_label' => function_exists('get_field') ? (get_field('programme_project_message_label') ?: 'Description') : 'Description',
+    'email_label' => function_exists('get_field') ? (get_field('programme_project_email_label') ?: 'Courriel') : 'Courriel',
+    'phone_label' => function_exists('get_field') ? (get_field('programme_project_phone_label') ?: 'Téléphone (facultatif)') : 'Téléphone (facultatif)',
+    'submit_label' => function_exists('get_field') ? (get_field('programme_project_submit_label') ?: 'Envoyer') : 'Envoyer',
+    'success_message' => function_exists('get_field') ? (get_field('programme_project_success_message') ?: 'Merci ! Ton projet a bien été envoyé.') : 'Merci ! Ton projet a bien été envoyé.',
+    'error_message' => function_exists('get_field') ? (get_field('programme_project_error_message') ?: 'L’envoi a échoué. Réessaie plus tard.') : 'L’envoi a échoué. Réessaie plus tard.',
+    'invalid_message' => function_exists('get_field') ? (get_field('programme_project_invalid_message') ?: 'Vérifie les champs du formulaire et réessaie.') : 'Vérifie les champs du formulaire et réessaie.',
+    'security_message' => function_exists('get_field') ? (get_field('programme_project_security_message') ?: 'Le formulaire a expiré. Recharge la page et réessaie.') : 'Le formulaire a expiré. Recharge la page et réessaie.',
+];
 ?>
 
 <!-- la vague reste en haut avant le titre -->
-<svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-black text-yellow md:h-24"
+<svg class="hero-wave programme-hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-black text-yellow md:h-24"
     viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
         d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
@@ -34,6 +49,11 @@ $active_day = 'lundi';
 
 <main class="programme-page overflow-x-clip bg-beige text-black">
     <section class="programme-hero relative bg-black px-4 pt-10 pb-8 text-white sm:px-6 md:pt-14 md:pb-10 lg:px-8">
+        <div class="programme-hero__glows" aria-hidden="true">
+            <span class="programme-hero__glow programme-hero__glow--violet"></span>
+            <span class="programme-hero__glow programme-hero__glow--orange"></span>
+            <span class="programme-hero__glow programme-hero__glow--yellow"></span>
+        </div>
         <div class="mx-auto max-w-6xl">
             <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
             <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
@@ -54,10 +74,35 @@ $active_day = 'lundi';
     </svg>
 
     <section class="relative z-10 px-4 pt-8 pb-20 sm:px-6 md:pt-10 md:pb-28 lg:px-8" aria-label="Grille de programmation">
+        <div class="programme-floating-art absolute inset-0 z-0" aria-hidden="true">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[3%] top-12 z-0 w-32 sm:left-[7%] sm:w-44 md:w-56">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[2%] top-[28rem] z-0 w-36 sm:right-[6%] sm:w-48 md:w-60">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[12%] top-24 z-0 w-14 sm:right-[16%] sm:w-20">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[5%] top-[52rem] z-0 w-20 sm:left-[10%] sm:w-28">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[8%] top-[38rem] z-0 w-14 sm:w-20">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[14%] top-[84rem] z-0 w-16 sm:left-[18%] sm:w-24">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[14%] top-[68rem] z-0 w-16 sm:right-[18%] sm:w-24">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[4%] top-[104rem] z-0 w-14 sm:right-[8%] sm:w-20">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute bottom-24 left-[5%] z-0 w-14 sm:left-[10%] sm:w-20">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[2%] top-[122rem] z-0 w-16 sm:left-[6%] sm:w-24">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[3%] top-[138rem] z-0 w-32 sm:right-[8%] sm:w-48">
+        </div>
+
         <!-- les objets decoratifs restent dans les marges pour laisser les cards lisibles -->
-        <div class="programme-side-art" aria-hidden="true">
-            <img class="programme-side-art__megaphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" loading="lazy">
-            <img class="programme-side-art__microphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/micro.png')); ?>" alt="" loading="lazy">
+        <div class="programme-side-art z-20" aria-hidden="true">
+            <img class="programme-side-art__megaphone soutenir-draggable donation-float" data-soutenir-draggable src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" loading="lazy">
+            <img class="programme-side-art__microphone soutenir-draggable donation-float donation-float-delayed" data-soutenir-draggable src="<?php echo esc_url(get_theme_file_uri('assets/objets/micro.png')); ?>" alt="" loading="lazy">
         </div>
 
         <div class="relative z-10 mx-auto max-w-6xl">
@@ -134,6 +179,104 @@ $active_day = 'lundi';
             </div>
         </div>
     </section>
+
+    <svg class="-mb-px block h-12 w-full bg-violet text-beige md:h-16" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V0 H0 Z" />
+    </svg>
+
+    <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
+        <div class="programme-project-art pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[4%] top-12 z-0 w-16 sm:w-24">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute bottom-8 left-[4%] z-0 w-14 sm:w-20">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[24%] top-8 z-0 w-28 sm:left-[30%] sm:w-40">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[32%] bottom-8 z-0 w-16 sm:w-24">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" data-soutenir-draggable
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[3%] bottom-12 z-0 w-24 sm:w-36">
+        </div>
+
+        <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
+            <div class="relative z-10 md:pl-10">
+                <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
+                    <?php echo esc_html($project_copy['heading']); ?>
+                </h2>
+                <p class="mt-4 max-w-lg text-base font-semibold leading-relaxed text-white/90 sm:text-lg">
+                    <?php echo esc_html($project_copy['description']); ?>
+                </p>
+            </div>
+
+            <div class="btn-press relative z-10 rounded-[1.75rem] bg-white p-5 text-black sm:p-8">
+                <h3 class="font-title text-xl font-black text-purple sm:text-2xl"><?php echo esc_html($project_copy['form_heading']); ?></h3>
+                <?php
+                $project_status = isset($_GET['projet']) && is_string($_GET['projet'])
+                    ? sanitize_key(wp_unslash($_GET['projet']))
+                    : '';
+                $project_messages = [
+                    'envoye' => $project_copy['success_message'],
+                    'erreur' => $project_copy['error_message'],
+                    'invalide' => $project_copy['invalid_message'],
+                    'securite' => $project_copy['security_message'],
+                ];
+                if (isset($project_messages[$project_status])) :
+                ?>
+                    <p class="mt-3 rounded-xl bg-white p-3 text-sm font-bold" role="status">
+                        <?php echo esc_html($project_messages[$project_status]); ?>
+                    </p>
+                <?php endif; ?>
+
+                <form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" class="mt-5 grid gap-4">
+                    <input type="hidden" name="action" value="efc_submit_project">
+                    <?php wp_nonce_field('efc_submit_project', 'efc_project_nonce'); ?>
+
+                    <label class="grid gap-1.5 text-sm font-bold">
+                        <?php echo esc_html($project_copy['name_label']); ?>
+                        <input type="text" name="project_name" required autocomplete="name"
+                            class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
+                    </label>
+
+                    <label class="grid gap-1.5 text-sm font-bold">
+                        <?php echo esc_html($project_copy['title_label']); ?>
+                        <input type="text" name="project_title" required
+                            class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
+                    </label>
+
+                    <label class="grid gap-1.5 text-sm font-bold">
+                        <?php echo esc_html($project_copy['message_label']); ?>
+                        <textarea name="project_message" rows="3" required
+                            class="resize-y rounded-2xl border-0 bg-beige px-4 py-3 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow"></textarea>
+                    </label>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <label class="grid gap-1.5 text-sm font-bold">
+                            <?php echo esc_html($project_copy['email_label']); ?>
+                            <input type="email" name="project_email" required autocomplete="email"
+                                class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
+                        </label>
+                        <label class="grid gap-1.5 text-sm font-bold">
+                            <?php echo esc_html($project_copy['phone_label']); ?>
+                            <input type="tel" name="project_phone" autocomplete="tel"
+                                class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-press min-h-11 justify-self-end rounded-full bg-orange px-7 py-2 font-title font-black text-white">
+                        <?php echo esc_html($project_copy['submit_label']); ?>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <svg class="block h-12 w-full bg-beige text-violet md:h-16" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
+    </svg>
 </main>
 
 <?php get_footer(); ?>
