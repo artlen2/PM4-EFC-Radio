@@ -4,6 +4,47 @@ require_once "includes/post-types.php";
 require_once "includes/meteo.php";
 require_once "includes/programme.php";
 
+if (function_exists('acf_add_local_field_group')) {
+    $project_copy_fields = [
+        'programme_project_heading' => ['Titre de la section', 'T’as un projet ?'],
+        'programme_project_description' => ['Texte de présentation', 'Une idée d’émission, une chronique, un événement à faire connaître ou l’envie de devenir bénévole ? La radio, c’est aussi la tienne. Remplis le formulaire et notre équipe te recontactera pour en jaser.', 'textarea'],
+        'programme_project_form_heading' => ['Titre du formulaire', 'Dépose ton projet'],
+        'programme_project_name_label' => ['Libellé du nom', 'Nom'],
+        'programme_project_title_label' => ['Libellé du titre du projet', 'Titre du projet'],
+        'programme_project_message_label' => ['Libellé de la description', 'Description'],
+        'programme_project_email_label' => ['Libellé du courriel', 'Courriel'],
+        'programme_project_phone_label' => ['Libellé du téléphone', 'Téléphone (facultatif)'],
+        'programme_project_submit_label' => ['Libellé du bouton', 'Envoyer'],
+        'programme_project_success_message' => ['Confirmation après envoi', 'Merci ! Ton projet a bien été envoyé.'],
+        'programme_project_error_message' => ['Erreur d’envoi', 'L’envoi a échoué. Réessaie plus tard.'],
+        'programme_project_invalid_message' => ['Erreur de validation', 'Vérifie les champs du formulaire et réessaie.'],
+        'programme_project_security_message' => ['Message de sécurité', 'Le formulaire a expiré. Recharge la page et réessaie.'],
+    ];
+    $project_fields = [];
+    foreach ($project_copy_fields as $name => $copy) {
+        $project_fields[] = [
+            'key' => 'field_' . $name,
+            'label' => $copy[0],
+            'name' => $name,
+            'type' => $copy[2] ?? 'text',
+            'default_value' => $copy[1],
+        ];
+    }
+
+    acf_add_local_field_group([
+        'key' => 'group_programmation_project_section',
+        'title' => 'Programmation — dépôt de projet',
+        'fields' => $project_fields,
+        'location' => [[[
+            'param' => 'page_template',
+            'operator' => '==',
+            'value' => 'templates/template-programmation.php',
+        ]]],
+        'position' => 'normal',
+        'style' => 'seamless',
+    ]);
+}
+
 function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
@@ -64,7 +105,12 @@ function efc_enqueue_scripts()
         );
     }
 
-    if (is_page('soutenir') || is_page_template('templates/template-soutenir.php')) {
+    if (
+        is_page('soutenir') ||
+        is_page_template('templates/template-soutenir.php') ||
+        is_page_template('templates/template-programmation.php') ||
+        is_page('programmation')
+    ) {
         $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
         wp_enqueue_script(
             'efc-soutenir-mascotte',
@@ -167,7 +213,7 @@ add_action('admin_post_efc_benevolat_submit', 'efc_handle_benevolat_submit');
 function efc_redirect_project_submission($status)
 {
     $redirect_url = wp_get_referer() ?: home_url('/');
-    wp_safe_redirect(add_query_arg('projet', $status, $redirect_url));
+    wp_safe_redirect(add_query_arg('projet', $status, $redirect_url) . '#depot-projet');
     exit;
 }
 
@@ -182,12 +228,13 @@ function efc_handle_project_submission()
     $email = isset($_POST['project_email']) ? sanitize_email(wp_unslash($_POST['project_email'])) : '';
     $title = isset($_POST['project_title']) ? sanitize_text_field(wp_unslash($_POST['project_title'])) : '';
     $message = isset($_POST['project_message']) ? sanitize_textarea_field(wp_unslash($_POST['project_message'])) : '';
+    $phone = isset($_POST['project_phone']) ? sanitize_text_field(wp_unslash($_POST['project_phone'])) : '';
 
     if (!$name || !is_email($email) || !$title || !$message) {
         efc_redirect_project_submission('invalide');
     }
 
-    $body = "Nom : {$name}\nCourriel : {$email}\n\nProjet : {$title}\n\n{$message}";
+    $body = "Nom : {$name}\nCourriel : {$email}\nTéléphone : {$phone}\n\nProjet : {$title}\n\n{$message}";
     $sent = wp_mail(
         'courriel@radiolamatanie.ca',
         'Nouvelle proposition de projet : ' . $title,
