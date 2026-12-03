@@ -13,10 +13,10 @@
     <!-- Accueil / Hero -->
     <div class="relative">
 
-        <header class="absolute inset-x-0 top-0 bg-transparent z-30 text-beige">
-            <nav class="flex items-center justify-between gap-4 px-4 py-3 md:px-8">
+        <header class="absolute inset-x-0 top-0 z-30 bg-transparent text-beige">
+            <nav class="relative flex w-full items-center justify-between gap-4 px-4 py-3 md:px-8" aria-label="Navigation principale">
 
-                <!-- Logo -->
+                <!-- Logo à gauche -->
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="shrink-0 [&_img]:size-12 [&_img]:object-contain">
                     <?php
                     if (has_custom_logo()) {
@@ -27,22 +27,76 @@
                     ?>
                 </a>
 
-                <!-- Menu principal -->
-                <?php
-                wp_nav_menu(array(
-                    'theme_location' => 'main-menu',
-                    'container' => false,
-                    'menu_class' => 'flex flex-wrap items-center gap-4 md:gap-10 text-xl md:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
-                ));
-                ?>
+                <!-- Menu principal (burger pleine largeur sous lg, horizontal dès lg) -->
+                <div id="site-nav-menu"
+                    class="hidden absolute inset-x-0 top-full w-full border-y-2 border-black bg-beige px-6 py-6 text-black shadow-[0_6px_0_#0f0e0f] lg:static lg:block lg:w-auto lg:border-0 lg:bg-transparent lg:p-0 lg:text-beige lg:shadow-none">
+                    <?php
+                    wp_nav_menu(array(
+                        'theme_location' => 'main-menu',
+                        'container'      => false,
+                        'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-orange lg:[&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
+                    ));
+                    ?>
+                </div>
 
-                <!-- placeholder en attendant l'icône -->
-                <a href="<?php echo esc_url(home_url('/?s=')); ?>" aria-label="Rechercher"
-                    class="">Icon</a>
+                <!-- Recherche + bouton burger à droite -->
+                <div class="flex shrink-0 items-center gap-3">
+                    <a href="<?php echo esc_url(home_url('/?s=')); ?>"
+                        aria-label="Rechercher"
+                        class="inline-flex size-10 items-center justify-center text-beige transition-colors duration-300 hover:text-black">
+                        <svg class="size-6 md:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.5-3.5" />
+                        </svg>
+                    </a>
+
+                    <button type="button"
+                        id="burger-menu-btn"
+                        aria-controls="site-nav-menu"
+                        aria-expanded="false"
+                        aria-label="Ouvrir le menu"
+                        class="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border-2 border-black bg-beige text-black lg:hidden">
+                        <svg id="burger-icon-open" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                        <svg id="burger-icon-close" class="hidden size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
+
             </nav>
         </header>
 
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('burger-menu-btn');
+                const menu = document.getElementById('site-nav-menu');
+                const iconOpen = document.getElementById('burger-icon-open');
+                const iconClose = document.getElementById('burger-icon-close');
 
+                if (!btn || !menu) return;
+
+                const setOpen = (open) => {
+                    menu.classList.toggle('hidden', !open);
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+                    iconOpen?.classList.toggle('hidden', open);
+                    iconClose?.classList.toggle('hidden', !open);
+                };
+
+                btn.addEventListener('click', () => {
+                    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+                        setOpen(false);
+                        btn.focus();
+                    }
+                });
+            });
+        </script>
 
         <!-- hero -->
         <section class="relative h-svh overflow-hidden">
