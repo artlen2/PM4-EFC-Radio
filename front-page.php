@@ -361,7 +361,7 @@
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone23.png'); ?>" alt="img-nouvelles" class="w-80 absolute translate-y-70 -translate-x-60 rotate-2">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-115 absolute translate-y-70 -translate-x-60 rotate-2">
                     <h2 class="text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
                 </div>
                 <p class="text-3xl font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
