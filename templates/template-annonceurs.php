@@ -73,7 +73,7 @@ get_header(); ?>
 
                         <!-- logos -->
                         <?php if ($logo_image_url || $logo_url) : ?>
-                            <article class="bg-beige rounded-[24px] border-t-2 border-x-2 border-b-8 border-black p-6 flex flex-col gap-4">
+                            <article class="bg-beige rounded-[24px] border-t-2 border-x-2 border-b-8 border-black hover:border-violet hover:scale-102 hover:-rotate-1 transition-all duration-300 p-6 flex flex-col gap-4">
                                 <h2 class="text-2xl font-bold text-black">Logos</h2>
 
                                 <?php if ($logo_image_url) : ?>
@@ -84,7 +84,7 @@ get_header(); ?>
                                     <p class="text-black text-2xl max-md:text-xl">Téléchargez les logos utilisés par la radio.</p>
 
                                     <a href="<?php echo esc_url($logo_url); ?>" download
-                                        class="bg-white text-black font-bold no-underline text-center p-4 rounded-[30px] btn-press">
+                                        class="bg-white hover:bg-violet text-black  font-bold no-underline text-center p-4 rounded-[30px] btn-press">
                                         Télécharger les logos
                                     </a>
                                 <?php endif; ?>
@@ -93,7 +93,7 @@ get_header(); ?>
 
                         <!-- typos -->
                         <?php if ($typo_image_url || $typo_url) : ?>
-                            <article class="bg-beige rounded-[24px] border-t-2 border-x-2 border-b-8 border-black p-6 flex flex-col gap-4">
+                            <article class="bg-beige rounded-[24px] border-t-2 border-x-2 border-b-8 border-black hover:border-violet hover:scale-102 hover:rotate-1 transition-all duration-300 p-6 flex flex-col gap-4">
                                 <h2 class="text-2xl font-bold text-black">Typographie</h2>
 
                                 <?php if ($typo_image_url) : ?>
@@ -103,7 +103,7 @@ get_header(); ?>
                                 <?php if ($typo_url) : ?>
                                     <p class="text-black text-2xl max-md:text-xl">Téléchargez les polices d'écriture utilisées par la radio.</p>
                                     <a href="<?php echo esc_url($typo_url); ?>" download
-                                        class="bg-white text-black font-bold no-underline text-center p-4 rounded-[30px] btn-press">
+                                        class="bg-white hover:bg-violet text-black  font-bold no-underline text-center p-4 rounded-[30px] btn-press">
                                         Télécharger les typographies
                                     </a>
                                 <?php endif; ?>
