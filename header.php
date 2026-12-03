@@ -10,7 +10,7 @@
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
 
-    <!-- Accueil -->
+    <!-- Accueil / Hero -->
     <div class="relative">
 
         <header class="absolute inset-x-0 top-0 bg-transparent z-30 text-beige">
@@ -31,8 +31,8 @@
                 <?php
                 wp_nav_menu(array(
                     'theme_location' => 'main-menu',
-                    'container'      => false,
-                    'menu_class'     => 'flex flex-wrap items-center gap-4 md:gap-10 text-xl md:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
+                    'container' => false,
+                    'menu_class' => 'flex flex-wrap items-center gap-4 md:gap-10 text-xl md:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
                 ));
                 ?>
 
