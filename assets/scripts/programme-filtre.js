@@ -47,7 +47,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     filters.forEach(function (filter) {
-      filter.setAttribute('aria-pressed', String(filter.dataset.programmeDay === day));
+      const isActive = filter.dataset.programmeDay === day;
+      filter.classList.toggle('is-active', isActive);
+      filter.setAttribute('aria-pressed', String(isActive));
     });
     if (emptyState) {
       emptyState.hidden = visibleCards > 0;
