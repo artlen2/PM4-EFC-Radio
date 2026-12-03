@@ -50,7 +50,7 @@ if ($marquee_text === '') {
                 <?php foreach (str_split('Programmation') as $letter) : ?><span class="programme-titre-lettre" role="button" tabindex="0" aria-label="Faire rebondir la lettre <?php echo esc_attr($letter); ?>"><?php echo esc_html($letter); ?></span><?php endforeach; ?>
             </h1>
             <p class="mt-4 max-w-2xl text-base font-bold text-black/70 sm:text-lg">
-                Lorem ipsum ici
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam vestibulum nisl sit amet elit scelerisque, et ornare erat mattis. Proin tempor tortor eget luctus ullamcorper.
             </p>
         </div>
 
