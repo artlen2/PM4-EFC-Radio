@@ -84,8 +84,15 @@
 
                 if (!header) return;
 
+                const isAdminBar = document.body.classList.contains('admin-bar');
+
                 const updateScrollState = () => {
                     header.classList.toggle('is-scrolled', window.scrollY > 20);
+                    if (isAdminBar && window.innerWidth <= 600) {
+                        header.style.top = Math.max(0, 46 - window.scrollY) + 'px';
+                    } else {
+                        header.style.top = '';
+                    }
                 };
 
                 updateScrollState();

@@ -2195,3 +2195,9 @@ body.admin-bar #site-header {
     transition: none;
   }
 }
+
+@media (max-width: 1023px) {
+  #site-header.is-menu-open #site-header-bg .site-header-wave-multi {
+    display: none;
+  }
+}
