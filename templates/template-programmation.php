@@ -23,46 +23,35 @@ $programmes = get_posts([
 ]);
 
 $active_day = 'lundi';
-$marquee_text = '';
-if (function_exists('get_field')) {
-    $marquee_text = get_field('texte_defilant') ?: get_field('programmation_texte_defilant');
-}
-$marquee_text = trim((string) $marquee_text);
-if ($marquee_text === '') {
-    $marquee_text = '';
-}
 ?>
 
 <!-- la vague reste en haut avant le titre -->
-<svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
+<svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-black text-yellow md:h-24"
     viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
         d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
 </svg>
 
 <main class="programme-page overflow-x-clip bg-beige text-black">
-    <section class="programme-hero relative bg-beige px-4 pt-10 pb-8 sm:px-6 md:pt-14 md:pb-10 lg:px-8">
+    <section class="programme-hero relative bg-black px-4 pt-10 pb-8 text-white sm:px-6 md:pt-14 md:pb-10 lg:px-8">
         <div class="mx-auto max-w-6xl">
             <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
             <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
             <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
-            <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-orange" aria-label="Programmation">
+            <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet" aria-label="Programmation">
                 <?php foreach (str_split('Programmation') as $letter) : ?><span class="programme-titre-lettre" role="button" tabindex="0" aria-label="Faire rebondir la lettre <?php echo esc_attr($letter); ?>"><?php echo esc_html($letter); ?></span><?php endforeach; ?>
             </h1>
-            <p class="mt-4 max-w-2xl text-base font-bold text-black/70 sm:text-lg">
+            <p class="mt-4 max-w-2xl text-base font-bold text-white/75 sm:text-lg">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam vestibulum nisl sit amet elit scelerisque, et ornare erat mattis. Proin tempor tortor eget luctus ullamcorper.
             </p>
         </div>
-
     </section>
 
-    <!-- le texte de la bande se modifie dans les champs de la page wordpress -->
-    <div class="programme-marquee overflow-hidden bg-black py-3 text-orange" aria-label="Radio directe communautaire locale">
-        <div class="programme-marquee__track font-title text-sm font-black uppercase tracking-[0.15em] whitespace-nowrap sm:text-base">
-            <span><?php echo esc_html($marquee_text); ?>  <?php echo esc_html($marquee_text); ?> </span>
-            <span aria-hidden="true"><?php echo esc_html($marquee_text); ?>  <?php echo esc_html($marquee_text); ?> </span>
-        </div>
-    </div>
+    <svg class="-mb-px block h-12 w-full bg-beige text-black md:h-16" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V0 H0 Z" />
+    </svg>
 
     <section class="relative z-10 px-4 pt-8 pb-20 sm:px-6 md:pt-10 md:pb-28 lg:px-8" aria-label="Grille de programmation">
         <!-- les objets decoratifs restent dans les marges pour laisser les cards lisibles -->
@@ -112,9 +101,10 @@ if ($marquee_text === '') {
                             $image_url = get_the_post_thumbnail_url($programme, 'large') ?: '';
                         }
                         $theme = $card_index % 3;
+                        $side = $card_index % 2 === 0 ? 'left' : 'right';
                         $card_index++;
                         ?>
-                        <article class="programme-card programme-card--theme-<?php echo esc_attr((string) $theme); ?>"
+                        <article class="programme-card programme-card--<?php echo esc_attr($side); ?> programme-card--theme-<?php echo esc_attr((string) $theme); ?>"
                             data-programme-days="<?php echo esc_attr(implode(' ', $programme_days)); ?>">
                             <div class="programme-card__content">
                                 <h2><?php echo esc_html($title); ?></h2>
