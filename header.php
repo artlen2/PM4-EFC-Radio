@@ -28,47 +28,128 @@
             }
         }
 
+        /* Fond semi-transparent au scroll / menu ouvert (sans filter pour garder le SVG net) */
         #site-header-bg {
             position: absolute;
             inset: 0;
             z-index: -1;
             background-color: var(--color-orange, #ff8600);
-            filter: drop-shadow(0 4px 12px rgba(15, 14, 15, 0.14));
             opacity: 0;
             pointer-events: none;
-            transition: opacity 250ms ease;
+            transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         #site-header.is-scrolled #site-header-bg,
         #site-header.is-menu-open #site-header-bg {
-            opacity: 1;
+            opacity: 0.92;
         }
 
-        .site-header-wave {
+        /* Vagues animées 4 couleurs sous le header et le menu mobile */
+        .waves-stack {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .site-header-wave-multi {
             position: absolute;
             top: calc(100% - 1px);
             left: 0;
             width: 100%;
-            height: 1.25rem;
-            color: var(--color-orange, #ff8600);
-            transform: rotate(180deg);
-            pointer-events: none;
+            height: 2.75rem;
         }
 
-        #site-header-bg .site-header-wave {
+        @media (min-width: 768px) {
+            .site-header-wave-multi {
+                height: 3.75rem;
+            }
+        }
+
+        /* Apparition en cascade (vague par vague avec opacité) */
+        .waves-reveal {
+            opacity: 0;
+            transform: translateY(-12px);
+            transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .waves-reveal--1 {
+            transition-delay: 0ms;
+        }
+
+        .waves-reveal--2 {
+            transition-delay: 60ms;
+        }
+
+        .waves-reveal--3 {
+            transition-delay: 120ms;
+        }
+
+        .waves-reveal--4 {
+            transition-delay: 180ms;
+        }
+
+        #site-header.is-scrolled .waves-reveal,
+        #site-header.is-menu-open .waves-reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mouvement horizontal continu à vitesses différentes (sans will-change pour éviter la pixelisation) */
+        .waves-stack__layer--orange {
+            color: var(--color-orange, #ff8600);
+            animation: rcm-wave-move 6s linear infinite;
+        }
+
+        .waves-stack__layer--yellow {
+            color: var(--color-yellow, #fdbe00);
+            animation: rcm-wave-move 9s linear infinite reverse;
+        }
+
+        .waves-stack__layer--violet {
+            color: var(--color-violet, #a768f4);
+            animation: rcm-wave-move 7.5s linear infinite;
+        }
+
+        .waves-stack__layer--purple {
+            color: var(--color-purple, #540d6e);
+            animation: rcm-wave-move 11.5s linear infinite reverse;
+        }
+
+        @keyframes rcm-wave-move {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-240px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .waves-stack__layer {
+                animation: none;
+            }
+
+            .waves-reveal {
+                transition: none;
+            }
+        }
+
+        #site-header-bg .site-header-wave-multi {
             display: block;
         }
 
-        #site-nav-menu .site-header-wave {
+        #site-nav-menu .site-header-wave-multi {
             display: none;
         }
 
         #site-nav-menu.is-mobile-open {
-            background-color: var(--color-orange, #ff8600);
-            filter: drop-shadow(0 8px 14px rgba(15, 14, 15, 0.14));
+            background-color: rgba(255, 134, 0, 0.92);
         }
 
-        #site-nav-menu.is-mobile-open .site-header-wave {
+        #site-nav-menu.is-mobile-open .site-header-wave-multi {
             display: block;
         }
 
@@ -89,20 +170,13 @@
             font-size: 1rem;
         }
 
-        @media (min-width: 768px) {
-            .site-header-wave {
-                height: 1.65rem;
-            }
-        }
-
         /* Desktop (lg+) : sous-menu caché, affiché uniquement au survol / focus */
         @media (min-width: 1024px) {
             #site-nav-menu.is-mobile-open {
                 background-color: transparent;
-                filter: none;
             }
 
-            #site-nav-menu.is-mobile-open .site-header-wave {
+            #site-nav-menu.is-mobile-open .site-header-wave-multi {
                 display: none;
             }
 
@@ -141,12 +215,9 @@
     <div class="relative">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond + vague du bas (opacité 0 -> 1 au scroll ou à l'ouverture du menu) -->
+            <!-- Fond + vagues animées du bas (opacité 0 -> 0.92 au scroll ou à l'ouverture du menu) -->
             <div id="site-header-bg" aria-hidden="true">
-                <svg class="site-header-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
-                    <path fill="currentColor"
-                        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-                </svg>
+                <?php get_template_part('templates/vagues-animees'); ?>
             </div>
 
             <nav class="relative flex w-full items-center justify-between gap-4 px-4 py-3 md:px-8" aria-label="Navigation principale">
@@ -162,7 +233,7 @@
                     ?>
                 </a>
 
-                <!-- Menu principal (même style sur PC et mobile + vague en bas sur mobile) -->
+                <!-- Menu principal -->
                 <div id="site-nav-menu"
                     class="hidden absolute inset-x-0 top-full w-full px-6 pb-6 pt-2 text-beige lg:static lg:block lg:w-auto lg:bg-transparent lg:p-0">
                     <?php
@@ -172,10 +243,7 @@
                         'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
                     ));
                     ?>
-                    <svg class="site-header-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-                        <path fill="currentColor"
-                            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-                    </svg>
+                    <?php get_template_part('templates/vagues-animees'); ?>
                 </div>
 
                 <!-- Recherche + bouton burger à droite -->
@@ -266,7 +334,6 @@
                 <div class="absolute left-1/2 top-[10%] z-10 aspect-[1440/900] w-[min(77vw,130svh)] -translate-x-1/2 lg:scale-115">
                     <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
                 </div>
-
 
             <?php else : ?>
                 <!-- titre -->

@@ -1893,3 +1893,50 @@ main.container > *:not(.w-screen, .full-bleed) {
     padding-top: 10rem;
   }
 }
+
+/* ========== Vagues animées multi-couleurs ========== */
+.waves-stack {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.waves-stack__layer {
+  will-change: transform;
+}
+
+.waves-stack__layer--orange {
+  color: var(--color-orange);
+  animation: rcm-wave-move 5.5s linear infinite;
+}
+
+.waves-stack__layer--yellow {
+  color: var(--color-yellow);
+  animation: rcm-wave-move 8s linear infinite reverse;
+}
+
+.waves-stack__layer--violet {
+  color: var(--color-violet);
+  animation: rcm-wave-move 6.5s linear infinite;
+}
+
+.waves-stack__layer--purple {
+  color: var(--color-purple);
+  animation: rcm-wave-move 10.5s linear infinite reverse;
+}
+
+@keyframes rcm-wave-move {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-240px, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waves-stack__layer {
+    animation: none;
+  }
+}
