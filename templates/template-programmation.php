@@ -78,19 +78,17 @@ $project_copy = [
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute left-[1%] top-12 z-0 w-40 sm:w-56 md:w-64">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[1%] top-24 z-0 w-28 sm:w-36">
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[3%] top-[34rem] z-0 w-28 sm:w-36">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute left-[1%] top-[52rem] z-0 w-28 sm:w-36 md:w-40">
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[2%] top-[58rem] z-0 w-28 sm:w-36 md:w-40">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute right-[1%] top-[84rem] z-0 w-28 sm:w-36 md:w-40">
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[2%] top-[82rem] z-0 w-28 sm:w-36 md:w-40">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[1%] top-[68rem] z-0 w-28 sm:w-36 md:w-40">
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[4%] top-[108rem] z-0 w-28 sm:w-36 md:w-40">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute right-[1%] top-[104rem] z-0 w-28 sm:w-36">
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[4%] top-[130rem] z-0 w-28 sm:w-36">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[1%] top-[122rem] z-0 w-28 sm:w-36 md:w-40">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute right-[1%] top-[138rem] z-0 w-40 sm:w-56 md:w-64">
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[2%] top-[158rem] z-0 w-28 sm:w-36 md:w-40">
         </div>
 
         <!-- les objets decoratifs restent dans les marges pour laisser les cards lisibles -->
@@ -185,17 +183,17 @@ $project_copy = [
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" data-programme-megaphone
                 class="programme-project-megaphone">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute left-[8%] top-3 z-0 w-28 sm:w-36">
+                class="soutenir-draggable donation-float pointer-events-auto absolute left-[8%] top-[8%] z-0 w-28 sm:w-36">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[38%] top-3 z-0 w-28 sm:w-36">
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[10%] top-[24%] z-0 w-28 sm:w-36">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute right-[8%] top-3 z-0 w-40 sm:w-56 md:w-64">
+                class="soutenir-draggable donation-float pointer-events-auto absolute right-[6%] bottom-[3%] z-0 w-40 sm:w-56 md:w-64">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[38%] bottom-3 z-0 w-28 sm:w-36 md:w-40">
+                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[38%] bottom-[12%] z-0 w-28 sm:w-36 md:w-40">
         </div>
 
         <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
-            <div class="relative z-10 md:pl-32">
+            <div class="relative z-10">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
                     <?php echo esc_html($project_copy['heading']); ?>
                 </h2>

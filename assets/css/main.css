@@ -954,9 +954,9 @@ main.programme-single {
 
 .programme-project-megaphone {
   position: absolute;
-  top: 50%;
-  left: -5rem;
-  width: clamp(20rem, 30vw, 32rem);
+  top: 40%;
+  left: -7rem;
+  width: clamp(30rem, 42vw, 42rem);
   height: auto;
   transform: translateY(-50%) rotate(-10deg);
 }
