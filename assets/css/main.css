@@ -742,13 +742,21 @@ main.programme-single {
 .programme-hero__glow--violet {
   top: -4rem;
   left: 28%;
-  background: radial-gradient(ellipse, rgba(167, 104, 244, 0.42), transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    rgba(167, 104, 244, 0.42),
+    transparent 70%
+  );
 }
 
 .programme-hero__glow--orange {
   top: 0;
   left: -12%;
-  background: radial-gradient(ellipse, rgba(255, 134, 0, 0.32), transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 134, 0, 0.32),
+    transparent 70%
+  );
   animation-delay: -5s;
 }
 
@@ -2313,6 +2321,152 @@ body.admin-bar #site-header {
     animation: none;
   }
   .waves-reveal {
+    transition: none;
+  }
+}
+
+/* ========== Météo dynamique ========== */
+.meteo-sun-spin {
+  animation: meteo-sun-spin 28s linear infinite;
+}
+
+.meteo-cloud-float {
+  animation: meteo-cloud-float 5.5s ease-in-out infinite;
+}
+
+.meteo-icon-float {
+  animation: meteo-icon-float 3.8s ease-in-out infinite;
+}
+
+.meteo-live-dot {
+  animation: meteo-live-pulse 1.8s ease-in-out infinite;
+}
+
+.meteo-tide-arrow--up {
+  animation: meteo-arrow-up 1.8s ease-in-out infinite;
+}
+
+.meteo-tide-arrow--down {
+  animation: meteo-arrow-down 1.8s ease-in-out infinite;
+}
+
+.meteo-humidity-fill {
+  width: 0%;
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meteo-hour-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 380ms ease,
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
+}
+
+.meteo-widget.is-visible .meteo-hour-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meteo-widget.is-visible .meteo-hour-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(15, 14, 15, 0.14);
+}
+
+.meteo-hour-card img {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.meteo-hour-card:hover img {
+  transform: scale(1.16) rotate(-6deg);
+}
+
+.meteo-tile {
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms ease;
+}
+
+.meteo-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(15, 14, 15, 0.1);
+}
+
+@keyframes meteo-sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes meteo-cloud-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-8px, -6px);
+  }
+}
+
+@keyframes meteo-icon-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.03);
+  }
+}
+
+@keyframes meteo-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes meteo-arrow-up {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes meteo-arrow-down {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteo-sun-spin,
+  .meteo-cloud-float,
+  .meteo-icon-float,
+  .meteo-live-dot,
+  .meteo-tide-arrow--up,
+  .meteo-tide-arrow--down {
+    animation: none;
+  }
+  .meteo-hour-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .meteo-humidity-fill,
+  .meteo-tile {
     transition: none;
   }
 }
