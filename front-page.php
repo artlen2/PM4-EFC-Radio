@@ -361,16 +361,16 @@
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-115 absolute translate-y-70 -translate-x-60 rotate-2">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-110 absolute translate-y-75 -translate-x-60 rotate-2">
                     <h2 class="text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
                 </div>
-                <p class="text-3xl font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
+                <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
                     actualités locales, vie communautaire, culture et sport.
                     Toute l'info de chez nous, racontée par votre radio.</p>
-                <div class="flex items-center gap-4 mt-8 ml-[35px]">
+                <div class="flex items-center gap-4 mt-12 ml-[35px] rotate-3">
                     <!-- lien vers nouvelles -->
                     <a class="flex shrink-0 w-[250px] items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_post_type_archive_link('post')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/arrow.png'); ?>" alt="flêche" class="w-25 h-auto shrink-0">
+
                 </div>
             </div>
             <!-- cartes et bouton (colonne de droite) -->
@@ -388,19 +388,105 @@
                     foreach ($dernieres_nouvelles as $nouvelle) :
                         $image = get_the_post_thumbnail_url($nouvelle->ID, 'medium');
                         $titre = get_the_title($nouvelle);
-                        $date = get_the_date('j F Y', $nouvelle);
+                        $date = get_the_date('j M. Y', $nouvelle);
                         $lien = get_permalink($nouvelle);
+                        $categories = get_the_category($nouvelle->ID);
                     ?>
-                        <a href="<?php echo esc_url($lien); ?>" class="min-w-0 no-underline">
-                            <div class="flex h-[250px] overflow-hidden rounded-[1.5rem] bg-gray-200">
-                                <?php if ($image) : ?>
-                                    <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" class="h-full w-full object-cover">
-                                <?php endif; ?>
+                        <a href="<?php echo esc_url($lien); ?>" class="min-w-0 no-underline group">
+                            <div class="bg-white rounded-[2rem] overflow-hidden flex flex-col btn-press h-[450px]">
+                                <!-- image -->
+                                <div class="h-[250px] overflow-hidden bg-gray-200">
+                                    <?php if ($image) : ?>
+                                        <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                                    <?php endif; ?>
+                                </div>
+                                <!-- infos -->
+                                <div class="p-5 flex flex-col gap-2 flex-1">
+                                    <?php if (!empty($categories)) : ?>
+                                        <p class="text-orange text-xs font-bold uppercase tracking-widest"><?php echo esc_html($categories[0]->name); ?></p>
+                                    <?php endif; ?>
+                                    <h3 class="text-black text-lg font-bold leading-snug"><?php echo esc_html($titre); ?></h3>
+                                    <p class="text-black/40 text-sm mt-auto"><?php echo esc_html($date); ?></p>
+                                </div>
                             </div>
-                            <p class="archivo mb-2 text-white text-sm mt-2"><?php echo esc_html($date); ?></p>
-                            <h3 class="text-lg font-bold uppercase"><?php echo esc_html($titre); ?></h3>
                         </a>
                     <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Concours et Radio Bingo -->
+    <?php
+    // 4 concours en cours (date de fin pas encore passée)
+    $maintenant = current_time('timestamp');
+    $concours_accueil = [];
+    foreach (get_posts(['post_type' => 'concours', 'numberposts' => -1]) as $concours) {
+        $fin_brute = function_exists('get_field') ? get_field('concours_date_time_end', $concours->ID) : '';
+        $fin_date  = $fin_brute ? DateTime::createFromFormat('d/m/Y g:i a', $fin_brute, wp_timezone()) : false;
+        $fin_ts    = $fin_date ? $fin_date->getTimestamp() : ($fin_brute ? strtotime($fin_brute) : false);
+        if ($fin_ts && $fin_ts < $maintenant) {
+            continue; // concours terminé
+        }
+        $concours_accueil[] = $concours;
+        if (count($concours_accueil) === 4) {
+            break;
+        }
+    }
+
+    // page qui utilise le template concours
+    $pages_concours = get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'templates/template-concours.php'])
+        ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
+    $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
+    $objets = get_template_directory_uri() . '/assets/objets/';
+    ?>
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] overflow-hidden bg-beige">
+        <!-- image de plage en fondu à gauche -->
+        <img src="<?php echo esc_url($objets . 'plage.png'); ?>" alt="" aria-hidden="true"
+            class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block"
+            style="-webkit-mask-image: linear-gradient(to right, #000 40%, transparent); mask-image: linear-gradient(to right, #000 40%, transparent);">
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-12 px-4 py-24 lg:px-24 items-center">
+            <!-- cartes des concours (colonne de gauche) -->
+            <div class="flex flex-col gap-6 w-full max-w-[400px] mx-auto lg:mx-0 pr-5">
+                <?php if ($concours_accueil) : ?>
+                    <?php foreach ($concours_accueil as $concours) : ?>
+                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="flex gap-3 rounded-[1.25rem] bg-white/90 p-2.5 no-underline bg-white p-3  w-150 hover:scale-110 transition-transform duration-300">
+                            <div class="h-[130px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-xl mr-2">
+                                <?php if (has_post_thumbnail($concours)) : ?>
+                                    <?php echo get_the_post_thumbnail($concours, 'thumbnail', ['class' => 'h-full w-full object-cover']); ?>
+                                <?php endif; ?>
+                            </div>
+                            <div class="flex min-w-0 flex-col gap-1">
+                                <span class="self-start rounded-full bg-orange px-2 py-0.5 text-[9px] font-bold uppercase text-white">En cours</span>
+                                <h3 class="archivo text-sm uppercase leading-tight text-black"><?php echo esc_html(get_the_title($concours)); ?></h3>
+                                <p class="text-[9px] leading-snug text-black/80"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($concours->post_content), 25)); ?></p>
+                            </div>
+                        </a>
+                    <?php endforeach; ?>
+                <?php else : ?>
+                    <div class="rounded-[1.25rem] bg-white/90 p-5">
+                        <h3 class="archivo text-sm uppercase text-black">Aucun concours en cours</h3>
+                        <p class="text-xs text-black/80">Restez à l'écoute pour nos prochains concours !</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <!-- titre, texte et bouton (colonne de droite) -->
+            <div class="relative flex flex-col items-end text-right">
+                <!-- radio et points -->
+                <div class="relative mr-16 h-[190px] w-[250px]">
+                    <img src="<?php echo esc_url($objets . 'rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-contain">
+                    <img src="<?php echo esc_url($objets . 'radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-1/2 w-[130px] -translate-x-1/2 -translate-y-1/2">
+                </div>
+                <div class="relative -mt-12 flex items-center gap-2">
+                    <h2 class="archivo text-5xl uppercase leading-[0.9] text-black">Concours<br>&amp; Radio Bingo</h2>
+                    <img src="<?php echo esc_url($objets . 'exclamation_point.png'); ?>" alt="" aria-hidden="true" class="w-[70px]">
+                </div>
+                <p class="mt-6 max-w-[400px] text-lg font-light text-black">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
+                <div class="mt-4 flex w-full max-w-[400px] items-end justify-between">
+                    <img src="<?php echo esc_url($objets . 'Personnage.png'); ?>" alt="Mascotte boombox" class="w-[140px]">
+                    <a class="flex w-[150px] items-center justify-center min-h-11 rounded-full bg-violet text-xl font-bold text-white btn-press mb-12" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
                 </div>
             </div>
         </div>
