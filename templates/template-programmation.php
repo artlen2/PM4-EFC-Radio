@@ -77,22 +77,16 @@ $project_copy = [
         <div class="programme-floating-art absolute inset-0 z-0" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute left-[3%] top-12 z-0 w-32 sm:left-[7%] sm:w-44 md:w-56">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[2%] top-[28rem] z-0 w-36 sm:right-[6%] sm:w-48 md:w-60">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[12%] top-24 z-0 w-14 sm:right-[16%] sm:w-20">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute left-[5%] top-[52rem] z-0 w-20 sm:left-[10%] sm:w-28">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[8%] top-[38rem] z-0 w-14 sm:w-20">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute left-[14%] top-[84rem] z-0 w-16 sm:left-[18%] sm:w-24">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[14%] top-[68rem] z-0 w-16 sm:right-[18%] sm:w-24">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute right-[4%] top-[104rem] z-0 w-14 sm:right-[8%] sm:w-20">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute bottom-24 left-[5%] z-0 w-14 sm:left-[10%] sm:w-20">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[2%] top-[122rem] z-0 w-16 sm:left-[6%] sm:w-24">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" data-soutenir-draggable
@@ -101,8 +95,8 @@ $project_copy = [
 
         <!-- les objets decoratifs restent dans les marges pour laisser les cards lisibles -->
         <div class="programme-side-art z-20" aria-hidden="true">
-            <img class="programme-side-art__megaphone soutenir-draggable donation-float" data-soutenir-draggable src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" loading="lazy">
-            <img class="programme-side-art__microphone soutenir-draggable donation-float donation-float-delayed" data-soutenir-draggable src="<?php echo esc_url(get_theme_file_uri('assets/objets/micro.png')); ?>" alt="" loading="lazy">
+            <img class="programme-side-art__megaphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" loading="lazy">
+            <img class="programme-side-art__microphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/micro.png')); ?>" alt="" loading="lazy">
         </div>
 
         <div class="relative z-10 mx-auto max-w-6xl">
@@ -188,6 +182,8 @@ $project_copy = [
 
     <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
         <div class="programme-project-art pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt=""
+                class="programme-project-megaphone">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float pointer-events-auto absolute right-[4%] top-12 z-0 w-16 sm:w-24">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" data-soutenir-draggable
@@ -196,12 +192,10 @@ $project_copy = [
                 class="soutenir-draggable donation-float pointer-events-auto absolute left-[24%] top-8 z-0 w-28 sm:left-[30%] sm:w-40">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" data-soutenir-draggable
                 class="soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute right-[32%] bottom-8 z-0 w-16 sm:w-24">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" data-soutenir-draggable
-                class="soutenir-draggable donation-float pointer-events-auto absolute left-[3%] bottom-12 z-0 w-24 sm:w-36">
         </div>
 
         <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
-            <div class="relative z-10 md:pl-10">
+            <div class="relative z-10 md:pl-32">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
                     <?php echo esc_html($project_copy['heading']); ?>
                 </h2>
@@ -272,7 +266,7 @@ $project_copy = [
         </div>
     </section>
 
-    <svg class="block h-12 w-full bg-beige text-violet md:h-16" viewBox="0 0 1440 100"
+    <svg class="block h-12 w-full bg-violet text-beige md:h-16" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />

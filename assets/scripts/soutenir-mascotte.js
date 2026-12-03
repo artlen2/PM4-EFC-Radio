@@ -8,6 +8,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
   }
 
   const noMotion = element.hasAttribute('data-soutenir-no-motion');
+  const dragLayer = element.closest('.programme-floating-art, .programme-project-art');
   if (noMotion) {
     element.classList.remove('donation-float', 'soutenir-star-float');
   }
@@ -51,6 +52,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       },
     };
 
+    dragLayer?.classList.add('is-dragging-art');
     element.classList.add('is-dragging');
     element.setPointerCapture(event.pointerId);
   });
@@ -91,6 +93,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       element.classList.add('is-falling');
     }
     element.classList.remove('is-dragging');
+    dragLayer?.classList.remove('is-dragging-art');
 
     if (element.hasPointerCapture(event.pointerId)) {
       element.releasePointerCapture(event.pointerId);
