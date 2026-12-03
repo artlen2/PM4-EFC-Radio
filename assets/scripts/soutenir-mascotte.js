@@ -1,7 +1,12 @@
 // animation bonhome disque
 
 // ajout aussi de nouvelles animations pour tt les vecteurs (drag drop)
-document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
+document.querySelectorAll(
+  '[data-soutenir-draggable], .programme-floating-art > img, .programme-project-art > img:not([data-programme-megaphone])',
+).forEach((element) => {
+  element.setAttribute('data-soutenir-draggable', '');
+  element.classList.add('soutenir-draggable');
+
   const section = element.closest('section');
   if (!section) {
     return;
