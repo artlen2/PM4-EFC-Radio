@@ -1973,7 +1973,7 @@ main.programme-single {
   overflow: visible;
   color: var(--color-white);
   font-family: var(--font-title);
-  font-size: clamp(2.25rem, 7vw, 6rem);
+  font-size: clamp(1.85rem, 5vw, 4.25rem);
   font-weight: 1000;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -2260,7 +2260,7 @@ main.programme-single {
   }
 
   .news-single .news-story__headline {
-    font-size: clamp(2.2rem, 10.5vw, 3.75rem);
+    font-size: clamp(1.85rem, 8.5vw, 3rem);
   }
 
   .news-single .news-story__body {

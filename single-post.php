@@ -150,7 +150,6 @@ $blog_url = $blog_page_id
                             Mode sombre
                         </button>
                     </div>
-                    <p class="news-story__eyebrow">À lire dans la Matanie</p>
                     <div class="news-single__content">
                         <?php the_content(); ?>
 
