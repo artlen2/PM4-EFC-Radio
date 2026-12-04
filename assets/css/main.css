@@ -455,37 +455,51 @@ Version: 1.0
   }
 }
 
-/* Bouton Québec 511 par-dessus la carte Google */
+/* Carte des routes : cadre blanc arrondi comme la carte d'annonce (maquette Figma) */
 .carte-routes {
   position: relative;
-  border: 3px solid var(--color-black);
-  border-radius: 2rem;
-  overflow: hidden;
-  box-shadow: 6px 7px 0 var(--color-black);
+  padding: 0.75rem;
+  background: var(--color-white);
+  border-radius: 3rem;
 }
 
+.carte-routes__inner {
+  position: relative;
+  height: 100%;
+  border-radius: 2.25rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google */
 .carte-routes .btn-quebec511 {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: 0;
+  left: 0;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 12px 14px;
-  min-width: 185px;
-  background: #fff;
-  color: #1a73e8;
-  font-family: Roboto, Arial, sans-serif;
+  gap: 8px;
+  min-width: 205px;
+  min-height: 58px;
+  padding: 14px 20px 12px 26px;
+  background: #EFF0F4;
+  color: var(--color-black);
+  font-family: var(--font-title);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 800;
   text-decoration: none;
-  border-radius: 2px;
-  box-shadow: 0 1px 4px -1px rgba(0, 0, 0, 0.3);
+  border-bottom-right-radius: 1.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carte-routes .btn-quebec511 p {
+  padding-left: 0;
 }
 
 .carte-routes .btn-quebec511:hover {
-  background: #f1f3f4;
+  background: var(--color-orange-light);
+  color: var(--color-white);
 }
 
 /* ==========  À propos ========== */
@@ -1319,38 +1333,6 @@ main.programme-single {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .programme-hero__glow {
-    animation: none;
-  }
-
-  .programme-hero__mascot {
-    animation: none;
-  }
-
-  .programme-hero__mascot .programme-hero__note {
-    animation: none !important;
-  }
-
-  .programme-floating-art::before,
-  .section-meteo::before,
-  #home-contests::before {
-    animation: none;
-  }
-
-  .programme-card {
-    animation: none;
-  }
-
-  .programme-titre-lettre.is-bouncing {
-    animation: none;
-  }
-
-  .programme-side-art img {
-    transition: none;
-  }
-}
-
 /* ==========  Nouvelle ========== */
 .news-card {
   box-shadow: 0 6px 0 var(--color-purple);
@@ -2158,23 +2140,6 @@ main.programme-single {
   outline-color: var(--color-yellow);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .news-single .news-nav-card--previous:hover {
-    transform: none;
-    box-shadow: 0 6px 0 var(--color-black);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .news-single .news-story__ticker-track {
-    animation: none;
-  }
-
-  .news-single__vector {
-    animation: none;
-  }
-}
-
 @media (max-width: 540px) {
   .news-single__vector {
     opacity: 0.5;
@@ -2917,26 +2882,6 @@ body.admin-bar #site-header {
   isolation: isolate;
 }
 
-.section-meteo::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 3rem 0;
-  border-radius: 48%;
-  background: radial-gradient(
-    ellipse 34% 30% at 10% 22%,
-    rgb(167, 104, 244) 0%,            /* --color-violet */
-    rgba(167, 104, 244, 0.836) 30%,   /* --color-violet */
-    rgba(84, 13, 110, 0.562) 58%,      /* --color-purple */
-    rgba(84, 13, 110, 0.322) 78%,
-    transparent 100%
-  );
-  filter: blur(64px) saturate(3);
-  pointer-events: none;
-  animation: programme-beige-glow 26s ease-in-out infinite alternate;
-  opacity: 0.15;
-}
-
 #home-contests {
   isolation: isolate;
 }
@@ -2988,15 +2933,40 @@ body.admin-bar #site-header {
   opacity: 0.9;
 }
 
-.vecteur-route--personnage {
-  max-width: none;
+/* étoiles à leur position (--pos), mais ramenées dans la marge à gauche
+   des cartes si elles risquent de les toucher */
+.vecteur-route--marge {
+  --gouttiere: calc((100vw - var(--container-w, 100vw)) / 2 + 2rem);
+  --largeur: min(var(--taille, 5rem), max(0px, calc(var(--gouttiere) - 1rem)));
+  display: none;
+  width: var(--largeur);
+  left: max(0px, min(var(--pos, 2%), calc(var(--gouttiere) - var(--largeur) - 0.5rem)));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .vecteur-route {
-    animation: none;
-  }
+/* étoiles placées librement (espace entre la météo et les routes) */
+.vecteur-route--libre {
+  display: none;
+  width: var(--taille, 3rem);
+  left: var(--pos, 20%);
+}
 
+/* étoile à 4 branches teintée en orange pâle de la DA */
+.vecteur-route--orange-pale {
+  aspect-ratio: 1;
+  background: var(--color-orange-light);
+  -webkit-mask: url("../objets/Star.png") center / contain no-repeat;
+  mask: url("../objets/Star.png") center / contain no-repeat;
+}
+
+@media (width >= 64rem) {
+  .vecteur-route--marge,
+  .vecteur-route--libre {
+    display: block;
+  }
+}
+
+.vecteur-route--personnage {
+  max-width: none;
 }
 
 .titre-section-accueil {
@@ -3041,17 +3011,6 @@ body.admin-bar #site-header {
   }
   50% {
     transform: rotate(8deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .titre-section-accueil {
-    transition: none;
-  }
-
-  .micro-emissions-flottant {
-    animation: none;
-    transition: none;
   }
 }
 
@@ -3180,12 +3139,6 @@ body.admin-bar #site-header {
   width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .titre-section-accueil__lettre.is-bouncing {
-    animation: none;
-  }
-}
-
 .apparition-defilement {
   opacity: 0;
   translate: 0 1.5rem;
@@ -3215,16 +3168,6 @@ body.admin-bar #site-header {
 
 .programme-card.apparition-defilement {
   animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .apparition-defilement,
-  .apparition-defilement.est-visible {
-    opacity: 1;
-    translate: none;
-    transition: none;
-    will-change: auto;
-  }
 }
 
 .mascotte-meteo {
@@ -3330,20 +3273,6 @@ body.admin-bar #site-header {
   100% {
     opacity: 0;
     transform: translate3d(0.8rem, -2.4rem, 0) rotate(12deg) scale(1.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mascotte-meteo,
-  .mascotte-meteo:is(:hover, :focus-visible),
-  .mascotte-meteo.est-animee,
-  .mascotte-meteo.saute,
-  .mascotte-concours-accueil {
-    animation: none;
-  }
-
-  .mascotte-meteo.est-animee .mascotte-meteo__note-musicale {
-    animation: none;
   }
 }
 

@@ -13,9 +13,7 @@ const revealTargets = document.querySelectorAll([
   '#home-contests .home-contest-card',
 ].join(', '));
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (reduceMotion || !('IntersectionObserver' in window)) {
+if (!('IntersectionObserver' in window)) {
   revealTargets.forEach((target) => target.classList.add('est-visible'));
 } else {
   const revealObserver = new IntersectionObserver((entries) => {

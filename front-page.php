@@ -18,7 +18,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 items-start px-4 py-12">
 
             <!-- titre et texte -->
-            <div class="mb-50 -rotate-3 mt-3">
+            <div class="mb-16 lg:mb-0 -rotate-3 mt-3">
                 <div>
                     <h2 class="titre-section-accueil titre-section-accueil--meteo text-orange text-right uppercase">En direct de la région</h2>
                     <button type="button" class="mascotte-meteo" aria-label="Faire sauter le personnage">
@@ -189,7 +189,7 @@
                                     <div class="relative">
                                         <h4 class="text-sm text-beige font-title font-black uppercase tracking-wide mb-2">Marée</h4>
                                         <!-- montante / descendante -->
-                                        <p class="flex items-center gap-2 font-title font-black text-2xl uppercase leading-none wrap-break-word">
+                                        <p class="flex items-center gap-2 font-title font-black text-xl uppercase leading-none wrap-break-word">
                                             <span><?php echo $meteo['maree']['montante'] ? 'Montante' : 'Descendante'; ?></span>
                                             <span class="inline-block <?php echo $meteo['maree']['montante'] ? 'meteo-tide-arrow--up' : 'meteo-tide-arrow--down'; ?>" aria-hidden="true">
                                                 <?php echo $meteo['maree']['montante'] ? '↑' : '↓'; ?>
@@ -311,14 +311,28 @@
 
         </div>
         <!-- état des routes -->
-        <div class="vecteurs-routes relative isolate grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 py-12 mb-20 lg:h-[600px] lg:box-content">
-            <div class="vecteurs-routes__calque pointer-events-none absolute inset-0 z-0 overflow-visible" aria-hidden="true">
+        <div class="vecteurs-routes relative isolate grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 pt-12 lg:pt-16 pb-12 mb-20 lg:h-[600px] lg:box-content">
+            <div class="vecteurs-routes__calque pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
+                <!-- marge de gauche : en zigzag pour pas que ce soit tapponé -->
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
-                    class="vecteur-route soutenir-attraper donation-float absolute left-[2%] top-[8%] w-16 sm:w-20">
+                    class="vecteur-route soutenir-attraper donation-float absolute vecteur-route--marge top-[-4%]" style="--pos: 1%; --taille: 5rem;">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star5.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute vecteur-route--marge top-[16%]" style="--pos: 9%; --taille: 3rem;">
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star3.png'); ?>" alt=""
-                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute left-[2%] top-[48%] w-16 sm:w-20">
+                    class="vecteur-route soutenir-attraper donation-float absolute vecteur-route--marge top-[36%]" style="--pos: 2%; --taille: 4.5rem;">
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
-                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute left-[10%] top-[58%] w-12 sm:w-16">
+                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute vecteur-route--marge top-[58%]" style="--pos: 9%; --taille: 3.5rem;">
+
+                <!-- marge à côté du texte de la météo (au-dessus des routes) -->
+                <div class="vecteur-route vecteur-route--orange-pale soutenir-attraper donation-float absolute vecteur-route--marge top-[-17rem]" style="--pos: 3%; --taille: 3.5rem;"></div>
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute vecteur-route--marge top-[-10rem]" style="--pos: 9%; --taille: 2.5rem;">
+
+                <!-- espace entre la météo et les routes -->
+                <div class="vecteur-route vecteur-route--orange-pale soutenir-attraper donation-float donation-float-delayed absolute vecteur-route--libre top-[-2.5rem]" style="--pos: 18%; --taille: 3rem;"></div>
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star5.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float absolute vecteur-route--libre top-[-1rem]" style="--pos: 31%; --taille: 2.25rem;">
+                <div class="vecteur-route vecteur-route--orange-pale soutenir-attraper donation-float absolute vecteur-route--libre top-[-3rem]" style="--pos: 43%; --taille: 2.75rem;"></div>
             </div>
             <!-- annonce -->
             <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
@@ -351,6 +365,7 @@
             <!-- état des routes -->
             <div class="relative z-10 h-[400px] lg:h-full">
                 <div class="carte-routes h-full">
+                    <div class="carte-routes__inner">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     <!-- bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google -->
                     <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
@@ -359,6 +374,7 @@
                             <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
                         </svg>
                     </a>
+                    </div>
                 </div>
 
             </div>
@@ -467,6 +483,14 @@
                     $image = efc_image_en_cours($carte['id']);
                     // minutes -> "15:30"
                     $heure = sprintf('%02d:%02d', intdiv($carte['debut'], 60) % 24, $carte['debut'] % 60);
+                    // texte de la pastille : maintenant / passé / prochainement
+                    if ($est_passee) {
+                        $statut = 'Passé';
+                    } elseif ($carte['debut'] <= $minutes_actuelles) {
+                        $statut = 'Maintenant';
+                    } else {
+                        $statut = 'Prochainement';
+                    }
                 ?>
                     <!-- card (plus large si en cours, transparente si passée) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
@@ -488,7 +512,7 @@
                             $description = get_field('description', $carte['id']) ?: get_post_field('post_content', $carte['id']);
                             ?>
                             <div class="carte-emission-accueil__details flex flex-col justify-center gap-2 text-white">
-                                <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase"><?php echo esc_html($heure); ?></span>
+                                <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase"><?php echo esc_html($statut); ?></span>
                                 <h3 class="archivo text-xl uppercase"><?php echo esc_html($carte['titre']); ?></h3>
                                 <p class="text-sm"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($description), 25)); ?></p>
                             </div>
