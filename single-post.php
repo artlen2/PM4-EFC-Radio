@@ -26,12 +26,12 @@ $blog_url = $blog_page_id
 <main
     class="news-single relative isolate overflow-x-clip bg-violet py-6 font-sans text-black sm:py-8">
     <div class="news-single__decorations" aria-hidden="true">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" class="news-single__vector news-single__vector--star-one">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-one">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" class="news-single__vector news-single__vector--star-two">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-two">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="news-single__vector news-single__vector--star-three">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse8.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-three">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" class="news-single__vector news-single__vector--star-one soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-one soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" class="news-single__vector news-single__vector--star-two soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-two soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="news-single__vector news-single__vector--star-three soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse8.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-three soutenir-attraper pointer-events-auto">
     </div>
     <div class="news-single__content-wrap mx-auto max-w-6xl px-4 sm:px-6">
 
@@ -168,14 +168,15 @@ $blog_url = $blog_page_id
                         <?php if ($older_post) : ?>
                             <a
                                 href="<?php echo esc_url(get_permalink($older_post)); ?>"
-                                class="news-nav-card news-nav-card--previous group flex h-full flex-col justify-between rounded-2xl border-2 border-purple bg-white p-6 text-black no-underline transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
-                                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-purple">
-                                    <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
+                                class="news-nav-card news-nav-card--previous btn-press group flex h-full flex-col justify-between rounded-2xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
+                                <span class="news-nav-card__direction inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+                                    <span aria-hidden="true" class="news-nav-card__arrow transition-transform group-hover:-translate-x-1">&larr;</span>
                                     Article précédent
                                 </span>
-                                <span class="mt-2 block text-base font-bold leading-snug text-black sm:text-lg">
+                                <span class="news-nav-card__title mt-5 block text-lg font-black leading-snug sm:text-xl">
                                     <?php echo esc_html(get_the_title($older_post)); ?>
                                 </span>
+                                <span class="news-nav-card__hint mt-4 text-xs font-bold uppercase tracking-wider">Lire l’article</span>
                             </a>
                         <?php endif; ?>
                     </div>
@@ -206,7 +207,7 @@ $blog_url = $blog_page_id
 
 <!-- Wave transition: beige main -> footer -->
 <svg
-    class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-beige md:h-24"
+    class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-violet md:h-24"
     viewBox="0 0 1440 100"
     preserveAspectRatio="none"
     aria-hidden="true">
@@ -214,5 +215,6 @@ $blog_url = $blog_page_id
         fill="currentColor"
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
 </svg>
+
 
 <?php get_footer(); ?>

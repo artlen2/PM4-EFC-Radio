@@ -6,7 +6,7 @@ document.querySelectorAll(
 ).forEach((element) => {
   element.classList.add('soutenir-draggable');
 
-  const section = element.closest('.vecteurs-routes, section');
+  const section = element.closest('.news-single, .vecteurs-routes, section');
   if (!section) {
     return;
   }
@@ -42,6 +42,10 @@ document.querySelectorAll(
       ? []
       : computedTranslate.split(/\s+/);
 
+    const inlineAnimation = element.style.animation;
+    element.style.animation = 'none';
+    element.style.translate = `${baseX}px ${baseY}px`;
+
     dragState = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -54,6 +58,7 @@ document.querySelectorAll(
       floats: {
         donation: element.classList.contains('donation-float'),
         star: element.classList.contains('soutenir-star-float'),
+        animation: inlineAnimation,
       },
     };
 
@@ -162,7 +167,7 @@ document.querySelectorAll(
 
       if (velocity === 0) {
         settleFrame = 0;
-        restoreFloat(floats, true);
+        restoreFloat(floats, !section.matches('.news-single'), section.matches('.news-single'));
         return;
       }
 
@@ -172,8 +177,9 @@ document.querySelectorAll(
     settleFrame = requestAnimationFrame(fallAndBounce);
   };
 
-  const restoreFloat = (floats, startFloating = false) => {
+  const restoreFloat = (floats, startFloating = false, keepDroppedPosition = false) => {
     element.classList.remove('is-falling');
+    element.style.animation = keepDroppedPosition ? 'none' : floats.animation;
     if (floats.donation) {
       element.classList.add('donation-float');
     }

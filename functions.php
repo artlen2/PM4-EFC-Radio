@@ -98,6 +98,15 @@ function efc_enqueue_scripts()
             filemtime($news_dark_mode_script),
             true
         );
+
+        $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
+        wp_enqueue_script(
+            'efc-soutenir-mascotte',
+            get_template_directory_uri() . '/assets/scripts/soutenir-mascotte.js',
+            [],
+            filemtime($soutenir_mascotte_script),
+            true
+        );
     }
 
     if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page('programmation') || is_singular('programme')) {
