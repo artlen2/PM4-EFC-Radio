@@ -5,6 +5,26 @@ require_once "includes/meteo.php";
 require_once "includes/programme.php";
 
 if (function_exists('acf_add_local_field_group')) {
+    acf_add_local_field_group([
+        'key' => 'group_news_single_ticker',
+        'title' => 'Actualité — bandeau défilant',
+        'fields' => [[
+            'key' => 'field_text_defilant',
+            'label' => 'Texte du bandeau',
+            'name' => 'text_defilant',
+            'type' => 'text',
+            'default_value' => 'La Matanie en mouvement',
+            'instructions' => 'Texte affiché dans le bandeau défilant de cette actualité.',
+        ]],
+        'location' => [[[
+            'param' => 'post_type',
+            'operator' => '==',
+            'value' => 'post',
+        ]]],
+        'position' => 'normal',
+        'style' => 'seamless',
+    ]);
+
     $project_copy_fields = [
         'programme_project_heading' => ['Titre de la section', 'T’as un projet ?'],
         'programme_project_description' => ['Texte de présentation', 'Une idée d’émission, une chronique, un événement à faire connaître ou l’envie de devenir bénévole ? La radio, c’est aussi la tienne. Remplis le formulaire et notre équipe te recontactera pour en jaser.', 'textarea'],
@@ -69,6 +89,26 @@ function efc_enqueue_scripts()
         );
     }
 
+    if (is_singular('post')) {
+        $news_dark_mode_script = get_template_directory() . '/assets/scripts/mode-sombre.js';
+        wp_enqueue_script(
+            'efc-news-dark-mode',
+            get_template_directory_uri() . '/assets/scripts/mode-sombre.js',
+            [],
+            filemtime($news_dark_mode_script),
+            true
+        );
+
+        $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
+        wp_enqueue_script(
+            'efc-soutenir-mascotte',
+            get_template_directory_uri() . '/assets/scripts/soutenir-mascotte.js',
+            [],
+            filemtime($soutenir_mascotte_script),
+            true
+        );
+    }
+
     if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page('programmation') || is_singular('programme')) {
         $scroll_reveal_script = get_template_directory() . '/assets/scripts/scroll.js';
         wp_enqueue_script(
@@ -114,24 +154,15 @@ function efc_enqueue_scripts()
             true
         );
 
-        $programme_heading_script = get_template_directory() . '/assets/scripts/programme-lettre-sautante.js';
-        wp_enqueue_script(
-            'efc-programme-heading-bounce',
-            get_template_directory_uri() . '/assets/scripts/programme-lettre-sautante.js',
-            [],
-            filemtime($programme_heading_script),
-            true
-        );
-
     }
 
     if (is_singular('programme') || is_page_template('templates/template-programmation.php') || is_page('programmation')) {
-        $programme_titre_script = get_template_directory() . '/assets/scripts/programme-titre-spotlight.js';
+        $programme_interactions_script = get_template_directory() . '/assets/scripts/programme-personnage.js';
         wp_enqueue_script(
-            'efc-programme-titre-spotlight',
-            get_template_directory_uri() . '/assets/scripts/programme-titre-spotlight.js',
+            'efc-programme-personnage',
+            get_template_directory_uri() . '/assets/scripts/programme-personnage.js',
             [],
-            filemtime($programme_titre_script),
+            filemtime($programme_interactions_script),
             true
         );
     }
