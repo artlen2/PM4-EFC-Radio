@@ -51,16 +51,16 @@ while (have_posts()) : the_post();
             class="pointer-events-none absolute inset-0 size-full object-cover opacity-40">
 
             <!-- étoile -->
-        <button type="button" data-soutenir-star data-soutenir-draggable
-                class="soutenir-star soutenir-draggable soutenir-star-float absolute right-[clamp(2rem,10vw,8rem)] top-10 z-20 w-[clamp(6rem,12vw,10rem)] border-0 bg-transparent p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
+        <button type="button" data-soutenir-star
+                class="soutenir-attraper soutenir-star soutenir-draggable soutenir-star-float absolute right-[clamp(2rem,10vw,8rem)] top-10 z-20 w-[clamp(6rem,12vw,10rem)] border-0 bg-transparent p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
                 aria-label="Déplacer l’étoile ou cliquer pour faire apparaître des petites étoiles">
             <img src="<?php echo esc_url($asset . 'Star2.png'); ?>" alt="" aria-hidden="true" class="block w-full">
         </button>
         <div data-soutenir-star-burst class="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true"></div>
 
         <div class="container relative mx-auto grid min-h-[32rem] items-center gap-5 px-6 py-16 md:min-h-[40rem] md:grid-cols-[minmax(0,1fr)_20rem] md:gap-10 md:px-10 md:py-24">
-            <img src="<?php echo esc_url($asset . 'micro.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-                class="soutenir-draggable absolute left-2 top-5 z-10 w-24 md:-left-10 md:top-1/2 md:w-56 md:-translate-y-1/2 lg:-left-56 lg:w-128">
+            <img src="<?php echo esc_url($asset . 'micro.png'); ?>" alt="" aria-hidden="true"
+                class="soutenir-attraper soutenir-draggable absolute left-2 top-5 z-10 w-24 md:-left-10 md:top-1/2 md:w-56 md:-translate-y-1/2 lg:-left-56 lg:w-128">
 
             <div class="relative z-10 pt-28 md:py-4 md:pl-48 lg:pl-72">
                 <div class="flex flex-wrap items-center gap-4">
@@ -107,12 +107,12 @@ while (have_posts()) : the_post();
             <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
                 fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
         </svg>
-        <img src="<?php echo esc_url($asset . 'Ellipse9.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float absolute left-[22%] top-8 w-40 sm:w-56 md:left-[29%] md:top-10 md:w-64">
-        <img src="<?php echo esc_url($asset . 'Ellipse10.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float donation-float-delayed absolute -right-10 top-8 w-44 sm:right-[4%] sm:top-10 sm:w-56">
-        <img src="<?php echo esc_url($asset . 'Star5.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float absolute bottom-4 right-[8%] w-28 sm:right-[12%] sm:w-36">
+        <img src="<?php echo esc_url($asset . 'Ellipse9.png'); ?>" alt="" aria-hidden="true"
+            class="soutenir-attraper soutenir-draggable donation-float absolute left-[22%] top-8 w-40 sm:w-56 md:left-[29%] md:top-10 md:w-64">
+        <img src="<?php echo esc_url($asset . 'Ellipse10.png'); ?>" alt="" aria-hidden="true"
+            class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed absolute -right-10 top-8 w-44 sm:right-[4%] sm:top-10 sm:w-56">
+        <img src="<?php echo esc_url($asset . 'Star5.png'); ?>" alt="" aria-hidden="true"
+            class="soutenir-attraper soutenir-draggable donation-float absolute bottom-4 right-[8%] w-28 sm:right-[12%] sm:w-36">
 
         <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
             <article class="btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
@@ -125,9 +125,9 @@ while (have_posts()) : the_post();
 
             <article class="relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
                 <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
-                    data-soutenir-draggable data-soutenir-no-motion class="soutenir-draggable absolute inset-0 size-full object-fill">
-                <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-                    class="soutenir-draggable donation-float donation-float-delayed absolute -right-4 -top-6 z-10 w-12 sm:w-16">
+                     data-soutenir-no-motion class="soutenir-attraper soutenir-draggable absolute inset-0 size-full object-fill">
+                <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
+                    class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed absolute -right-4 -top-6 z-10 w-12 sm:w-16">
                 <div class="relative z-10">
                     <h2 id="partner-cta-title" class="font-title text-3xl font-black uppercase leading-tight text-orange sm:text-4xl">
                         <?php echo esc_html($partner_title); ?>
@@ -160,14 +160,14 @@ while (have_posts()) : the_post();
         </svg>
         <div class="donation-spark donation-spark-one" aria-hidden="true"></div>
         <div class="donation-spark donation-spark-two" aria-hidden="true"></div>
-        <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
-        <svg data-soutenir-draggable class="soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
+        <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true"
+            class="soutenir-attraper soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
+        <svg  class="soutenir-attraper soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
             viewBox="0 0 100 100" aria-hidden="true">
             <path fill="#ffd43b" d="M50 0 59 35 88 12 68 42 100 50 68 58 88 88 58 68 50 100 42 68 12 88 32 58 0 50 32 42 12 12 42 35Z" />
         </svg>
-        <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-            class="soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
+        <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
+            class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
 
         <div class="relative mx-auto grid w-full max-w-7xl items-center gap-10 pt-5 sm:gap-12 lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] lg:gap-16">
             <div class="relative flex flex-col items-start lg:min-h-[42rem]">
@@ -185,8 +185,8 @@ while (have_posts()) : the_post();
             </div>
 
             <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
-                <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true" data-soutenir-draggable
-                    class="soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
+                <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
+                    class="soutenir-attraper soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
                 <div class="btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
                     <?php if ($donate_form_shortcode !== '') : ?>
                         <div class="mb-5">
@@ -207,7 +207,7 @@ while (have_posts()) : the_post();
                         <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
                             <?php echo esc_html($donate_fallback_text); ?>
                         </p>
-                        <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">           
+                        <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">
                             </span>
                             <span><?php echo esc_html($payment_security_text); ?></span>
                         </div>

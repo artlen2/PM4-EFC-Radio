@@ -2,12 +2,11 @@
 
 // ajout aussi de nouvelles animations pour tt les vecteurs (drag drop)
 document.querySelectorAll(
-  '[data-soutenir-draggable], .programme-floating-art > img, .programme-project-art > img:not([data-programme-megaphone])',
+  '.soutenir-attraper, .programme-floating-art > img, .programme-project-art > img:not([data-programme-megaphone])',
 ).forEach((element) => {
-  element.setAttribute('data-soutenir-draggable', '');
   element.classList.add('soutenir-draggable');
 
-  const section = element.closest('section');
+  const section = element.closest('.vecteurs-routes, section');
   if (!section) {
     return;
   }
@@ -35,6 +34,7 @@ document.querySelectorAll(
       settleFrame = 0;
     }
 
+    element.classList.add('is-dragging');
     const rect = element.getBoundingClientRect();
     const sectionRect = section.getBoundingClientRect();
     const computedTranslate = getComputedStyle(element).translate;
@@ -58,7 +58,6 @@ document.querySelectorAll(
     };
 
     dragLayer?.classList.add('is-dragging-art');
-    element.classList.add('is-dragging');
     element.setPointerCapture(event.pointerId);
   });
 
@@ -74,10 +73,10 @@ document.querySelectorAll(
     }
 
     const inset = 18;
-    const minX = dragState.sectionRect.left + inset - dragState.startRect.left;
-    const maxX = dragState.sectionRect.right - inset - dragState.startRect.right;
-    const minY = dragState.sectionRect.top + inset - dragState.startRect.top;
-    const maxY = dragState.sectionRect.bottom - inset - dragState.startRect.bottom;
+    const minX = Math.min(0, dragState.sectionRect.left + inset - dragState.startRect.left);
+    const maxX = Math.max(0, dragState.sectionRect.right - inset - dragState.startRect.right);
+    const minY = Math.min(0, dragState.sectionRect.top + inset - dragState.startRect.top);
+    const maxY = Math.max(0, dragState.sectionRect.bottom - inset - dragState.startRect.bottom);
     const boundedX = Math.min(maxX, Math.max(minX, deltaX));
     const boundedY = Math.min(maxY, Math.max(minY, deltaY));
 

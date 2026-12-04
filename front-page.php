@@ -20,8 +20,13 @@
             <!-- titre et texte -->
             <div class="mb-50 -rotate-3 mt-3">
                 <div>
-                    <h2 class="text-orange text-6xl w-110 text-right leading-14 uppercase">En direct de la région</h2>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage2.png'); ?>" alt="img-météo" class="w-60 -mt-35 -translate-x-10 rotate-2">
+                    <h2 class="titre-section-accueil titre-section-accueil--meteo text-orange text-right uppercase">En direct de la région</h2>
+                    <button type="button" class="mascotte-meteo" aria-label="Faire sauter le personnage">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage2.png'); ?>" alt="" aria-hidden="true" class="w-60 -mt-35 -translate-x-10 rotate-2">
+                        <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--one" aria-hidden="true">♪</span>
+                        <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--two" aria-hidden="true">♫</span>
+                        <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--three" aria-hidden="true">♪</span>
+                    </button>
                 </div>
                 <p class="text-3xl font-light ml-10">Ici, vous trouverez un aperçu
                     des principales conditions
@@ -89,7 +94,7 @@
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/soleil.png'); ?>" alt="" class="meteo-sun-spin pointer-events-none absolute -top-16 right-28 w-40 hidden md:block">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/nuage.png'); ?>" alt="" class="meteo-cloud-float pointer-events-none absolute -top-14 -right-12 w-64 hidden md:block">
 
-                    <h2 class="text-5xl uppercase mb-3 text-orange-light">Météo</h2>
+                    <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light">Météo</h2>
 
                     <div class="flex flex-col gap-4">
 
@@ -255,7 +260,7 @@
 
                         const reduced = false;
                         const animateMeteo = () => {
-                            widget.classList.add('is-visible');
+                            widget.classList.add('est-visible');
 
                             const bar = widget.querySelector('[data-meteo-bar]');
                             if (bar) {
@@ -306,10 +311,18 @@
 
         </div>
         <!-- état des routes -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 py-12 -mt-40 mb-20 lg:h-[600px] lg:box-content">
+        <div class="vecteurs-routes relative isolate grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 py-12 mb-20 lg:h-[600px] lg:box-content">
+            <div class="vecteurs-routes__calque pointer-events-none absolute inset-0 z-0 overflow-visible" aria-hidden="true">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float absolute left-[2%] top-[8%] w-16 sm:w-20">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star3.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute left-[2%] top-[48%] w-16 sm:w-20">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
+                    class="vecteur-route soutenir-attraper donation-float donation-float-delayed absolute left-[10%] top-[58%] w-12 sm:w-16">
+            </div>
             <!-- annonce -->
-            <div class="relative min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
-                <h2 class="text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
+            <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
+                <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
                 <h3 class="text-3xl uppercase mb-3 text-black relative z-10">Avertissements en vigueur</h3>
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="z-5 pointer-events-none w-150 absolute top-15 -right-10 ">
                 <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
@@ -336,7 +349,7 @@
 
             </div>
             <!-- état des routes -->
-            <div class="h-[400px] lg:h-full">
+            <div class="relative z-10 h-[400px] lg:h-full">
                 <div class="carte-routes h-full">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     <!-- bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google -->
@@ -355,14 +368,16 @@
 
     <!-- boule disco  -->
     <div class="relative z-20 h-0">
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball2.png'); ?>" alt="" aria-hidden="true" class="absolute left-50 top-0 w-55 -translate-y-[38%] pointer-events-none -scale-x-100 h-85 object-cover object-bottom">
+        <div class="disco-swing pointer-events-none absolute left-50 top-0 h-85 w-55 -translate-y-[38%]">
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball2.png'); ?>" alt="" aria-hidden="true" class="h-full w-full -scale-x-100 object-cover object-bottom">
+        </div>
     </div>
 
     <!-- programation -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
-            <h2 class="text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="w-60 -mt-20 translate-y-13 scale-110">
+            <h2 class="titre-section-accueil text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="micro-emissions-flottant w-60 -mt-20 translate-y-13 scale-110">
         </div>
         <!-- Cards programmation : 4 cards, dont la deuxième affiche l'émission en cours -->
         <?php
@@ -442,7 +457,8 @@
             $cartes = array_slice($emissions_du_jour, $depart, 4);
         ?>
 
-            <div class="flex items-end gap-3 overflow-x-auto px-8 pb-4 mt-12 md:justify-center-safe md:px-0 ">
+            <div class="carrousel-emissions-accueil flex items-end gap-3 overflow-x-auto pb-4 mt-12"
+                role="region" aria-label="Émissions du jour" tabindex="0">
                 <?php foreach ($cartes as $carte) :
                     // vrai si c'est l'émission en cours
                     $est_en_cours = $carte['id'] === $id_en_cours;
@@ -454,32 +470,28 @@
                 ?>
                     <!-- card (plus large si en cours, transparente si passée) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
-                        class="shrink-0 no-underline <?php echo $est_en_cours ? 'w-[550px]' : 'w-[300px]'; ?> <?php echo $est_passee ? 'opacity-40' : ''; ?>">
+                        class="carte-emission-accueil shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?> <?php echo $est_passee ? 'opacity-40' : ''; ?>">
 
                         <!-- heure (violet si en cours) -->
                         <p class="archivo mb-2 text-3xl <?php echo $est_en_cours ? 'text-violet' : 'text-gray-400'; ?>">
                             <?php echo esc_html($heure); ?>
                         </p>
 
-                        <div class="flex h-[250px] overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
+                        <div class="carte-emission-accueil__visuel flex overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
-                                    class="h-full shrink-0 object-cover <?php echo $est_en_cours ? ':w-[300px]' : 'w-full'; ?>">
+                                    class="carte-emission-accueil__image h-full shrink-0 object-cover">
                             <?php endif; ?>
 
-                            <!-- infos, seulement pour l'émission en cours -->
-                            <?php if ($est_en_cours) :
-                                // description, sinon le contenu
-                                $description = get_field('description', $carte['id']) ?: get_post_field('post_content', $carte['id']);
+                            <?php
+                            $description = get_field('description', $carte['id']) ?: get_post_field('post_content', $carte['id']);
                             ?>
-                                <div class="flex min-w-0 flex-1 flex-col justify-center gap-2 p-4 text-white md:p-5">
-                                    <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase">Maintenant</span>
-                                    <h3 class="archivo text-lg uppercase"><?php echo esc_html($carte['titre']); ?></h3>
-                                    <!-- coupe à 25 mots -->
-                                    <p class="text-sm"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($description), 25)); ?></p>
-                                </div>
-                            <?php endif; ?>
+                            <div class="carte-emission-accueil__details flex flex-col justify-center gap-2 text-white">
+                                <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase"><?php echo esc_html($heure); ?></span>
+                                <h3 class="archivo text-xl uppercase"><?php echo esc_html($carte['titre']); ?></h3>
+                                <p class="text-sm"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($description), 25)); ?></p>
+                            </div>
                         </div>
                     </a>
                 <?php endforeach; ?>
@@ -492,14 +504,14 @@
     </section>
 
     <!-- dernieres nouvelles -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) bg-violet bg-cover bg-center">
+    <section id="home-news" class="clip-waves2 relative z-10 -mt-(--wave-h) bg-violet bg-cover bg-center">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
             <!-- titre et texte -->
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-110 absolute translate-y-75 -translate-x-60 rotate-2">
-                    <h2 class="text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
+                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
                 </div>
                 <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
                     actualités locales, vie communautaire, culture et sport.
@@ -529,7 +541,7 @@
                         $lien = get_permalink($nouvelle);
                         $categories = get_the_category($nouvelle->ID);
                     ?>
-                        <a href="<?php echo esc_url($lien); ?>" class="min-w-0 no-underline group">
+                        <a href="<?php echo esc_url($lien); ?>" class="home-news-card min-w-0 no-underline group">
                             <div class="bg-white rounded-[2rem] overflow-hidden flex flex-col btn-press h-[450px]">
                                 <!-- image -->
                                 <div class="h-[250px] overflow-hidden bg-gray-200">
@@ -554,7 +566,7 @@
     </section>
 
     <!-- Concours et Radio Bingo -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
+    <section id="home-contests" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
     <?php
     // 4 concours en cours (date de fin pas encore passée)
     $maintenant = current_time('timestamp');
@@ -587,7 +599,7 @@
             <div class="flex flex-col gap-8 w-[80%] min-w-0 max-w-[800px] justify-self-start">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
-                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
+                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="home-contest-card flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
                             <div class="h-[130px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-3xl">
                                 <?php if (has_post_thumbnail($concours)) : ?>
                                     <?php echo get_the_post_thumbnail($concours, 'thumbnail', ['class' => 'h-full w-full object-cover']); ?>
@@ -618,13 +630,20 @@
                 </div>
                 <!-- titre + point d'exclamation -->
                 <div class="relative -mt-36 flex items-center gap-3 -translate-x-25">
-                    <h2 class="text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
+                    <h2 class="titre-section-accueil text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="w-[150px] rotate-6">
                 </div>
                 <p class="mt-6 w-full text-[26px] font-light leading-snug text-black">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
                 <!-- mascotte (tournée vers le bouton) + bouton -->
                 <div class="mt-2 flex w-full items-center justify-between pl-12">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>" alt="Mascotte boombox" class="w-[150px] -scale-x-100">
+                    <button type="button" class="programme-hero__mascot mascotte-concours-accueil" aria-label="Faire sauter la mascotte">
+                        <img class="programme-hero__mascot-image"
+                            src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>"
+                            alt="" aria-hidden="true">
+                        <span class="programme-hero__note programme-hero__note--one" aria-hidden="true">♪</span>
+                        <span class="programme-hero__note programme-hero__note--two" aria-hidden="true">♫</span>
+                        <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
+                    </button>
                     <a class="flex shrink-0 w-[250px] items-center justify-center min-h-14 rounded-full bg-violet text-2xl font-bold text-white btn-press -mt-10" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
                 </div>
             </div>

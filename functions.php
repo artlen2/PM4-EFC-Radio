@@ -49,6 +49,37 @@ function efc_enqueue_scripts()
 {
     wp_enqueue_style("main", get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css"));
 
+    if (is_front_page()) {
+        $meteo_mascot_script = get_template_directory() . '/assets/scripts/mascotte-meteo.js';
+        wp_enqueue_script(
+            'efc-meteo-mascot',
+            get_template_directory_uri() . '/assets/scripts/mascotte-meteo.js',
+            [],
+            filemtime($meteo_mascot_script),
+            true
+        );
+
+        $carousel_accueil_script = get_template_directory() . '/assets/scripts/carousel-accueil.js';
+        wp_enqueue_script(
+            'efc-carousel-accueil',
+            get_template_directory_uri() . '/assets/scripts/carousel-accueil.js',
+            [],
+            filemtime($carousel_accueil_script),
+            true
+        );
+    }
+
+    if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page('programmation') || is_singular('programme')) {
+        $scroll_reveal_script = get_template_directory() . '/assets/scripts/scroll.js';
+        wp_enqueue_script(
+            'efc-scroll',
+            get_template_directory_uri() . '/assets/scripts/scroll.js',
+            [],
+            filemtime($scroll_reveal_script),
+            true
+        );
+    }
+
     $disco_confettis_script = get_template_directory() . '/assets/scripts/disco-confettis.js';
     wp_enqueue_script(
         'efc-disco-confettis',
@@ -107,6 +138,7 @@ function efc_enqueue_scripts()
 
     if (
         is_page('soutenir') ||
+        is_front_page() ||
         is_page_template('templates/template-soutenir.php') ||
         is_page_template('templates/template-programmation.php') ||
         is_page('programmation')

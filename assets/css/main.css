@@ -236,7 +236,6 @@ Version: 1.0
 
 .soutenir-draggable:is(.is-dragging, .is-falling) {
   animation-play-state: paused !important;
-  z-index: 40 !important;
 }
 
 .soutenir-draggable.is-dragging {
@@ -459,6 +458,10 @@ Version: 1.0
 /* Bouton Québec 511 par-dessus la carte Google */
 .carte-routes {
   position: relative;
+  border: 3px solid var(--color-black);
+  border-radius: 2rem;
+  overflow: hidden;
+  box-shadow: 6px 7px 0 var(--color-black);
 }
 
 .carte-routes .btn-quebec511 {
@@ -711,7 +714,7 @@ main.programme-single {
   animation: programme-hero-character-jump 1.5s ease-in-out infinite;
 }
 
-.programme-hero__mascot.is-playing {
+.programme-hero__mascot.est-animee {
   animation: programme-hero-character-click 620ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 
@@ -740,7 +743,7 @@ main.programme-single {
   right: 24%;
 }
 
-.programme-hero__mascot:is(:hover, :focus-visible, .is-playing) .programme-hero__note {
+.programme-hero__mascot:is(:hover, :focus-visible, .est-animee) .programme-hero__note {
   animation: programme-hero-note-rise 850ms ease-out both;
 }
 
@@ -1012,14 +1015,14 @@ main.programme-single {
   z-index: 0;
   border-radius: 48%;
   background: radial-gradient(
-    ellipse 38% 18% at 50% 52%,
-    rgba(239, 71, 111, 0.82) 0%,
-    rgba(255, 91, 35, 0.78) 27%,
-    rgba(255, 134, 0, 0.62) 52%,
-    rgba(253, 190, 0, 0.4) 72%,
+    ellipse 34% 16% at 50% 52%,
+    rgba(239, 71, 111, 0.32) 0%,
+    rgba(255, 91, 35, 0.3) 27%,
+    rgba(255, 134, 0, 0.23) 52%,
+    rgba(253, 190, 0, 0.15) 72%,
     transparent 100%
   );
-  filter: blur(48px);
+  filter: blur(60px);
   animation: programme-beige-glow 26s ease-in-out infinite alternate;
 }
 
@@ -1109,10 +1112,10 @@ main.programme-single {
   rotate: -0.8deg;
   transition:
     opacity 180ms ease,
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    translate 180ms ease,
-    rotate 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 260ms ease;
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
   animation: programme-card-enter 500ms both;
 }
 
@@ -1252,6 +1255,10 @@ main.programme-single {
   object-fit: cover;
   opacity: 0.92;
   filter: saturate(1);
+  transform: scale(1);
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms ease;
 }
 
 .programme-card--theme-0 .programme-card__news,
@@ -1270,13 +1277,18 @@ main.programme-single {
 
 @media (hover: hover) and (pointer: fine) {
   .programme-card:hover {
-    transform: translateY(-6px) rotate(-0.35deg);
+    transform: translateY(-4px) rotate(-0.35deg);
     rotate: -1.2deg;
-    box-shadow: 12px 16px 0 var(--color-purple);
+    box-shadow: 10px 13px 0 var(--color-purple);
+  }
+
+  .programme-card:hover .programme-card__news img {
+    transform: scale(1.035);
+    filter: saturate(1.08);
   }
 
   .programme-card--right:hover {
-    transform: translateY(-6px) rotate(0.35deg);
+    transform: translateY(-4px) rotate(0.35deg);
     rotate: 1.2deg;
   }
 }
@@ -1359,7 +1371,9 @@ main.programme-single {
     animation: none !important;
   }
 
-  .programme-floating-art::before {
+  .programme-floating-art::before,
+  .section-meteo::before,
+  #home-contests::before {
     animation: none;
   }
 
@@ -2462,6 +2476,438 @@ body.admin-bar #site-header {
 }
 
 /* ========== Météo dynamique ========== */
+.section-meteo {
+  isolation: isolate;
+}
+
+.section-meteo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 3rem 0;
+  border-radius: 48%;
+  background: radial-gradient(
+    ellipse 34% 30% at 10% 22%,
+    rgba(239, 71, 55, 0.56) 0%,
+    rgba(255, 91, 24, 0.5) 22%,
+    rgba(255, 134, 0, 0.3) 52%,
+    rgba(253, 190, 0, 0.13) 72%,
+    transparent 100%
+  );
+  filter: blur(64px);
+  pointer-events: none;
+  animation: programme-beige-glow 26s ease-in-out infinite alternate;
+}
+
+#home-contests {
+  isolation: isolate;
+}
+
+#home-contests::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -8%;
+  bottom: -12%;
+  width: min(58rem, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(239, 71, 111, 0.24) 0%,
+    rgba(255, 91, 35, 0.2) 28%,
+    rgba(255, 134, 0, 0.14) 52%,
+    rgba(253, 190, 0, 0.08) 70%,
+    transparent 100%
+  );
+  filter: blur(72px);
+  pointer-events: none;
+  animation: programme-beige-glow 24s ease-in-out infinite alternate;
+}
+
+.section-meteo > .grid {
+  position: relative;
+  z-index: 1;
+}
+
+.vecteurs-routes {
+  isolation: isolate;
+}
+
+.vecteurs-routes__calque {
+  right: auto;
+  left: calc(50% - 50vw);
+  width: 100vw;
+}
+
+.vecteurs-routes__calque > .soutenir-attraper {
+  pointer-events: auto;
+}
+
+.vecteur-route {
+  max-width: 8rem;
+  opacity: 0.9;
+}
+
+.vecteur-route--personnage {
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vecteur-route {
+    animation: none;
+  }
+
+}
+
+.titre-section-accueil {
+  display: block;
+  transform-origin: center;
+  transition: scale 420ms ease-in-out;
+}
+
+.titre-section-accueil--meteo {
+  width: 100%;
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  line-height: 0.95;
+}
+
+.section-meteo .mascotte-meteo {
+  margin-left: -1.5rem;
+}
+
+.titre-section-accueil:hover {
+  scale: 1.015;
+}
+
+.titre-section-accueil__mot {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.micro-emissions-flottant {
+  transform-origin: 50% 85%;
+  animation: micro-emissions-oscillation 4s ease-in-out infinite;
+  transition: scale 260ms ease-in-out;
+}
+
+.micro-emissions-flottant:hover {
+  scale: 1.16;
+}
+
+@keyframes micro-emissions-oscillation {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titre-section-accueil {
+    transition: none;
+  }
+
+  .micro-emissions-flottant {
+    animation: none;
+    transition: none;
+  }
+}
+
+.carrousel-emissions-accueil {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: clamp(1rem, calc((100vw - 96rem) / 2 + 1rem), 8rem);
+  justify-content: flex-start;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carrousel-emissions-accueil::-webkit-scrollbar {
+  display: none;
+}
+
+.carrousel-emissions-accueil .carte-emission-accueil {
+  width: min(300px, 70vw);
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
+  width: min(680px, 84vw);
+}
+
+.carrousel-emissions-accueil .carte-emission-accueil.est-survolee:not(.est-en-cours) {
+  width: min(440px, 78vw);
+}
+
+@media (width >= 80rem) {
+  .carrousel-emissions-accueil .carte-emission-accueil {
+    width: 18.5%;
+  }
+
+  .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
+    width: 42%;
+  }
+
+  .carrousel-emissions-accueil .carte-emission-accueil.est-survolee:not(.est-en-cours) {
+    width: 25%;
+  }
+}
+
+.carte-emission-accueil__visuel {
+  height: 250px;
+  transition: height 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carte-emission-accueil__image {
+  width: 100%;
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carte-emission-accueil__details {
+  flex: 0 0 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    flex-basis 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease,
+    visibility 360ms;
+}
+
+.carte-emission-accueil.est-en-cours .carte-emission-accueil__visuel {
+  height: 280px;
+}
+
+.carte-emission-accueil.est-survolee:not(.est-en-cours) .carte-emission-accueil__visuel {
+  height: 260px;
+}
+
+.carte-emission-accueil.est-en-cours .carte-emission-accueil__image,
+.carte-emission-accueil.est-survolee .carte-emission-accueil__image {
+  width: 48%;
+}
+
+.carte-emission-accueil.est-en-cours .carte-emission-accueil__details,
+.carte-emission-accueil.est-survolee .carte-emission-accueil__details {
+  flex-basis: 52%;
+  padding: 1rem;
+  opacity: 1;
+  visibility: visible;
+}
+
+.carte-emission-accueil.est-survolee:not(.est-en-cours) .carte-emission-accueil__visuel {
+  background-color: var(--color-black);
+}
+
+.carrousel-emissions-accueil > .carte-emission-accueil {
+  scroll-snap-align: center;
+}
+
+.carrousel-emissions-accueil img {
+  pointer-events: none;
+}
+
+.titre-section-accueil__lettre {
+  cursor: pointer;
+}
+
+.mascotte-concours-accueil {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 150px;
+  flex: 0 0 150px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+  animation: programme-hero-character-jump 1.5s ease-in-out infinite;
+}
+
+.mascotte-concours-accueil .programme-hero__mascot-image {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titre-section-accueil__lettre.is-bouncing {
+    animation: none;
+  }
+}
+
+.apparition-defilement {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.apparition-defilement.est-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: var(--delai-defilement, 0ms);
+  will-change: auto;
+}
+
+.titre-section-accueil.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 420ms ease-in-out;
+}
+
+.titre-section-accueil.apparition-defilement.est-visible {
+  transition-delay: var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
+}
+
+.programme-card.apparition-defilement {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition-defilement,
+  .apparition-defilement.est-visible {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+.mascotte-meteo {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: center bottom;
+  animation: mascotte-meteo-float 4.8s ease-in-out infinite;
+  transition: filter 220ms ease;
+}
+
+.mascotte-meteo img {
+  display: block;
+}
+
+.mascotte-meteo:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 8px 8px rgba(84, 13, 110, 0.16));
+  animation: mascotte-meteo-hop 900ms cubic-bezier(0.2, 0.8, 0.25, 1) infinite;
+}
+
+.mascotte-meteo.est-animee {
+  animation: none;
+}
+
+.mascotte-meteo.saute {
+  animation: mascotte-meteo-hop 720ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.mascotte-meteo__note-musicale {
+  position: absolute;
+  z-index: 1;
+  color: var(--color-black);
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascotte-meteo__note-musicale--one {
+  top: 10%;
+  right: 12%;
+}
+
+.mascotte-meteo__note-musicale--two {
+  top: 35%;
+  right: 0;
+}
+
+.mascotte-meteo__note-musicale--three {
+  top: 0;
+  right: 35%;
+}
+
+.mascotte-meteo.est-animee .mascotte-meteo__note-musicale {
+  animation: mascotte-meteo-note 850ms ease-out both;
+}
+
+.mascotte-meteo.est-animee .mascotte-meteo__note-musicale--two {
+  animation-delay: 120ms;
+}
+
+.mascotte-meteo.est-animee .mascotte-meteo__note-musicale--three {
+  animation-delay: 240ms;
+}
+
+@keyframes mascotte-meteo-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.45rem;
+  }
+}
+
+@keyframes mascotte-meteo-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  38% {
+    translate: 0 -1rem;
+  }
+  68% {
+    translate: 0 0.15rem;
+  }
+  84% {
+    translate: 0 -0.3rem;
+  }
+}
+
+@keyframes mascotte-meteo-note {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0.4rem, 0) rotate(-8deg) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0.8rem, -2.4rem, 0) rotate(12deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotte-meteo,
+  .mascotte-meteo:is(:hover, :focus-visible),
+  .mascotte-meteo.est-animee,
+  .mascotte-meteo.saute,
+  .mascotte-concours-accueil {
+    animation: none;
+  }
+
+  .mascotte-meteo.est-animee .mascotte-meteo__note-musicale {
+    animation: none;
+  }
+}
+
 .meteo-sun-spin {
   animation: meteo-sun-spin 28s linear infinite;
 }
@@ -2500,7 +2946,7 @@ body.admin-bar #site-header {
   backface-visibility: hidden;
 }
 
-.meteo-widget.is-visible .meteo-hour-card {
+.meteo-widget.est-visible .meteo-hour-card {
   opacity: 1;
   animation: meteo-card-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--meteo-delay, 0ms);
@@ -2513,7 +2959,7 @@ body.admin-bar #site-header {
   }
 }
 
-.meteo-widget.is-visible .meteo-hour-card:hover {
+.meteo-widget.est-visible .meteo-hour-card:hover {
   transform: scale(1.04);
 }
 
@@ -2594,4 +3040,3 @@ body.admin-bar #site-header {
     transform: translateY(3px);
   }
 }
-

@@ -7,8 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  const hideTimers = new WeakMap();
-
   const filterByDay = function (day) {
     let visibleCards = 0;
 
@@ -22,29 +20,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (isVisible) {
         card.classList.toggle('programme-card--right', visibleCards % 2 === 1);
         card.classList.toggle('programme-card--left', visibleCards % 2 === 0);
-        const pendingTimer = hideTimers.get(card);
-        if (pendingTimer) {
-          window.clearTimeout(pendingTimer);
-          hideTimers.delete(card);
-        }
         card.hidden = false;
         card.style.display = '';
-        card.style.opacity = '0';
-        card.style.translate = '0 6px';
-        requestAnimationFrame(function () {
-          card.style.opacity = '1';
-          card.style.translate = '0 0';
-        });
         visibleCards += 1;
       } else {
-        card.style.opacity = '0';
-        card.style.translate = '0 6px';
-        const hideTimer = window.setTimeout(function () {
-          card.hidden = true;
-          card.style.display = 'none';
-          hideTimers.delete(card);
-        }, 180);
-        hideTimers.set(card, hideTimer);
+        card.classList.remove('est-visible');
+        card.hidden = true;
+        card.style.display = 'none';
       }
     });
 

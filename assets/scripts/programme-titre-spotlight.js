@@ -103,12 +103,12 @@ document.querySelectorAll('.programme-hero__mascot').forEach((mascot) => {
   let clearBounce;
 
   mascot.addEventListener('click', () => {
-    mascot.classList.remove('is-playing');
+    mascot.classList.remove('est-animee');
     window.clearTimeout(clearBounce);
     void mascot.offsetWidth;
-    mascot.classList.add('is-playing');
+    mascot.classList.add('est-animee');
     clearBounce = window.setTimeout(() => {
-      mascot.classList.remove('is-playing');
+      mascot.classList.remove('est-animee');
     }, 700);
   });
 });
