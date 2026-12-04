@@ -1,7 +1,5 @@
-// script lettre rebondissante a chaque click
-
 document.addEventListener('DOMContentLoaded', function () {
-  const letters = document.querySelectorAll('.programme-titre-lettre');
+  const letters = document.querySelectorAll('[data-letter-bounce]');
 
   letters.forEach(function (letter) {
     const bounce = function () {
@@ -16,10 +14,9 @@ document.addEventListener('DOMContentLoaded', function () {
         event.preventDefault();
         bounce();
       }
-    }); 
+    });
     letter.addEventListener('animationend', function () {
       letter.classList.remove('is-bouncing');
     });
-
   });
 });

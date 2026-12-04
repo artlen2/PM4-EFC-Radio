@@ -14,7 +14,7 @@ $blog_url = $blog_page_id
 
 <!-- Wave transition: yellow header -> beige main -->
 <svg
-    class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 bg-beige text-[#fdbe00] md:h-24"
+    class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 bg-[#a768f4] text-[#fdbe00] md:h-24"
     viewBox="0 0 1440 100"
     preserveAspectRatio="none"
     aria-hidden="true">
@@ -24,9 +24,16 @@ $blog_url = $blog_page_id
 </svg>
 
 <main
-    class="news-single relative isolate overflow-hidden bg-beige py-10 font-sans text-black sm:py-16"
-    style="background-image: linear-gradient(rgba(255, 243, 207, 0.92), rgba(255, 243, 207, 0.92)), url('<?php echo esc_url(get_theme_file_uri('/assets/objets/vecteur.png')); ?>');">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    class="news-single relative isolate overflow-x-clip bg-violet py-6 font-sans text-black sm:py-8">
+    <div class="news-single__decorations" aria-hidden="true">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" class="news-single__vector news-single__vector--star-one">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-one">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" class="news-single__vector news-single__vector--star-two">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-two">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="news-single__vector news-single__vector--star-three">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse8.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-three">
+    </div>
+    <div class="news-single__content-wrap mx-auto max-w-6xl px-4 sm:px-6">
 
         <!-- Back to the news listing -->
         <nav class="news-return" aria-label="Retour aux actualités">
@@ -44,88 +51,94 @@ $blog_url = $blog_page_id
                 id="post-<?php the_ID(); ?>"
                 <?php post_class('news-story'); ?>
                 aria-labelledby="news-article-title">
+                <?php
+                $ticker_text = function_exists('get_field')
+                    ? get_field('text_defilant')
+                    : '';
+                if ((!is_string($ticker_text) || trim($ticker_text) === '') && function_exists('get_field')) {
+                    $ticker_text = get_field('news_ticker_text');
+                }
+                $ticker_text = is_string($ticker_text) && trim($ticker_text) !== ''
+                    ? $ticker_text
+                    : 'La Matanie en mouvement';
+                ?>
 
-                <div class="grid items-center gap-8 sm:gap-10 md:gap-12 <?php echo has_post_thumbnail() ? 'md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''; ?>">
-
-                    <!-- Article heading -->
-                    <header class="news-story__header">
-
-                        <div class="news-story__meta">
-                            <?php $categories = get_the_category(); ?>
-
-                            <?php if ($categories) : ?>
-                                <ul
-                                    class="news-story__categories"
-                                    aria-label="Catégories">
-                                    <?php foreach ($categories as $category) : ?>
-                                        <li class="news-story__category">
-                                            <?php echo esc_html($category->name); ?>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
-
-                            <p class="news-story__date">
-                                <time datetime="<?php echo esc_attr(get_the_date('c')); ?>">
-                                    <?php echo esc_html(get_the_date('j F Y')); ?>
-                                    <span aria-hidden="true"> · </span>
-                                    <?php echo esc_html(get_the_time('H \h i')); ?>
-                                </time>
-                            </p>
-                        </div>
-
-                        <h1
-                            id="news-article-title"
-                            class="news-story__headline">
-                            <?php the_title(); ?>
-                        </h1>
-
-                        <?php if (has_excerpt()) : ?>
-                            <p class="news-story__intro">
-                                <?php
-                                echo esc_html(
-                                    wp_strip_all_tags(get_the_excerpt())
-                                );
-                                ?>
-                            </p>
-                        <?php endif; ?>
-
-                    </header>
-                    <!-- Featured image -->
+                <div class="news-story__intro-scene">
+                    <section class="news-story__hero <?php echo has_post_thumbnail() ? 'news-story__hero--image' : ''; ?>">
                     <?php if (has_post_thumbnail()) : ?>
-                        <figure class="relative m-0 mx-auto w-full min-w-0 max-w-xl">
-
-                            <!-- Decorative offset frame -->
-                            <div
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-[1.75rem] bg-purple sm:translate-x-3 sm:translate-y-3"></div>
-
-                            <div class="relative z-10 overflow-hidden rounded-[1.75rem] border-[3px] border-purple bg-white">
-                                <?php
-                                the_post_thumbnail('large', [
-                                    'class'         => 'block aspect-[16/10] h-auto w-full object-cover object-center',
-                                    'loading'       => 'eager',
-                                    'fetchpriority' => 'high',
-                                    'sizes'         => '(min-width: 1152px) 480px, (min-width: 768px) 45vw, 100vw',
-                                ]);
-                                ?>
-                            </div>
-
-                            <?php $image_caption = get_the_post_thumbnail_caption(); ?>
-
-                            <?php if ($image_caption) : ?>
-                                <figcaption class="relative z-10 mt-5 text-sm leading-relaxed text-black/70">
-                                    <?php echo wp_kses_post($image_caption); ?>
-                                </figcaption>
-                            <?php endif; ?>
-
-                        </figure>
+                        <?php
+                        the_post_thumbnail('full', [
+                            'class'         => 'news-story__hero-image',
+                            'loading'       => 'eager',
+                            'fetchpriority' => 'high',
+                            'sizes'         => '(min-width: 1152px) 1152px, 100vw',
+                        ]);
+                        ?>
                     <?php endif; ?>
 
+                    <div class="news-story__hero-content">
+                        <header class="news-story__header">
+                            <div class="news-story__meta">
+                                <?php $categories = get_the_category(); ?>
+
+                                <?php if ($categories) : ?>
+                                    <ul class="news-story__categories" aria-label="Catégories">
+                                        <?php foreach ($categories as $category) : ?>
+                                            <li class="news-story__category">
+                                                <?php echo esc_html($category->name); ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                <?php endif; ?>
+
+                                <p class="news-story__date">
+                                    <time datetime="<?php echo esc_attr(get_the_date('c')); ?>">
+                                        <?php echo esc_html(get_the_date('j F Y')); ?>
+                                        <span aria-hidden="true"> · </span>
+                                        <?php echo esc_html(get_the_time('H \h i')); ?>
+                                    </time>
+                                </p>
+                            </div>
+
+                            <h1 id="news-article-title" class="news-story__headline">
+                                <?php the_title(); ?>
+                            </h1>
+
+                            <?php if (has_excerpt()) : ?>
+                                <p class="news-story__intro">
+                                    <?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?>
+                                </p>
+                            <?php endif; ?>
+                        </header>
+                    </div>
+                    </section>
+
+                    <?php if (has_post_thumbnail() && get_the_post_thumbnail_caption()) : ?>
+                        <p class="news-story__caption">
+                            <?php echo wp_kses_post(get_the_post_thumbnail_caption()); ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <div class="news-story__ticker" aria-hidden="true">
+                        <div class="news-story__ticker-track">
+                            <span><?php echo esc_html($ticker_text); ?> <b>•</b> Actualités locales <b>•</b> Culture et communauté <b>•</b></span>
+                            <span><?php echo esc_html($ticker_text); ?> <b>•</b> Actualités locales <b>•</b> Culture et communauté <b>•</b></span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Full article -->
                 <div class="news-story__body">
+                    <div class="news-story__tools">
+                        <button
+                            type="button"
+                            class="news-story__contrast-toggle"
+                            data-news-contrast-toggle
+                            aria-pressed="false">
+                            Mode sombre
+                        </button>
+                    </div>
+                    <p class="news-story__eyebrow">À lire dans la Matanie</p>
                     <div class="news-single__content">
                         <?php the_content(); ?>
 
@@ -155,7 +168,7 @@ $blog_url = $blog_page_id
                         <?php if ($older_post) : ?>
                             <a
                                 href="<?php echo esc_url(get_permalink($older_post)); ?>"
-                                class="news-nav-card group flex h-full flex-col justify-between rounded-2xl border-2 border-purple bg-white p-6 text-black no-underline transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
+                                class="news-nav-card news-nav-card--previous group flex h-full flex-col justify-between rounded-2xl border-2 border-purple bg-white p-6 text-black no-underline transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
                                 <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-purple">
                                     <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span>
                                     Article précédent
