@@ -3021,15 +3021,16 @@ body.admin-bar #site-header {
   border-radius: 48%;
   background: radial-gradient(
     ellipse 34% 30% at 10% 22%,
-    rgba(239, 71, 55, 0.56) 0%,
-    rgba(255, 91, 24, 0.5) 22%,
-    rgba(255, 134, 0, 0.3) 52%,
-    rgba(253, 190, 0, 0.13) 72%,
+    rgb(167, 104, 244) 0%,            /* --color-violet */
+    rgba(167, 104, 244, 0.836) 30%,   /* --color-violet */
+    rgba(84, 13, 110, 0.562) 58%,      /* --color-purple */
+    rgba(84, 13, 110, 0.322) 78%,
     transparent 100%
   );
-  filter: blur(64px);
+  filter: blur(64px) saturate(3);
   pointer-events: none;
   animation: programme-beige-glow 26s ease-in-out infinite alternate;
+  opacity: 0.15;
 }
 
 #home-contests {
@@ -3047,13 +3048,14 @@ body.admin-bar #site-header {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(239, 71, 111, 0.24) 0%,
-    rgba(255, 91, 35, 0.2) 28%,
-    rgba(255, 134, 0, 0.14) 52%,
-    rgba(253, 190, 0, 0.08) 70%,
+    rgb(255, 136, 0) 0%,              /* --color-orange */
+    rgba(244, 177, 62, 0.945) 30%,    /* --color-orange-light */
+    rgba(253, 190, 0, 0.753) 58%,      /* --color-yellow */
+    rgba(253, 190, 0, 0.377) 78%,
     transparent 100%
   );
-  filter: blur(72px);
+  filter: blur(72px) saturate(3);
+  opacity: 0.10;
   pointer-events: none;
   animation: programme-beige-glow 24s ease-in-out infinite alternate;
 }

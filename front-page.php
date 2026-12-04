@@ -624,7 +624,7 @@
                 <!-- radio et points -->
                 <!-- radio et points (gros, derrière le titre) -->
                 <div class="relative mr-24 h-[300px] w-[340px]">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 opacity-50">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 ">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
                 </div>
                 <!-- titre + point d'exclamation -->
