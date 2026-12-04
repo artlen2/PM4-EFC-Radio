@@ -113,7 +113,7 @@ function efc_register_concours()
         "show_in_rest" => true,
         "menu_position" => 8,
         "menu_icon" => "dashicons-awards",
-        "supports" => ["title", "editor", "thumbnail"],
+        "supports" => ["title", "editor", "thumbnail", "excerpt"],
     ];
 
     register_post_type($custom_post_name, $args);
