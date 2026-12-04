@@ -94,7 +94,7 @@ document.querySelectorAll(
     const { moved, floats } = dragState;
     dragState = null;
     suppressNextClick = event.type === 'pointerup' && moved;
-    if (moved && !noMotion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (moved && !noMotion) {
       element.classList.add('is-falling');
     }
     element.classList.remove('is-dragging');
@@ -110,7 +110,7 @@ document.querySelectorAll(
       }, 500);
     }
 
-    if (noMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (noMotion) {
       restoreFloat(floats);
       return;
     }
@@ -221,7 +221,7 @@ document.querySelectorAll('[data-soutenir-star]').forEach((button) => {
 
   button.addEventListener('click', () => {
     const burstLayer = section?.querySelector('[data-soutenir-star-burst]');
-    if (!section || !burstLayer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!section || !burstLayer) {
       return;
     }
 

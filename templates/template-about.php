@@ -441,8 +441,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
      ============================================================ -->
 <script>
     (function() {
-        // Respect the visitor's "reduce motion" setting (arrows jump instead of gliding)
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var reduceMotion = false;
 
         // Copy of a card for the loop: hidden from screen readers and skipped by Tab
         function makeClone(card) {

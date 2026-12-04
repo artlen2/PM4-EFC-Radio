@@ -28,7 +28,7 @@ $grid_columns = !$has_image
         : 'grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]');
 ?>
 
-<article class="grid grid-cols-1 overflow-hidden rounded-3xl bg-black text-white shadow-sm transition-[scale,transform,box-shadow] duration-300 ease-out hover:shadow-lg motion-reduce:transition-none sm:rounded-[2.5rem] lg:min-h-40 news-card<?php echo esc_attr($grid_columns); ?>">
+<article class="grid grid-cols-1 overflow-hidden rounded-3xl bg-black text-white shadow-sm transition-[scale,transform,box-shadow] duration-300 ease-out hover:shadow-lg sm:rounded-[2.5rem] lg:min-h-40 news-card<?php echo esc_attr($grid_columns); ?>">
 
     <?php if ($image) : ?>
         <figure class="<?php echo esc_attr($figure_order); ?> relative aspect-[16/9] min-h-44 min-w-0 overflow-hidden p-2 lg:aspect-auto lg:min-h-72">

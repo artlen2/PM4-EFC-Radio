@@ -253,7 +253,7 @@
                         const widget = document.getElementById('meteo-widget');
                         if (!widget) return;
 
-                        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        const reduced = false;
                         const animateMeteo = () => {
                             widget.classList.add('is-visible');
 

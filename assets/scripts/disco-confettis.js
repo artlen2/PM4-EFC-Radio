@@ -6,7 +6,7 @@ let animationSecousseDisco;
 
 document.querySelectorAll('.disco-confettis-trigger').forEach((button) => {
   button.addEventListener('click', () => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    {
       animationSecousseDisco?.cancel();
       animationSecousseDisco = button.animate(
         [
@@ -32,7 +32,7 @@ document.querySelectorAll('.disco-confettis-trigger').forEach((button) => {
     });
 
     const colors = ['#ff8600', '#fdbe00', '#a768f4', '#540d6e', '#63b3ed', '#ff5d8f', '#4ade80'];
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = false;
     const ballImage = button.querySelector('img');
     const ballRect = (ballImage || button).getBoundingClientRect();
     const burstOriginX = ballRect.left + ballRect.width / 2;
