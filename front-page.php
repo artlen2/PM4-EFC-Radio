@@ -84,14 +84,14 @@
                     $sun_pct = max(0, min(1, ($now_meteo - $lever_ts) / ($coucher_ts - $lever_ts)));
                 }
             ?>
-                <div id="meteo-widget" class="meteo-widget relative min-w-0 bg-white rounded-[3rem] p-6 lg:p-8">
+                <div id="meteo-widget" class="meteo-widget relative min-w-0 bg-white rounded-[3rem] p-5 lg:p-6">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/soleil.png'); ?>" alt="" class="meteo-sun-spin pointer-events-none absolute -top-16 right-28 w-40 hidden md:block">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/nuage.png'); ?>" alt="" class="meteo-cloud-float pointer-events-none absolute -top-14 -right-12 w-64 hidden md:block">
 
                     <h2 class="text-5xl uppercase mb-3 text-orange-light">Météo</h2>
 
-                    <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-4">
 
                         <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-8 xl:gap-10 bg-blue text-white rounded-[2rem] p-5 lg:p-6">
                             <!-- maintenant -->
@@ -101,7 +101,7 @@
                                     <p class="mt-1 text-xs opacity-80">Mis à jour il y a <?php echo esc_html(human_time_diff($meteo['mis_a_jour'])); ?></p>
                                 </div>
                                 <div class="flex items-center justify-end gap-3 py-2 sm:py-0 sm:-translate-y-2">
-                                    <img class="meteo-icon-float w-20 h-20 sm:w-24 sm:h-24" src="<?php echo esc_url(efc_meteo_icone($meteo['code'], $meteo['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($meteo['code'])); ?>">
+                                    <img class="meteo-icon-float size-18 mr-2" src="<?php echo esc_url(efc_meteo_icone($meteo['code'], $meteo['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($meteo['code'])); ?>">
                                     <p class="font-title font-black text-6xl leading-none">
                                         <span data-meteo-count="<?php echo esc_attr($meteo['temp']); ?>"><?php echo esc_html($meteo['temp']); ?></span>°
                                     </p>
@@ -114,8 +114,8 @@
                                 <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Prochaines heures</h4>
                                 <ul class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                                     <?php foreach ($meteo['prochaines'] as $i => $heure) : ?>
-                                        <li class="meteo-hour-card flex flex-col items-center gap-1 rounded-2xl py-5 px-3 text-black <?php echo $i === 0 ? 'bg-beige ring-2 ring-yellow/80' : 'bg-white'; ?>"
-                                            style="transition-delay: <?php echo (int) ($i * 55); ?>ms;">
+                                        <li class="meteo-hour-card flex flex-col items-center gap-1 rounded-2xl py-3 px-3 text-black <?php echo $i === 0 ? 'bg-beige ring-2 ring-orange' : 'bg-white'; ?>"
+                                            style="--meteo-delay: <?php echo (int) ($i * 55); ?>ms;">
                                             <p class="flex items-center gap-1 text-xs font-bold text-black/65 whitespace-nowrap">
                                                 <?php if ($i === 0) : ?>
                                                     <span class="meteo-live-dot inline-block size-2 rounded-full bg-orange" aria-hidden="true"></span>
@@ -124,7 +124,7 @@
                                                     <?php echo esc_html(wp_date('G \h', $heure['heure'], new DateTimeZone(EFC_METEO_FUSEAU))); ?>
                                                 <?php endif; ?>
                                             </p>
-                                            <img class="w-8 h-8" src="<?php echo esc_url(efc_meteo_icone($heure['code'], $heure['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($heure['code'])); ?>">
+                                            <img class="w-7 h-7" src="<?php echo esc_url(efc_meteo_icone($heure['code'], $heure['jour'])); ?>" alt="<?php echo esc_attr(efc_meteo_description($heure['code'])); ?>">
                                             <p class="font-title font-black text-4xl leading-none text-black"><?php echo esc_html($heure['temp']); ?>°</p>
                                             <p class="flex items-center gap-1 text-xs font-bold text-blue">
                                                 <img class="w-3 h-3" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/icons/mini-pluie.svg'); ?>" alt="Probabilité de pluie">
@@ -140,7 +140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
                             <!-- vent -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-56 bg-[#EFF0F4] rounded-[2rem] p-6">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#EFF0F4] rounded-[2rem] p-5">
                                 <div>
                                     <div class="mb-2 flex items-center justify-between">
                                         <h4 class="text-sm text-yellow font-title font-black uppercase tracking-wide">Vent</h4>
@@ -161,7 +161,7 @@
                             </div>
 
                             <!-- humidité -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-56 bg-[#3d3b3b] text-white rounded-[2rem] p-6">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#3d3b3b] text-white rounded-[2rem] p-5">
                                 <div>
                                     <h4 class="text-sm text-blue font-title font-black uppercase tracking-wide mb-2">Humidité</h4>
                                     <p class="flex items-baseline gap-2 text-white">
@@ -180,7 +180,7 @@
 
                             <!-- marée -->
                             <?php if ($meteo['maree']) : ?>
-                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-56 bg-blue text-white rounded-[2rem] p-6">
+                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-44 bg-blue text-white rounded-[2rem] p-5">
                                     <div class="relative">
                                         <h4 class="text-sm text-beige font-title font-black uppercase tracking-wide mb-2">Marée</h4>
                                         <!-- montante / descendante -->
@@ -213,18 +213,20 @@
 
                             <!-- soleil et voir plus -->
                             <div class="flex flex-col gap-4">
-                                <div class="meteo-tile flex flex-col gap-3 bg-yellow rounded-[2rem] p-6">
-                                    <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Soleil</h4>
+                                <div class="meteo-tile flex flex-col gap-2 bg-yellow rounded-[2rem] p-5">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Soleil</h4>
 
-                                    <?php if ($sun_pct !== null) :
-                                        $sun_x = round(50 - 36 * cos($sun_pct * M_PI), 1);
-                                        $sun_y = round(36 - 30 * sin($sun_pct * M_PI), 1);
-                                    ?>
-                                        <svg class="mx-auto w-full max-w-44 h-12 overflow-visible" viewBox="0 0 100 44" aria-hidden="true">
-                                            <path d="M 14 36 A 36 30 0 0 1 86 36" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />
-                                            <circle cx="<?php echo esc_attr($sun_x); ?>" cy="<?php echo esc_attr($sun_y); ?>" r="5.5" fill="#fefdfd" stroke="#ff8600" stroke-width="2.5" />
-                                        </svg>
-                                    <?php endif; ?>
+                                        <?php if ($sun_pct !== null) :
+                                            $sun_x = round(50 - 36 * cos($sun_pct * M_PI), 1);
+                                            $sun_y = round(36 - 30 * sin($sun_pct * M_PI), 1);
+                                        ?>
+                                            <svg class="w-20 h-9 shrink-0 overflow-visible" viewBox="0 0 100 44" aria-hidden="true">
+                                                <path d="M 14 36 A 36 30 0 0 1 86 36" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />
+                                                <circle cx="<?php echo esc_attr($sun_x); ?>" cy="<?php echo esc_attr($sun_y); ?>" r="5.5" fill="#fefdfd" />
+                                            </svg>
+                                        <?php endif; ?>
+                                    </div>
 
                                     <div class="grid grid-cols-2 gap-4">
                                         <div>
@@ -239,7 +241,7 @@
                                 </div>
 
                                 <!-- lien vers un site météo -->
-                                <a class="flex flex-1 items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold hover:bg-yellow" href="https://meteo.gc.ca/fr/location/index.html?coords=48.849,-67.533" target="_blank" rel="noopener noreferrer">Voir plus</a>
+                                <a class="flex flex-1 items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="https://meteo.gc.ca/fr/location/index.html?coords=48.849,-67.533" target="_blank" rel="noopener noreferrer">Voir plus</a>
                             </div>
 
                         </div>
@@ -490,8 +492,8 @@
     </section>
 
     <!-- dernieres nouvelles -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] bg-violet bg-cover bg-center">
-        <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 pt-0 pb-12 items-start">
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) bg-violet bg-cover bg-center">
+        <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
             <!-- titre et texte -->
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
@@ -552,7 +554,7 @@
     </section>
 
     <!-- Concours et Radio Bingo -->
-    <section class="clip-waves2 relative z-10 -mt-(--wave-h) h-[800px] overflow-hidden bg-beige">     
+    <section class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
     <?php
     // 4 concours en cours (date de fin pas encore passée)
     $maintenant = current_time('timestamp');
@@ -580,47 +582,50 @@
             class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block"
             style="-webkit-mask-image: linear-gradient(to right, #000 40%, transparent); mask-image: linear-gradient(to right, #000 40%, transparent);">
 
-        <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_34rem] gap-16 px-4 py-12 items-center">
             <!-- cartes des concours (colonne de gauche) -->
-            <div class="flex flex-col gap-6 w-full max-w-[760px] mx-auto lg:mx-0">
+            <div class="flex flex-col gap-8 w-[80%] min-w-0 max-w-[800px] justify-self-start">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
-                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="flex w-full gap-3 rounded-[1.25rem] bg-white p-3 no-underline hover:scale-105 transition-transform duration-300">
-                            <div class="h-[130px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-xl mr-2">
+                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
+                            <div class="h-[130px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-3xl">
                                 <?php if (has_post_thumbnail($concours)) : ?>
                                     <?php echo get_the_post_thumbnail($concours, 'thumbnail', ['class' => 'h-full w-full object-cover']); ?>
                                 <?php endif; ?>
                             </div>
                             <div class="flex min-w-0 flex-col gap-1">
-                                <span class="self-start rounded-full bg-orange px-2 py-0.5 text-[10px] font-bold uppercase text-white mb-1">En cours</span>
-                                <h3 class="archivo text-[16px] uppercase leading-tight text-black"><?php echo esc_html(get_the_title($concours)); ?></h3>
-                                <p class="text-[13px] leading-snug text-black/80"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($concours->post_content), 25)); ?></p>
+                                <span class="self-start rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase text-white mb-1">En cours</span>
+                                <h3 class="text-black text-lg font-bold leading-snug"><?php echo esc_html(get_the_title($concours)); ?></h3>
+                                <p class="text-sm leading-snug text-black/60 pr-2"><?php echo esc_html(has_excerpt($concours) ? get_the_excerpt($concours) : wp_trim_words(wp_strip_all_tags($concours->post_content), 25)); ?></p>
                             </div>
                         </a>
                     <?php endforeach; ?>
                 <?php else : ?>
                     <div class="rounded-[1.25rem] bg-white/90 p-5">
                         <h3 class="archivo text-sm uppercase text-black">Aucun concours en cours</h3>
-                        <p class="text-xs text-black/80">Restez à l'écoute pour nos prochains concours !</p>
+                        <p class="text-[26px] text-black/80">Restez à l'écoute pour nos prochains concours !</p>
                     </div>
                 <?php endif; ?>
             </div>
 
             <!-- titre, texte et bouton (colonne de droite) -->
-            <div class="relative flex flex-col items-end text-right">
+            <div class="relative flex flex-col items-end text-right text-black">
                 <!-- radio et points -->
-                <div class="relative mr-16 h-[190px] w-[250px]">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-contain">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-1/2 w-[130px] -translate-x-1/2 -translate-y-1/2">
+                <!-- radio et points (gros, derrière le titre) -->
+                <div class="relative mr-24 h-[300px] w-[340px]">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-115 object-contain translate-x-20">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
                 </div>
-                <div class="relative -mt-12 flex items-center gap-2">
-                    <h2 class="archivo text-5xl uppercase leading-[0.9] text-black">Concours<br>&amp; Radio Bingo</h2>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/exclamation_point.png'); ?>" alt="" aria-hidden="true" class="w-[70px]">
+                <!-- titre + point d'exclamation -->
+                <div class="relative -mt-36 flex items-center gap-3 -translate-x-25">
+                    <h2 class="text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="w-[150px] rotate-6">
                 </div>
-                <p class="mt-6 max-w-[400px] text-lg font-light text-black">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
-                <div class="mt-4 flex w-full max-w-[400px] items-end justify-between">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>" alt="Mascotte boombox" class="w-[140px]">
-                    <a class="flex w-[150px] items-center justify-center min-h-11 rounded-full bg-violet text-xl font-bold text-white btn-press mb-12" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
+                <p class="mt-6 w-full text-[26px] font-light leading-snug text-black">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
+                <!-- mascotte (tournée vers le bouton) + bouton -->
+                <div class="mt-2 flex w-full items-center justify-between pl-12">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>" alt="Mascotte boombox" class="w-[150px] -scale-x-100">
+                    <a class="flex shrink-0 w-[250px] items-center justify-center min-h-14 rounded-full bg-violet text-2xl font-bold text-white btn-press -mt-10" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
                 </div>
             </div>
         </div>

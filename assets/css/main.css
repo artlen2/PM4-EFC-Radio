@@ -2355,42 +2355,50 @@ body.admin-bar #site-header {
   transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* apparition : animation (avec délai par carte), hover : transition (sans délai) */
 .meteo-hour-card {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 380ms ease,
-    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 220ms ease;
+  transform: scale(1);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .meteo-widget.is-visible .meteo-hour-card {
   opacity: 1;
-  transform: translateY(0);
+  animation: meteo-card-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--meteo-delay, 0ms);
+}
+
+@keyframes meteo-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 .meteo-widget.is-visible .meteo-hour-card:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 8px 18px rgba(15, 14, 15, 0.14);
+  transform: scale(1.04);
 }
 
 .meteo-hour-card img {
-  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .meteo-hour-card:hover img {
-  transform: scale(1.16) rotate(-6deg);
+  transform: scale(1.12) rotate(-6deg);
 }
 
+/* tuiles vent → soleil : scale fluide au hover */
 .meteo-tile {
-  transition:
-    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 240ms ease;
+  transform: scale(1);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .meteo-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(15, 14, 15, 0.1);
+  transform: scale(1.03);
 }
 
 @keyframes meteo-sun-spin {
@@ -2460,13 +2468,12 @@ body.admin-bar #site-header {
   .meteo-tide-arrow--down {
     animation: none;
   }
-  .meteo-hour-card {
+  .meteo-hour-card,
+  .meteo-widget.is-visible .meteo-hour-card {
     opacity: 1;
-    transform: none;
-    transition: none;
+    animation: none;
   }
-  .meteo-humidity-fill,
-  .meteo-tile {
+  .meteo-humidity-fill {
     transition: none;
   }
 }
