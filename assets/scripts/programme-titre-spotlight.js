@@ -99,5 +99,19 @@ document.querySelectorAll('.programme-character').forEach((character) => {
   character.addEventListener('pointercancel', stopDragging);
 });
 
+document.querySelectorAll('.programme-hero__mascot').forEach((mascot) => {
+  let clearBounce;
+
+  mascot.addEventListener('click', () => {
+    mascot.classList.remove('is-playing');
+    window.clearTimeout(clearBounce);
+    void mascot.offsetWidth;
+    mascot.classList.add('is-playing');
+    clearBounce = window.setTimeout(() => {
+      mascot.classList.remove('is-playing');
+    }, 700);
+  });
+});
+
 
 // Effet de projecteur interactif sur le titre du programme.
