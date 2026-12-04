@@ -32,6 +32,18 @@ $blog_url = $blog_page_id
         <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-two soutenir-attraper pointer-events-auto">
         <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="news-single__vector news-single__vector--star-three soutenir-attraper pointer-events-auto">
         <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse8.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-three soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" class="news-single__vector news-single__vector--star-four soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-four soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" class="news-single__vector news-single__vector--star-five soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-five soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt="" class="news-single__vector news-single__vector--star-six soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse8.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-six soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" class="news-single__vector news-single__vector--circle-one soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="news-single__vector news-single__vector--star-seven soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse10.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-seven soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt="" class="news-single__vector news-single__vector--star-eight soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt="" class="news-single__vector news-single__vector--circle-two soutenir-attraper pointer-events-auto">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt="" class="news-single__vector news-single__vector--ellipse-eight soutenir-attraper pointer-events-auto">
     </div>
     <div class="news-single__content-wrap mx-auto max-w-6xl px-4 sm:px-6">
 
@@ -185,14 +197,15 @@ $blog_url = $blog_page_id
                         <?php if ($newer_post) : ?>
                             <a
                                 href="<?php echo esc_url(get_permalink($newer_post)); ?>"
-                                class="news-nav-card group flex h-full flex-col justify-between rounded-2xl border-2 border-purple bg-white p-6 text-right text-black no-underline transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
-                                <span class="inline-flex items-center justify-end gap-2 text-xs font-extrabold uppercase tracking-wider text-purple">
+                                class="news-nav-card news-nav-card--next btn-press group flex h-full flex-col justify-between rounded-2xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
+                                <span class="news-nav-card__direction inline-flex items-center justify-end gap-2 text-xs font-extrabold uppercase tracking-wider">
                                     Article suivant
-                                    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+                                    <span aria-hidden="true" class="news-nav-card__arrow transition-transform group-hover:translate-x-1">→</span>
                                 </span>
-                                <span class="mt-2 block text-base font-bold leading-snug text-black sm:text-lg">
+                                <span class="news-nav-card__title mt-5 block text-lg font-black leading-snug sm:text-xl">
                                     <?php echo esc_html(get_the_title($newer_post)); ?>
                                 </span>
+                                <span class="news-nav-card__hint mt-4 text-xs font-bold uppercase tracking-wider">Lire l’article</span>
                             </a>
                         <?php endif; ?>
                     </div>
