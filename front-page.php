@@ -591,8 +591,7 @@
     ?>
         <!-- image de plage en fondu à gauche -->
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage.png'); ?>" alt="" aria-hidden="true"
-            class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block"
-            style="-webkit-mask-image: linear-gradient(to right, #000 40%, transparent); mask-image: linear-gradient(to right, #000 40%, transparent);">
+            class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block">
 
         <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_34rem] gap-16 px-4 py-12 items-center">
             <!-- cartes des concours (colonne de gauche) -->
@@ -625,7 +624,7 @@
                 <!-- radio et points -->
                 <!-- radio et points (gros, derrière le titre) -->
                 <div class="relative mr-24 h-[300px] w-[340px]">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-115 object-contain translate-x-20">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 opacity-50">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
                 </div>
                 <!-- titre + point d'exclamation -->
@@ -633,7 +632,7 @@
                     <h2 class="titre-section-accueil text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="w-[150px] rotate-6">
                 </div>
-                <p class="mt-6 w-full text-[26px] font-light leading-snug text-black">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
+                <p class="mt-6 w-full text-[26px] font-light leading-snug text-black z-10">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
                 <!-- mascotte (tournée vers le bouton) + bouton -->
                 <div class="mt-2 flex w-full items-center justify-between pl-12">
                     <button type="button" class="programme-hero__mascot mascotte-concours-accueil" aria-label="Faire sauter la mascotte">
