@@ -711,6 +711,121 @@ main.programme-single {
   padding-bottom: 2rem;
 }
 
+.programme-hero__mascot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  top: 50%;
+  bottom: auto;
+  left: max(1rem, calc((100vw - 72rem) / 2 - 13rem));
+  right: auto;
+  width: clamp(12rem, 21vw, 17rem);
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: none;
+  transform: translateY(-50%);
+}
+
+.programme-hero__mascot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+}
+
+.programme-hero__mascot:is(:hover, :focus-visible) {
+  animation: programme-hero-character-jump 1.5s ease-in-out infinite;
+}
+
+.programme-hero__mascot.is-playing {
+  animation: programme-hero-character-click 620ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.programme-hero__note {
+  position: absolute;
+  z-index: 1;
+  color: var(--color-yellow);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.programme-hero__note--one {
+  top: 10%;
+  right: 4%;
+}
+
+.programme-hero__note--two {
+  top: 35%;
+  right: -9%;
+}
+
+.programme-hero__note--three {
+  top: 0;
+  right: 24%;
+}
+
+.programme-hero__mascot:is(:hover, :focus-visible, .is-playing) .programme-hero__note {
+  animation: programme-hero-note-rise 850ms ease-out both;
+}
+
+.programme-hero__note--two {
+  animation-delay: 120ms !important;
+}
+
+.programme-hero__note--three {
+  animation-delay: 240ms !important;
+}
+
+@keyframes programme-hero-character-jump {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 -0.85rem;
+  }
+  65% {
+    translate: 0 -0.65rem;
+  }
+}
+
+@keyframes programme-hero-character-click {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -1.25rem;
+  }
+  55% {
+    translate: 0 0.15rem;
+  }
+  78% {
+    translate: 0 -0.5rem;
+  }
+}
+
+@keyframes programme-hero-note-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0.4rem, 0) rotate(-8deg) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0.8rem, -2.4rem, 0) rotate(12deg) scale(1.1);
+  }
+}
+
+.programme-hero__content {
+  padding-left: clamp(8rem, 16vw, 13rem);
+}
+
 .programme-hero > div {
   position: relative;
   z-index: 1;
@@ -910,6 +1025,47 @@ main.programme-single {
 .programme-floating-art {
   overflow: visible;
   pointer-events: none;
+}
+
+.programme-floating-art::before,
+.programme-floating-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.programme-floating-art::before {
+  inset: -4rem -2rem;
+  z-index: 0;
+  border-radius: 48%;
+  background: radial-gradient(
+    ellipse 38% 18% at 50% 52%,
+    rgba(239, 71, 111, 0.82) 0%,
+    rgba(255, 91, 35, 0.78) 27%,
+    rgba(255, 134, 0, 0.62) 52%,
+    rgba(253, 190, 0, 0.4) 72%,
+    transparent 100%
+  );
+  filter: blur(48px);
+  animation: programme-beige-glow 26s ease-in-out infinite alternate;
+}
+
+.programme-floating-art::after {
+  inset: 0;
+  z-index: 1;
+  opacity: 0.1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+@keyframes programme-beige-glow {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.02);
+  }
 }
 
 .programme-floating-art > img.soutenir-draggable,
@@ -1156,6 +1312,14 @@ main.programme-single {
   .programme-hero {
     min-height: 12rem;
   }
+  .programme-hero__mascot {
+    top: 0.75rem;
+    left: 0.5rem;
+    width: 5rem;
+  }
+  .programme-hero__content {
+    padding-left: 4rem;
+  }
   .programme-card {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -1211,6 +1375,18 @@ main.programme-single {
 
 @media (prefers-reduced-motion: reduce) {
   .programme-hero__glow {
+    animation: none;
+  }
+
+  .programme-hero__mascot {
+    animation: none;
+  }
+
+  .programme-hero__mascot .programme-hero__note {
+    animation: none !important;
+  }
+
+  .programme-floating-art::before {
     animation: none;
   }
 

@@ -54,7 +54,15 @@ $project_copy = [
             <span class="programme-hero__glow programme-hero__glow--orange"></span>
             <span class="programme-hero__glow programme-hero__glow--yellow"></span>
         </div>
-        <div class="mx-auto max-w-6xl">
+        <button type="button" class="programme-hero__mascot" aria-label="Faire sauter le personnage">
+            <img class="programme-hero__mascot-image"
+                src="<?php echo esc_url(get_theme_file_uri('assets/objets/Personnage.png')); ?>"
+                alt="" aria-hidden="true">
+            <span class="programme-hero__note programme-hero__note--one" aria-hidden="true">♪</span>
+            <span class="programme-hero__note programme-hero__note--two" aria-hidden="true">♫</span>
+            <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
+        </button>
+        <div class="programme-hero__content mx-auto max-w-6xl">
             <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
             <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
             <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
