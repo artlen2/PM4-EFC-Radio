@@ -1,13 +1,19 @@
 // animation bonhome disque
 
 // ajout aussi de nouvelles animations pour tt les vecteurs (drag drop)
-document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
+document.querySelectorAll(
+  '[data-soutenir-draggable], .programme-floating-art > img, .programme-project-art > img:not([data-programme-megaphone])',
+).forEach((element) => {
+  element.setAttribute('data-soutenir-draggable', '');
+  element.classList.add('soutenir-draggable');
+
   const section = element.closest('section');
   if (!section) {
     return;
   }
 
   const noMotion = element.hasAttribute('data-soutenir-no-motion');
+  const dragLayer = element.closest('.programme-floating-art, .programme-project-art');
   if (noMotion) {
     element.classList.remove('donation-float', 'soutenir-star-float');
   }
@@ -51,6 +57,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       },
     };
 
+    dragLayer?.classList.add('is-dragging-art');
     element.classList.add('is-dragging');
     element.setPointerCapture(event.pointerId);
   });
@@ -91,6 +98,7 @@ document.querySelectorAll('[data-soutenir-draggable]').forEach((element) => {
       element.classList.add('is-falling');
     }
     element.classList.remove('is-dragging');
+    dragLayer?.classList.remove('is-dragging-art');
 
     if (element.hasPointerCapture(event.pointerId)) {
       element.releasePointerCapture(event.pointerId);

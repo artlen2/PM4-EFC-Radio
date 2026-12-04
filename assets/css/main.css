@@ -912,6 +912,16 @@ main.programme-single {
   pointer-events: none;
 }
 
+.programme-floating-art > img.soutenir-draggable,
+.programme-project-art > img.soutenir-draggable {
+  pointer-events: auto !important;
+}
+
+.programme-floating-art.is-dragging-art,
+.programme-project-art.is-dragging-art {
+  z-index: 30 !important;
+}
+
 .programme-side-art {
   position: absolute;
   z-index: 20;
@@ -924,7 +934,7 @@ main.programme-single {
   position: absolute;
   display: block;
   height: auto;
-  pointer-events: auto;
+  pointer-events: none;
   transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -942,10 +952,13 @@ main.programme-single {
   transform: rotate(8deg);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .programme-side-art img:hover {
-    transform: scale(1.16) rotate(0);
-  }
+.programme-project-megaphone {
+  position: absolute;
+  top: 40%;
+  left: -7rem;
+  width: clamp(30rem, 42vw, 42rem);
+  height: auto;
+  transform: translateY(-50%) rotate(-10deg);
 }
 
 .programme-card {
