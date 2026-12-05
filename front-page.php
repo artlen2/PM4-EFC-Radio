@@ -366,14 +366,14 @@
             <div class="relative z-10 h-[400px] lg:h-full">
                 <div class="carte-routes h-full">
                     <div class="carte-routes__inner">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                    <!-- bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google -->
-                    <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
-                        <p class="text-sm pl-2">Ouvrir Québec 511</p>
-                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                            <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
-                        </svg>
-                    </a>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <!-- bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google -->
+                        <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
+                            <p class="text-sm pl-2">Ouvrir Québec 511</p>
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+                            </svg>
+                        </a>
                     </div>
                 </div>
 
@@ -523,7 +523,7 @@
         <?php endif; ?>
         <div class="flex mt-4 ml-auto w-[300px]">
             <!-- lien vers programation -->
-            <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_permalink(get_page_by_title('Programmation'))); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
+            <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(efc_get_template_page_url('templates/template-programmation.php', '/programmation/')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
         </div>
     </section>
 
@@ -591,28 +591,28 @@
 
     <!-- Concours et Radio Bingo -->
     <section id="home-contests" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
-    <?php
-    // 4 concours en cours (date de fin pas encore passée)
-    $maintenant = current_time('timestamp');
-    $concours_accueil = [];
-    foreach (get_posts(['post_type' => 'concours', 'numberposts' => -1]) as $concours) {
-        $fin_brute = function_exists('get_field') ? get_field('concours_date_time_end', $concours->ID) : '';
-        $fin_date  = $fin_brute ? DateTime::createFromFormat('d/m/Y g:i a', $fin_brute, wp_timezone()) : false;
-        $fin_ts    = $fin_date ? $fin_date->getTimestamp() : ($fin_brute ? strtotime($fin_brute) : false);
-        if ($fin_ts && $fin_ts < $maintenant) {
-            continue; // concours terminé
+        <?php
+        // 4 concours en cours (date de fin pas encore passée)
+        $maintenant = current_time('timestamp');
+        $concours_accueil = [];
+        foreach (get_posts(['post_type' => 'concours', 'numberposts' => -1]) as $concours) {
+            $fin_brute = function_exists('get_field') ? get_field('concours_date_time_end', $concours->ID) : '';
+            $fin_date  = $fin_brute ? DateTime::createFromFormat('d/m/Y g:i a', $fin_brute, wp_timezone()) : false;
+            $fin_ts    = $fin_date ? $fin_date->getTimestamp() : ($fin_brute ? strtotime($fin_brute) : false);
+            if ($fin_ts && $fin_ts < $maintenant) {
+                continue; // concours terminé
+            }
+            $concours_accueil[] = $concours;
+            if (count($concours_accueil) === 4) {
+                break;
+            }
         }
-        $concours_accueil[] = $concours;
-        if (count($concours_accueil) === 4) {
-            break;
-        }
-    }
 
-    // page qui utilise le template concours
-    $pages_concours = get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'templates/template-concours.php'])
-        ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
-    $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
-    ?>
+        // page qui utilise le template concours
+        $pages_concours = get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'templates/template-concours.php'])
+            ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
+        $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
+        ?>
         <!-- image de plage en fondu à gauche -->
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block">
@@ -672,4 +672,5 @@
             </div>
         </div>
     </section>
-    <?php get_footer(); ?>
+</main>
+<?php get_footer(); ?>

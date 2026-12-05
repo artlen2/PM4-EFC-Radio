@@ -171,12 +171,12 @@ get_header(); ?>
 
                                 <ul class="w-full md:w-100 ">
                                     <li class="mb-8  ">
-                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block max-md:max-w-full max-md:break-words" href="mailto:radiolamatanie@gmail.com">
+                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block max-md:max-w-full max-md:wrap-break-word">
                                             <?php echo esc_html($courriel); ?></a>
                                     </li>
 
                                     <li class="mb-6 ">
-                                        <a class=" bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block " href="tel:+15812327434">
+                                        <a class=" bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block">
                                             <?php echo esc_html($telephone); ?></a>
                                     </li>
                                 </ul>

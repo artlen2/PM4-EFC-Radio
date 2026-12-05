@@ -3,21 +3,9 @@
 Template Name: À propos
 */
 
-/* ㄟ(≧◇≦)ㄏ
- *  File layout: 
- *    1. Queries -> get the animators, team members and partners
- *    2. Helpers -> small functions that print the cards, popups and carousels
- *    3. Data preparation -> clean arrays built from the queries + the page fields
- *    4. !! Page markup -> <main> - HTML of the page !!
- *    5. Script -> carousel loop, arrows and "Voir plus" popups
- * ᓚᘏᗢ
- */
-
 get_header();
 
-/* ------------------------------------------------------------
-   1. QUERIES
------------------------------------------------------------- */
+/* QUERIES */
 $query_args = [
     'post_status' => 'publish',
     'posts_per_page' => -1,
@@ -28,9 +16,7 @@ $all_animators = get_posts($query_args + ['post_type' => 'animateur']);
 $all_team_members = get_posts($query_args + ['post_type' => 'equipe']);
 $all_partners = get_posts($query_args + ['post_type' => 'partenaire']);
 
-/* ------------------------------------------------------------
-   2. HELPERS
-   ------------------------------------------------------------ */
+/* HELPERS */
 // Turns an SCF image field (array, id or url) into ['url' => ..., 'alt' => ...]
 if (!function_exists('radio_image')) {
     function radio_image($field, $fallback_alt = '')
@@ -245,11 +231,7 @@ if (!function_exists('radio_carousel')) {
     }
 }
 
-/* ------------------------------------------------------------
-   3. DATA PREPARATION
-   Animators and team members have different field names in
-   WordPress, so both are turned into the same simple array
------------------------------------------------------------- */
+/* DATA PREPARATION */
 $animators = array_map(function ($p) {
     return [
         'id'    => $p->ID,
@@ -285,14 +267,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
 
 
 <?php
-/*
- * ============================================================
- *  4. PAGE MARKUP - the look of the page starts here
- *  To change the appearance:
- *    - edit the Tailwind classes below, or
- *    - edit main.css (classes with "radio-")
- * ============================================================
- */
+/* PAGE MARKUP - the look of the page starts here */
 ?>
 
 <!-- overflow-x-clip hides the sideways overflow of the carousel copies -->
@@ -435,10 +410,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
 
 </main>
 
-<!-- ============================================================
-     5. SCRIPT - carousel loop, arrows and popups.
-     Not about the look: only edit this to change how the carousels behave.
-     ============================================================ -->
+<!-- SCRIPT - carousel loop, arrows & popups -->
 <script>
     (function() {
         var reduceMotion = false;
@@ -469,9 +441,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 track.style.scrollSnapType = '';
             }
 
-            // 1. Put identical copies of the set before and after the real cards.
-            //    This now also runs when there is only ONE card (no "count > 1" check),
-            //    so a carousel with a single animator still loops.
+            // Put identical copies of the set before and after the real cards  
             var perSide = Math.ceil(track.clientWidth / setWidth) + 1;
             var before = document.createDocumentFragment();
             var after = document.createDocumentFragment();
@@ -487,8 +457,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             // All cards, copies included
             var cards = track.querySelectorAll('[data-card]');
 
-            // 2. The active card is the one closest to the center of the track
-            //    (data-active="true" makes it bigger and fully visible, see the card classes)
+            // The active card is the one closest to the center of the track makes it bigger and fully visible
             function updateActive() {
                 var center = track.scrollLeft + track.clientWidth / 2;
                 var best = null;
@@ -505,7 +474,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 });
             }
 
-            // 3. When scrolling stops on a copy, jump to the identical real card
+            // When scrolling stops on a copy, jump to the identical real card
             var touching = false;
             var timer = null;
             var ticking = false;
@@ -536,7 +505,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 updateActive();
             }
 
-            // While scrolling: update the active card, and wait until scrolling stops to do the jump
+            // While scrolling - update the active card, and wait until scrolling stops to do the jump
             track.addEventListener('scroll', function() {
                 if (!ticking) {
                     ticking = true;

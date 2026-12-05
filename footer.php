@@ -1,11 +1,11 @@
 <footer class="py-16 md:py-24 px-4 bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
   <!-- card footer container -->
-  <div class="card-container bg-beige max-w-[1600px] mx-auto rounded-[24px] md:rounded-[40px] p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black lg:scale-115 ">
+  <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-[24px] md:rounded-[40px] p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black ">
 
-    <div class="grid gap-20 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 md:grid-cols-2 ">
 
       <!-- logo + description + réseaux sociaux -->
-      <div class="flex flex-col gap-4 text-center text-left">
+      <div class="flex flex-col gap-4 text-left">
         <img class="w-48 md:w-64 h-auto" src="https://projet4.timmatane.ca/2026/efc/eq1/wp-content/uploads/2026/11/Logo-horizontal-pop-lilas-scaled.png" alt="logo mauve">
 
         <p class="text-lg text-black mt-4">
@@ -47,7 +47,7 @@
         <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">En ondes</h3>
         <p class="text-lg">Écoutez-nous en direct, partout dans La Matanie!</p>
         <!-- btn faire un don -->
-        <a href="<?php echo esc_url(home_url('/')); ?>"
+        <a href="<?php echo esc_url(function_exists('efc_get_template_page_url') ? efc_get_template_page_url('templates/template-soutenir.php', '/soutenir/') : home_url('/soutenir/')); ?>"
           class="bg-white text-black font-bold no-underline text-center p-4 w-full md:w-50  rounded-[30px] btn-press">
           Faire un don
         </a>

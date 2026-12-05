@@ -4,6 +4,7 @@ require_once "includes/post-types.php";
 require_once "includes/meteo.php";
 require_once "includes/programme.php";
 require_once "includes/password-gate.php"; // TEMPORAIRE : mot de passe sur le site
+require_once "includes/helpers.php";
 
 if (function_exists('acf_add_local_field_group')) {
     acf_add_local_field_group([
@@ -154,7 +155,6 @@ function efc_enqueue_scripts()
             filemtime($programme_filter_script),
             true
         );
-
     }
 
     if (is_singular('programme') || is_page_template('templates/template-programmation.php') || is_page('programmation')) {

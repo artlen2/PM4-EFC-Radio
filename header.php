@@ -119,6 +119,7 @@
                 window.addEventListener('resize', () => {
                     if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') {
                         setOpen(false);
+                        
                     }
                 });
 
