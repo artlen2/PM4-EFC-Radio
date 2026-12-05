@@ -130,7 +130,7 @@ get_header(); ?>
 
             <!-- Plan de visibilité 2026 -->
             <section id="plan-visibilite" class="bg-beige px-4 pt-12 pb-6 md:px-8 md:pt-16">
-                <div class="container mx-auto max-w-6xl">
+                <div class="relative z-10 container mx-auto max-w-6xl">
                     <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <h2 class="font-title text-4xl font-black uppercase leading-none text-black sm:text-5xl md:text-6xl">

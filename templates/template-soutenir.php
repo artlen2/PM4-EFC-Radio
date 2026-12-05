@@ -13,31 +13,28 @@ if (!function_exists('efc_soutenir_field')) {
     }
 }
 
-// custom posts
 while (have_posts()) : the_post();
     $asset = get_template_directory_uri() . '/assets/objets/';
-    $member_title = efc_soutenir_field('member_title', get_the_title());
+    $member_title = efc_soutenir_field('member_title', 'Devenir membre');
     $member_text = efc_soutenir_field(
         'member_text',
-        'Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.'
+        "Devenez membre pour participer à la création de la première radio communautaire de La Matanie!\n\nRemplissez ce formulaire pour devenir membre. Le frais d’adhésion peut être payé par virement à l’adresse : radiolamatanie@gmail.com. Votre adhésion sera valide un an.\n\nL’échéancier de création de la radio communautaire s’échelonne sur trois ans. En devenant membre dès maintenant, vous ajoutez du poids au projet dans les représentations à venir auprès de partenaires potentiels et du CRTC. De plus, vous contribuez à couvrir certains frais de démarrage, comme les études techniques requises.\n\nMerci pour votre confiance et votre soutien!"
     );
     $member_button = efc_soutenir_field('member_button', 'S\'inscrire');
-    $member_url = efc_soutenir_field('member_url', '#');
+    $member_url = efc_soutenir_field('member_url', 'https://forms.gle/YxnD5owvpGwMGDH48');
     $donate_title = efc_soutenir_field('donate_title', 'Faites un don');
     $donate_badge = efc_soutenir_field('donate_badge', 'Chaque geste compte');
     $donate_text = efc_soutenir_field(
         'donate_text',
-        'Votre don aide notre radio communautaire à faire vivre une programmation locale, vivante et proche des gens.'
+        'Votre don aide notre radio communautaire à couvrir certains frais de démarrage, comme les études techniques requises, et à faire vivre une programmation locale, vivante et proche des gens.'
     );
     $donate_form_shortcode = efc_soutenir_field('donate_form_shortcode', '');
     $community_badge = efc_soutenir_field('community_badge', 'La Matanie');
     $donate_fallback_badge = efc_soutenir_field('donate_fallback_badge', 'Formulaire de don');
     $donate_fallback_title = efc_soutenir_field('donate_fallback_title', 'Payer par carte');
-    $donate_fallback_text = efc_soutenir_field('donate_fallback_text', 'il faut mettre un formulaire de don en pluggin wordpress je crois.');
-    $payment_security_text = efc_soutenir_field('payment_security_text', 'Vos informations de paiement seront traitées de façon sécurisée.');
+    $donate_fallback_text = efc_soutenir_field('donate_fallback_text', 'Vous pouvez aussi soutenir la radio par virement à radiolamatanie@gmail.com.');
+    $payment_security_text = efc_soutenir_field('payment_security_text', 'Merci pour votre confiance et votre soutien!');
 ?>
-
-    <!--  -->
 
     <main class="overflow-x-clip bg-violet font-sans text-black">
         <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
@@ -45,6 +42,7 @@ while (have_posts()) : the_post();
             <path fill="currentColor"
                 d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
         </svg>
+
         <!-- texture papier en arriere -->
         <section class="relative isolate overflow-hidden bg-white" aria-labelledby="member-title">
             <img src="<?php echo esc_url($asset . 'overlay-texturepapier.png'); ?>" alt="" aria-hidden="true"
@@ -70,8 +68,9 @@ while (have_posts()) : the_post();
                     </div>
 
                     <div class="mt-6 max-w-2xl">
-                        <p class="text-lg leading-relaxed md:text-xl"><?php echo esc_html($member_text); ?></p>
+                        <p class="text-lg leading-relaxed md:text-xl"><?php echo nl2br(esc_html($member_text)); ?></p>
                         <a href="<?php echo esc_url($member_url); ?>"
+                            <?php echo strpos((string) $member_url, 'http') === 0 ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
                             class="btn-press mt-6 inline-flex rounded-full bg-yellow px-8 py-3 text-lg font-bold text-white no-underline">
                             <?php echo esc_html($member_button); ?>
                         </a>
@@ -92,11 +91,11 @@ while (have_posts()) : the_post();
         <?php
         $partner_page = get_page_by_path('annonceurs');
         $community_title = efc_soutenir_field('community_title', 'Une radio proche de sa communauté');
-        $community_text = efc_soutenir_field('community_text', 'Faites rayonner votre entreprise auprès des gens d\'ici en soutenant une radio locale.');
+        $community_text = efc_soutenir_field('community_text', 'Ce projet de radio communautaire est une opportunité de montrer votre soutien à un projet structurant. En devenant partenaire dès maintenant, vous ajoutez du poids au projet dans les représentations à venir auprès du CRTC.');
         $partner_title = efc_soutenir_field('partner_title', 'Devenir partenaire');
-        $partner_text = efc_soutenir_field('partner_text', 'Faites connaître votre entreprise et appuyez la radio communautaire de la Matanie.');
+        $partner_text = efc_soutenir_field('partner_text', 'Différentes occasions de visibilité vous sont proposées. Consultez le plan de visibilité et n\'hésitez pas à nous contacter pour en discuter.');
         $partner_button = efc_soutenir_field('partner_button', 'En savoir plus');
-        $partner_url = efc_soutenir_field('partner_url', $partner_page ? get_permalink($partner_page) : home_url('/annonceurs/'));
+        $partner_url = efc_soutenir_field('partner_url', ($partner_page ? get_permalink($partner_page) : home_url('/annonceurs/')) . '#plan-visibilite');
         ?>
         <svg class="-mb-px block h-12 w-full bg-white text-violet md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor" d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
@@ -222,5 +221,7 @@ while (have_posts()) : the_post();
             </svg>
         </section>
 
-    <?php endwhile; ?>
-    <?php get_footer(); ?>
+    </main>
+
+<?php endwhile; ?>
+<?php get_footer(); ?>
