@@ -128,6 +128,84 @@ get_header(); ?>
                     fill="none" stroke="#e0cafe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
             </svg>
 
+            <!-- Plan de visibilité 2026 -->
+            <section id="plan-visibilite" class="bg-beige px-4 pt-12 pb-6 md:px-8 md:pt-16">
+                <div class="container mx-auto max-w-6xl">
+                    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-title text-4xl font-black uppercase leading-none text-black sm:text-5xl md:text-6xl">
+                                Plan de visibilité
+                            </h2>
+                            <p class="mt-3 max-w-2xl text-base leading-relaxed text-black/80 sm:text-lg">
+                                Différentes occasions de visibilité s’offrent aux organismes et entreprises souhaitant soutenir la création de la première radio communautaire de La Matanie.
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center rounded-xl bg-black px-5 py-2 font-title text-xl font-black text-white">
+                            2026
+                        </span>
+                    </div>
+
+                    <?php
+                    $visibilite_paliers = ['500 $', '1 000 $', '1 500 $', '2 000 $'];
+                    $visibilite_lignes = [
+                        ['label' => 'Remerciement Facebook',                       'tiers' => [true,  true,  true,  true]],
+                        ['label' => 'Petit logo sur affiche lors de réimpressions', 'tiers' => [false, true,  false, false]],
+                        ['label' => 'Grand logo sur affiche lors de réimpressions', 'tiers' => [false, false, true,  true]],
+                        ['label' => 'Bannière à l’événement-bénéfice',              'tiers' => [false, false, false, true]],
+                        ['label' => 'Logo sur le site Internet',                    'tiers' => [false, false, false, true]],
+                    ];
+                    ?>
+
+                    <div class="overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f]">
+                        <!-- En-tête vague orange/jaune/lilas -->
+                        <div class="relative bg-orange pt-3">
+                            <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+                                <path fill="currentColor" d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V100 H0 Z" />
+                            </svg>
+                            <svg class="-mt-3 block h-6 w-full text-violet" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+                                <path fill="currentColor" d="M0 50 Q 120 10 240 50 T 480 50 T 720 50 T 960 50 T 1200 50 T 1440 50 V100 H0 Z" />
+                            </svg>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-[680px] border-collapse text-left">
+                                <thead>
+                                    <tr class="bg-purple text-white">
+                                        <th scope="col" class="px-6 py-4 font-title text-base font-black sm:text-lg">
+                                            <span class="inline-flex items-center gap-3">
+                                                <span>Une radio accessible et inclusive!</span>
+                                            </span>
+                                        </th>
+                                        <?php foreach ($visibilite_paliers as $palier) : ?>
+                                            <th scope="col" class="px-4 py-4 text-center font-title text-base font-black whitespace-nowrap sm:text-lg">
+                                                <?php echo esc_html($palier); ?>
+                                            </th>
+                                        <?php endforeach; ?>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($visibilite_lignes as $ligne) : ?>
+                                        <tr class="border-t-2 border-black/15">
+                                            <th scope="row" class="px-6 py-4 text-sm font-bold text-black sm:text-base">
+                                                <?php echo esc_html($ligne['label']); ?>
+                                            </th>
+                                            <?php foreach ($ligne['tiers'] as $inclus) : ?>
+                                                <td class="border-l-2 border-black/15 px-4 py-4 text-center <?php echo $inclus ? 'bg-beige' : 'bg-white'; ?>">
+                                                    <?php if ($inclus) : ?>
+                                                        <span class="inline-flex size-7 items-center justify-center rounded-full bg-purple text-sm font-black text-white" aria-label="Inclus">✓</span>
+                                                    <?php else : ?>
+                                                        <span class="text-black/20" aria-label="Non inclus">—</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                            <?php endforeach; ?>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- nous joindre -->
             <section class="bg-beige px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
@@ -159,7 +237,7 @@ get_header(); ?>
                         </div>
 
                         <div class="ml-50 max-md:ml-0 relative z-10">
-                            <div class="bg-violet w-full   md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-[18rem] [-webkit-mask-size:100%_70%] [mask-size:100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
+                            <div class="bg-violet w-full   md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-72 [-webkit-mask-size:100%_70%] mask-size-[100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
                                 style="-webkit-mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         -webkit-mask-position: center; mask-position: center;
@@ -169,16 +247,24 @@ get_header(); ?>
 
                                 <h2 class="text-5xl max-md:text-4xl text-beige mb-8 mt-24 md:w-100">Équipe des ventes :</h2>
 
-                                <ul class="w-full md:w-100 ">
-                                    <li class="mb-8  ">
-                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block max-md:max-w-full max-md:wrap-break-word">
-                                            <?php echo esc_html($courriel); ?></a>
-                                    </li>
+                                <ul class="w-full md:w-100">
+                                    <?php if ($courriel) : ?>
+                                        <li class="mb-8">
+                                            <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-[30px] inline-block max-md:max-w-full max-md:break-words"
+                                                href="mailto:<?php echo esc_attr($courriel); ?>">
+                                                <?php echo esc_html($courriel); ?>
+                                            </a>
+                                        </li>
+                                    <?php endif; ?>
 
-                                    <li class="mb-6 ">
-                                        <a class=" bg-orange text-black font-bold btn-press no-underline text-center p-2 rounded-[30px] inline-block">
-                                            <?php echo esc_html($telephone); ?></a>
-                                    </li>
+                                    <?php if ($telephone) : ?>
+                                        <li class="mb-6">
+                                            <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-[30px] inline-block"
+                                                href="tel:<?php echo esc_attr(preg_replace('/[^+\d]/', '', (string) $telephone)); ?>">
+                                                <?php echo esc_html($telephone); ?>
+                                            </a>
+                                        </li>
+                                    <?php endif; ?>
                                 </ul>
 
                             </div>

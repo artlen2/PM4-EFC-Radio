@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /*
  * Template Name: Programmation
  */
@@ -186,6 +186,13 @@ $project_copy = [
             d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V0 H0 Z" />
     </svg>
 
+    <?php
+    $soutenir_url = function_exists('efc_get_template_page_url')
+        ? efc_get_template_page_url('templates/template-soutenir.php', '/soutenir/')
+        : home_url('/soutenir/');
+    $projet_form_url = 'https://forms.gle/VZBdBTL92RdwpJyHA';
+    ?>
+
     <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
         <div class="programme-project-art pointer-events-none absolute inset-0 z-0" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" data-programme-megaphone
@@ -203,71 +210,36 @@ $project_copy = [
         <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
             <div class="relative z-10">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
-                    <?php echo esc_html($project_copy['heading']); ?>
+                    Déposez un projet d’émission
                 </h2>
                 <p class="mt-4 max-w-lg text-base font-semibold leading-relaxed text-white/90 sm:text-lg">
-                    <?php echo esc_html($project_copy['description']); ?>
+                    Une idée d’émission, une chronique ou un événement à faire connaître? La radio, c’est aussi la tienne!
                 </p>
             </div>
 
-            <div class="btn-press relative z-10 rounded-[1.75rem] bg-white p-5 text-black sm:p-8">
-                <h3 class="font-title text-xl font-black text-purple sm:text-2xl"><?php echo esc_html($project_copy['form_heading']); ?></h3>
-                <?php
-                $project_status = isset($_GET['projet']) && is_string($_GET['projet'])
-                    ? sanitize_key(wp_unslash($_GET['projet']))
-                    : '';
-                $project_messages = [
-                    'envoye' => $project_copy['success_message'],
-                    'erreur' => $project_copy['error_message'],
-                    'invalide' => $project_copy['invalid_message'],
-                    'securite' => $project_copy['security_message'],
-                ];
-                if (isset($project_messages[$project_status])) :
-                ?>
-                    <p class="mt-3 rounded-xl bg-white p-3 text-sm font-bold" role="status">
-                        <?php echo esc_html($project_messages[$project_status]); ?>
-                    </p>
-                <?php endif; ?>
+            <div class="btn-press relative z-10 rounded-[1.75rem] bg-white p-6 text-black sm:p-8">
+                <span class="inline-flex rounded-full bg-purple px-4 py-1 text-xs font-black uppercase tracking-wider text-white">
+                    Projet d’émission
+                </span>
+                <h3 class="mt-4 font-title text-2xl font-black uppercase text-black sm:text-3xl">
+                    En remplissant ce formulaire
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-black/80">
+                    Présentez-nous votre concept d’émission ou de chronique en quelques minutes via notre formulaire en ligne.
+                </p>
 
-                <form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" class="mt-5 grid gap-4">
-                    <input type="hidden" name="action" value="efc_submit_project">
-                    <?php wp_nonce_field('efc_submit_project', 'efc_project_nonce'); ?>
+                <div class="mt-5 rounded-2xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
+                    Seuls les membres pourront réaliser un projet d’émission.
+                    <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="ml-1 underline hover:text-orange">
+                        Devenir membre →
+                    </a>
+                </div>
 
-                    <label class="grid gap-1.5 text-sm font-bold">
-                        <?php echo esc_html($project_copy['name_label']); ?>
-                        <input type="text" name="project_name" required autocomplete="name"
-                            class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
-                    </label>
-
-                    <label class="grid gap-1.5 text-sm font-bold">
-                        <?php echo esc_html($project_copy['title_label']); ?>
-                        <input type="text" name="project_title" required
-                            class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
-                    </label>
-
-                    <label class="grid gap-1.5 text-sm font-bold">
-                        <?php echo esc_html($project_copy['message_label']); ?>
-                        <textarea name="project_message" rows="3" required
-                            class="resize-y rounded-2xl border-0 bg-beige px-4 py-3 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow"></textarea>
-                    </label>
-
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <label class="grid gap-1.5 text-sm font-bold">
-                            <?php echo esc_html($project_copy['email_label']); ?>
-                            <input type="email" name="project_email" required autocomplete="email"
-                                class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
-                        </label>
-                        <label class="grid gap-1.5 text-sm font-bold">
-                            <?php echo esc_html($project_copy['phone_label']); ?>
-                            <input type="tel" name="project_phone" autocomplete="tel"
-                                class="min-h-11 rounded-full border-0 bg-beige px-4 py-2 text-black font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-yellow">
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn-press min-h-11 justify-self-end rounded-full bg-orange px-7 py-2 font-title font-black text-white">
-                        <?php echo esc_html($project_copy['submit_label']); ?>
-                    </button>
-                </form>
+                <a href="<?php echo esc_url($projet_form_url); ?>"
+                    target="_blank" rel="noopener noreferrer"
+                    class="btn-press mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-orange px-8 py-3 font-title text-base font-black text-white no-underline hover:bg-yellow hover:text-black">
+                    Remplir le formulaire ↗
+                </a>
             </div>
         </div>
     </section>

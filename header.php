@@ -117,9 +117,9 @@
                 });
 
                 window.addEventListener('resize', () => {
+                    updateScrollState();
                     if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') {
                         setOpen(false);
-                        
                     }
                 });
 
