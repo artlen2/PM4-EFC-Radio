@@ -168,9 +168,9 @@ get_header(); ?>
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                             alt="" aria-hidden="true"
-                            class="w-30 self-end z-20  md:w-38 md:absolute md:-top-20 md:right-56">
+                            class="w-30 self-end z-20  md:w-38 md:absolute md:-top-10 md:right-56">
 
-                        <h2 class="text-5xl top-0 md:text-6xl text-violet rotate-[-3deg]   ">On jase?</h2>
+                        <h2 class="text-5xl top-0 md:text-6xl  text-violet rotate-[-3deg]   ">On jase?</h2>
 
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
@@ -180,7 +180,7 @@ get_header(); ?>
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="texture de point overlay"
-                            class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
+                            class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 max-md:top-70  absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
 
                     </div>
 
