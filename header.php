@@ -34,14 +34,17 @@
 
                 <!-- Recherche + bouton burger à droite -->
                 <div class="order-2 flex shrink-0 items-center gap-3 lg:order-3">
-                    <a href="<?php echo esc_url(home_url('/?s=')); ?>"
-                        aria-label="Rechercher"
-                        class="inline-flex size-10 items-center justify-center text-beige transition-colors duration-300 hover:text-black">
+                    <button type="button"
+                        id="header-search-btn"
+                        aria-controls="site-search-panel"
+                        aria-expanded="false"
+                        aria-label="Ouvrir la recherche"
+                        class="inline-flex size-10 cursor-pointer items-center justify-center bg-transparent text-beige transition-colors duration-300 hover:text-black">
                         <svg class="size-6 md:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7" />
                             <path d="m20 20-3.5-3.5" />
                         </svg>
-                    </a>
+                    </button>
 
                     <button type="button"
                         id="burger-menu-btn"
@@ -69,6 +72,36 @@
                         ));
                         ?>
                     </div>
+
+                    <!-- Barre de recherche dépliante (PC et mobile) -->
+                    <div id="site-search-panel" class="order-4 w-full">
+                        <div class="site-search-inner">
+                            <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
+                                class="mx-auto flex w-full max-w-2xl items-center gap-2">
+                                <label for="header-search-input" class="sr-only">Rechercher sur le site</label>
+                                <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-black bg-white p-1 pl-4 shadow-[0_4px_0_#0f0e0f]">
+                                    <input id="header-search-input"
+                                        type="search"
+                                        name="s"
+                                        value="<?php echo esc_attr(get_search_query()); ?>"
+                                        placeholder="Rechercher sur la radio…"
+                                        class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-black placeholder:text-black/45 focus:outline-none sm:text-base">
+                                    <button type="submit"
+                                        class="shrink-0 cursor-pointer rounded-full border-2 border-black bg-yellow px-4 py-1.5 font-title text-xs font-black uppercase text-black transition-colors hover:bg-orange hover:text-white sm:px-5 sm:text-sm">
+                                        OK
+                                    </button>
+                                </div>
+                                <button type="button"
+                                    id="header-search-close"
+                                    aria-label="Fermer la recherche"
+                                    class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-beige transition-colors hover:text-black">
+                                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                                        <path d="M6 6l12 12M18 6 6 18" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
 
             </nav>
@@ -81,6 +114,11 @@
                 const menu = document.getElementById('site-nav-menu');
                 const iconOpen = document.getElementById('burger-icon-open');
                 const iconClose = document.getElementById('burger-icon-close');
+
+                const searchBtn = document.getElementById('header-search-btn');
+                const searchPanel = document.getElementById('site-search-panel');
+                const searchInput = document.getElementById('header-search-input');
+                const searchClose = document.getElementById('header-search-close');
 
                 if (!header) return;
 
@@ -100,9 +138,8 @@
                     passive: true
                 });
 
-                if (!btn || !menu) return;
-
-                const setOpen = (open) => {
+                const setMenuOpen = (open) => {
+                    if (!btn || !menu) return;
                     menu.classList.toggle('is-mobile-open', open);
                     header.classList.toggle('is-menu-open', open);
                     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -111,21 +148,55 @@
                     iconClose?.classList.toggle('hidden', !open);
                 };
 
-                btn.addEventListener('click', () => {
-                    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+                const setSearchOpen = (open) => {
+                    if (!searchBtn || !searchPanel) return;
+                    if (open) setMenuOpen(false);
+                    searchPanel.classList.toggle('is-search-open', open);
+                    header.classList.toggle('is-search-open', open);
+                    searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    searchBtn.setAttribute('aria-label', open ? 'Fermer la recherche' : 'Ouvrir la recherche');
+                    if (open && searchInput) {
+                        setTimeout(() => searchInput.focus(), 120);
+                    }
+                };
+
+                btn?.addEventListener('click', () => {
+                    const next = btn.getAttribute('aria-expanded') !== 'true';
+                    if (next) setSearchOpen(false);
+                    setMenuOpen(next);
+                });
+
+                searchBtn?.addEventListener('click', () => {
+                    setSearchOpen(searchBtn.getAttribute('aria-expanded') !== 'true');
+                });
+
+                searchClose?.addEventListener('click', () => {
+                    setSearchOpen(false);
+                    searchBtn?.focus();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (header.classList.contains('is-search-open') && !header.contains(e.target)) {
+                        setSearchOpen(false);
+                    }
                 });
 
                 window.addEventListener('resize', () => {
                     updateScrollState();
-                    if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') {
-                        setOpen(false);
+                    if (window.innerWidth >= 1024 && btn?.getAttribute('aria-expanded') === 'true') {
+                        setMenuOpen(false);
                     }
                 });
 
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-                        setOpen(false);
-                        btn.focus();
+                    if (e.key === 'Escape') {
+                        if (header.classList.contains('is-search-open')) {
+                            setSearchOpen(false);
+                            searchBtn?.focus();
+                        } else if (btn?.getAttribute('aria-expanded') === 'true') {
+                            setMenuOpen(false);
+                            btn.focus();
+                        }
                     }
                 });
             });

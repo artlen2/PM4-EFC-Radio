@@ -2876,7 +2876,8 @@ body.admin-bar #site-header {
 }
 
 #site-header.is-scrolled #site-header-bg,
-#site-header.is-menu-open #site-header-bg {
+#site-header.is-menu-open #site-header-bg,
+#site-header.is-search-open #site-header-bg {
   opacity: 1;
 }
 
@@ -2921,9 +2922,40 @@ body.admin-bar #site-header {
 }
 
 #site-header.is-scrolled .waves-reveal,
-#site-header.is-menu-open .waves-reveal {
+#site-header.is-menu-open .waves-reveal,
+#site-header.is-search-open .waves-reveal {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Barre de recherche dépliante dans le header */
+#site-search-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 320ms ease;
+}
+
+#site-search-panel > .site-search-inner {
+  overflow: hidden;
+  padding: 0;
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#site-search-panel.is-search-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#site-search-panel.is-search-open > .site-search-inner {
+  padding: 0.75rem 0 1rem;
 }
 
 /* Mouvement vertical haut / bas */
@@ -3437,8 +3469,6 @@ body.admin-bar #site-header {
     transform: rotate(8deg);
   }
 }
-
-
 
 .carrousel-emissions-accueil {
   /* même largeur que la grille de la section météo (container + px-4) */
