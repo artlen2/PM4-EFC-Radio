@@ -111,7 +111,7 @@ while (have_posts()) :
                         <p class="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-yellow">
                             Au programme
                         </p>
-                        <h1 class="min-w-0 break-words font-title text-[clamp(2rem,5.5vw,4.5rem)] font-black uppercase leading-[1.05] text-orange [overflow-wrap:anywhere]">
+                        <h1 class="programme-titre-spotlight min-w-0 break-words font-title text-[clamp(2rem,5.5vw,4.5rem)] font-black uppercase leading-[1.05] text-orange [overflow-wrap:anywhere]">
                             <?php echo esc_html($title); ?>
                         </h1>
                         <div class="programme-description mt-6 text-base leading-relaxed text-beige sm:mt-8 sm:text-lg lg:text-xl <?php echo $description_is_long ? 'programme-description--columns' : ''; ?>">
