@@ -501,7 +501,7 @@
                             <?php echo esc_html($heure); ?>
                         </p>
 
-                        <div class="carte-emission-accueil__visuel flex overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
+                        <div class="carte-emission-accueil__visuel overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"

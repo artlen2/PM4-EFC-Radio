@@ -78,17 +78,12 @@ document.querySelectorAll('.carrousel-emissions-accueil').forEach((carousel) => 
   };
 
   cards.forEach((card) => {
-    const activateCard = () => {
+    // souris : on affiche juste les infos, sans faire défiler le carrousel
+    card.addEventListener('mouseenter', () => selectCard(card));
+    // clavier : on garde la carte visible
+    card.addEventListener('focusin', () => {
       selectCard(card);
-      window.requestAnimationFrame(() => keepCardVisible(card));
-    };
-
-    card.addEventListener('mouseenter', activateCard);
-    card.addEventListener('focusin', activateCard);
-    card.addEventListener('transitionend', (event) => {
-      if (event.propertyName === 'width' && card.classList.contains('est-survolee')) {
-        keepCardVisible(card);
-      }
+      keepCardVisible(card);
     });
   });
 
