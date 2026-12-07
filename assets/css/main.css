@@ -3185,11 +3185,6 @@ body.admin-bar #site-header {
   width: min(680px, 84vw);
 }
 
-.carrousel-emissions-accueil
-  .carte-emission-accueil.est-survolee:not(.est-en-cours) {
-  width: min(440px, 78vw);
-}
-
 @media (width >= 80rem) {
   .carrousel-emissions-accueil .carte-emission-accueil {
     width: 18.5%;
@@ -3199,11 +3194,6 @@ body.admin-bar #site-header {
   .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
     width: calc(100% - 3 * 18.5% - 3 * 0.75rem);
     width: 42%;
-  }
-
-  .carrousel-emissions-accueil
-    .carte-emission-accueil.est-survolee:not(.est-en-cours) {
-    width: 25%;
   }
 }
 
@@ -3235,16 +3225,6 @@ body.admin-bar #site-header {
   height: 280px;
 }
 
-.carte-emission-accueil.est-survolee:not(.est-en-cours)
-  .carte-emission-accueil__visuel {
-  height: 260px;
-}
-
-.carte-emission-accueil.est-en-cours .carte-emission-accueil__image,
-.carte-emission-accueil.est-survolee .carte-emission-accueil__image {
-  transform: scale(1.05);
-}
-
 .carte-emission-accueil.est-en-cours .carte-emission-accueil__details,
 .carte-emission-accueil.est-survolee .carte-emission-accueil__details {
   opacity: 1;
@@ -3267,6 +3247,8 @@ body.admin-bar #site-header {
   min-width: 0;
   padding: 1rem;
   background-color: transparent;
+}
+
 .carte-emission-accueil.est-survolee:not(.est-en-cours)
   .carte-emission-accueil__visuel {
   background-color: var(--color-black);
@@ -3303,6 +3285,7 @@ body.admin-bar #site-header {
   width: 100%;
 }
 
+/* note : écrase les classes translate-* de Tailwind sur les cibles (utiliser relative + left/top à la place) */
 .apparition-defilement {
   opacity: 0;
   translate: 0 1.5rem;

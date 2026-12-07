@@ -390,7 +390,7 @@
     </div>
 
     <!-- programation -->
-    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[820px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[884px] md:h-[916px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
             <h2 class="titre-section-accueil text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="micro-emissions-flottant w-60 -mt-20 translate-y-13 scale-110">
@@ -528,14 +528,20 @@
     </section>
 
     <!-- dernieres nouvelles -->
-    <section id="home-news" class="clip-waves2 relative z-10 -mt-(--wave-h) bg-violet bg-cover bg-center">
+        <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
+    <svg class="hero-wave full-bleed relative z-10 -mt-16 md:-mt-24 -mb-px block h-16 w-full text-violet md:h-24" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
+    <section id="home-news" class="relative z-10 bg-violet bg-cover bg-center pb-16 md:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
             <!-- titre et texte -->
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-110 absolute translate-y-75 -translate-x-60 rotate-2">
-                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase translate-x-25">Dernières nouvelles</h2>
+                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase relative left-25">Dernières nouvelles</h2>
                 </div>
                 <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
                     actualités locales, vie communautaire, culture et sport.
