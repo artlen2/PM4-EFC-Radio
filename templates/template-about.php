@@ -185,9 +185,11 @@ if (!function_exists('radio_carousel')) {
             return;
         }
     ?>
-        <section class="relative py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
+        <section class="about-team-section relative isolate py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
+            <div class="about-team-section__vector" aria-hidden="true"></div>
+            <span class="about-team-section__bubble about-team-section__bubble--middle" aria-hidden="true"></span>
             <!-- Carousel header -->
-            <div class="container mx-auto mb-8 flex items-center gap-4 px-10">
+            <div class="container relative z-10 mx-auto mb-8 flex items-center gap-4 px-10">
                 <h2 id="<?php echo esc_attr($id); ?>"
                     class="font-title font-black uppercase text-yellow">
                     <?php echo esc_html($title); ?>
@@ -204,7 +206,7 @@ if (!function_exists('radio_carousel')) {
             </div>
 
             <!-- The row of cards. data-track = infinite loop -->
-            <ul id="<?php echo esc_attr($id); ?>" data-track
+            <ul id="<?php echo esc_attr($id); ?>-track" data-track
                 class="radio-track relative flex snap-x snap-mandatory overflow-x-auto pb-8 pt-6
                        list-none m-0 scrollbar-none [&::-webkit-scrollbar]:hidden">
                 <?php foreach ($members as $member) {
@@ -213,18 +215,19 @@ if (!function_exists('radio_carousel')) {
             </ul>
 
             <div class="container mx-auto mt-2 flex justify-center gap-3 px-10">
-                <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>"
+                <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>-track"
                     class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
                            hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
                            disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
                     aria-label="<?php echo esc_attr('Afficher le précédent : ' . $title); ?>"
-                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer."<?php endif; ?>>←</button>
-                <button type="button" data-scroll="1" data-target="<?php echo esc_attr($id); ?>"
+                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>>←</button>
+                <button type="button" data-scroll="1" data-target="<?php echo esc_attr($id); ?>-track"
+
                     class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
                            hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
                            disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
                     aria-label="<?php echo esc_attr('Afficher le suivant : ' . $title); ?>"
-                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer."<?php endif; ?>>→</button>
+                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>>→</button>
             </div>
 
             <!-- One popup per person, outside of the <ul> so they are never cloned -->
@@ -356,7 +359,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
     <!-- Everything below is a regular text/logo section inside the page container -->
     <div class="container mx-auto px-4">
 
-      
+
         <!-- Partenaires (logo grid, each logo links to the partner's site if a link is set) -->
         <?php if (!empty($all_partners)) : ?>
             <section class="px-6 py-16" aria-labelledby="partenaires-title">
