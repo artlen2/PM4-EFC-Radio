@@ -492,9 +492,9 @@
                         $statut = 'Prochainement';
                     }
                 ?>
-                    <!-- card (plus large si en cours, transparente si passée) -->
+                    <!-- card (plus large si en cours) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
-                        class="carte-emission-accueil shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?> <?php echo $est_passee ? 'opacity-40' : ''; ?>">
+                        class="carte-emission-accueil shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?>">
 
                         <!-- heure (violet si en cours) -->
                         <p class="archivo mb-2 text-3xl <?php echo $est_en_cours ? 'text-violet' : 'text-gray-400'; ?>">
@@ -521,14 +521,14 @@
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-        <div class="flex mt-4 ml-auto w-[300px]">
+        <div class="flex mt-4 mr-4 ml-auto w-[280px]">
             <!-- lien vers programation -->
             <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(efc_get_template_page_url('templates/template-programmation.php', '/programmation/')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
         </div>
     </section>
 
     <!-- dernieres nouvelles -->
-        <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
+    <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
     <svg class="hero-wave full-bleed relative z-10 -mt-16 md:-mt-24 -mb-px block h-16 w-full text-violet md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
@@ -674,6 +674,123 @@
                         <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
                     </button>
                     <a class="flex shrink-0 w-[250px] items-center justify-center min-h-14 rounded-full bg-violet text-2xl font-bold text-white btn-press -mt-10" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vie locale -->
+    <?php
+    // Vitrine locale : on regroupe les publications par catégorie
+    $vie_locale_slugs = static function ($raw): array {
+        $slugs = [];
+        foreach ((array) $raw as $item) {
+            $val  = is_array($item) ? ($item['value'] ?? ($item['label'] ?? '')) : (string) $item;
+            $slug = sanitize_title($val);
+            $slugs[] = $slug === 'avis-de-deces' ? 'avis-deces' : $slug;
+        }
+        return $slugs;
+    };
+
+    $vie_locale = ['anniversaires' => [], 'annonces' => [], 'commerces' => [], 'emplois' => [], 'avis-deces' => []];
+    foreach (get_posts(['post_type' => 'vitrine', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'DESC']) as $v_post) {
+        $raw_cat = function_exists('get_field') ? get_field('vitrine_categorie', $v_post->ID) : [];
+        foreach ($vie_locale_slugs($raw_cat) as $slug) {
+            if (isset($vie_locale[$slug])) {
+                $vie_locale[$slug][] = $v_post;
+            }
+        }
+    }
+
+    // image de la publication la plus récente d'une catégorie
+    $vie_locale_image = static function (array $posts): string {
+        foreach ($posts as $p) {
+            $img = function_exists('get_field') ? get_field('vitrine_image', $p->ID) : '';
+            $url = is_array($img) ? ($img['sizes']['medium_large'] ?? $img['url'] ?? '') : (string) $img;
+            if (!$url && has_post_thumbnail($p->ID)) {
+                $url = get_the_post_thumbnail_url($p->ID, 'medium_large');
+            }
+            if ($url) {
+                return $url;
+            }
+        }
+        return '';
+    };
+
+    $vie_locale_cartes = [
+        'annonces'   => ['titre' => 'Annonces',                'texte' => 'Objets à vendre, services, activités et avis à la population : les petites annonces de chez nous, partagées en ondes et sur le site.'],
+        'commerces'  => ['titre' => 'Commerces<br>&amp; organismes', 'texte' => 'Nouvelles ouvertures, événements et initiatives des commerces et organismes de la région. Découvrez ce qui bouge près de chez vous et encouragez l’achat local.'],
+        'emplois'    => ['titre' => 'Emploi',                  'texte' => 'Les offres d’emploi des entreprises et organismes de La Matanie, mises à jour chaque semaine. Vous embauchez ? Faites-nous parvenir votre offre.'],
+        'avis-deces' => ['titre' => 'Avis de<br>décès',        'texte' => 'Les avis de décès de la région, partagés avec respect. Une pensée pour les familles et les proches qui traversent un moment difficile.'],
+    ];
+
+    $url_vitrine = static fn(string $slug): string => add_query_arg('filtre_vitrine', $slug, $url_concours) . '#vitrine-locale';
+
+    // carte (texte à gauche, image à droite)
+    $carte_vie_locale = static function (string $slug) use ($vie_locale, $vie_locale_cartes, $vie_locale_image, $url_vitrine): void {
+        $carte  = $vie_locale_cartes[$slug];
+        $posts  = $vie_locale[$slug];
+        $image  = $vie_locale_image($posts);
+        $date   = !empty($posts) ? get_the_date('j M. Y', $posts[0]) : '';
+    ?>
+        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale group relative z-10 flex min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
+            <div class="flex flex-1 flex-col gap-3 p-6">
+                <?php if ($date) : ?>
+                    <p class="text-sm text-black/70"><?php echo esc_html($date); ?></p>
+                <?php endif; ?>
+                <h3 class="font-title text-4xl font-black uppercase leading-none text-purple"><?php echo wp_kses($carte['titre'], ['br' => []]); ?></h3>
+                <p class="text-lg leading-snug text-black"><?php echo esc_html($carte['texte']); ?></p>
+                <span class="mt-auto self-end rounded-full bg-orange px-5 py-2 text-base font-bold text-white">Voir plus</span>
+            </div>
+            <div class="w-[38%] shrink-0 overflow-hidden bg-gray-200">
+                <?php if ($image) : ?>
+                    <img src="<?php echo esc_url($image); ?>" alt="" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                <?php endif; ?>
+            </div>
+        </a>
+    <?php
+    };
+    ?>
+    <section id="home-vie-locale" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-yellow pb-12!">
+
+        <div class="relative px-4 py-12">
+
+            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-12">Vie Locale</h2>
+
+            <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
+
+                <!-- colonne gauche -->
+                <div class="flex flex-col gap-12">
+
+                    <!-- anniversaires -->
+                    <div class="relative z-10 -rotate-2 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
+                        <h3 class="font-title text-5xl md:text-6xl font-black uppercase leading-none text-purple">Anniversaires</h3>
+                        <p class="mt-3 text-2xl leading-tight text-black/80">Bonne fête à nos auditeurs et auditrices de La Matanie !</p>
+                        <ul class="mt-6 flex flex-col gap-2">
+                            <?php if (empty($vie_locale['anniversaires'])) : ?>
+                                <li class="text-xl text-black/60">Aucun anniversaire pour le moment.</li>
+                            <?php endif; ?>
+                            <?php foreach (array_slice($vie_locale['anniversaires'], 0, 10) as $fete) :
+                                $ville = function_exists('get_field') ? get_field('vitrine_sous_titre', $fete->ID) : '';
+                            ?>
+                                <li class="flex items-baseline gap-3">
+                                    <a href="<?php echo esc_url(get_permalink($fete)); ?>" class="font-title text-2xl font-black uppercase text-black no-underline hover:text-purple"><?php echo esc_html(get_the_title($fete)); ?></a>
+                                    <?php if ($ville) : ?>
+                                        <span class="text-base font-semibold text-orange"><?php echo esc_html($ville); ?></span>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+
+                    <?php $carte_vie_locale('commerces'); ?>
+                    <?php $carte_vie_locale('avis-deces'); ?>
+                </div>
+
+                <!-- colonne droite (décalée vers le bas) -->
+                <div class="flex flex-col gap-12 md:pt-48">
+                    <?php $carte_vie_locale('annonces'); ?>
+                    <?php $carte_vie_locale('emplois'); ?>
                 </div>
             </div>
         </div>
