@@ -540,6 +540,43 @@ Version: 1.0
   );
 }
 
+.about-team-section {
+  isolation: isolate;
+}
+
+.about-team-section::before,
+.about-team-section::after {
+  position: absolute;
+  z-index: 0;
+  width: clamp(7rem, 17vw, 13rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.about-team-section::before {
+  top: 34%;
+  left: 2%;
+  background: rgb(239 71 111 / 12%);
+}
+
+.about-team-section::after {
+  top: 8%;
+  right: 7%;
+  background: rgb(253 190 0 / 13%);
+}
+
+.about-team-section__vector {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-color: rgb(167 104 244 / 38%);
+  -webkit-mask: url("../objets/vecteur.png") center / cover no-repeat;
+  mask: url("../objets/vecteur.png") center / cover no-repeat;
+  pointer-events: none;
+}
+
 .radio-card {
   width: var(--card-w, 18rem);
   flex: none;
@@ -3456,6 +3493,8 @@ body.admin-bar #site-header {
   min-width: 0;
   padding: 1rem;
   background-color: transparent;
+}
+
 .carte-emission-accueil.est-survolee:not(.est-en-cours)
   .carte-emission-accueil__visuel {
   background-color: var(--color-black);
