@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<div class="relative overflow-hidden bg-[radial-gradient(circle_at_center,_#6d28d9_0%,_black_35%)]">
+<div class="relative overflow-hidden bg-[radial-gradient(circle_at_center,_#6d28d9_0%,_black_25%)]">
 
 
     <svg class="hero-wave relative z-20 -mt-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24" viewBox="0 0 1440 100"
@@ -23,9 +23,16 @@
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="m-10 bg-violet hover:bg-yellow text-white font-bold p-4 rounded-[30px] btn-press">Revenir à la page d'accueil</a>
             </article>
         </div>
+
+
     </main>
 
-
 </div>
+
+<svg class="hero-wave -mt-px -mb-px block h-12 w-full rotate-180 text-black md:h-16" viewBox="0 20 1440 80"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <?php get_footer(); ?>

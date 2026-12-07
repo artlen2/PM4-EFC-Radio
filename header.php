@@ -14,7 +14,7 @@
     <div class="relative">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond unique + vagues animées du bas (couvre tout le header et le menu mobile) -->
+            <!-- Fond unique + vagues animées du bas (couvre tout le header, menu mobile et recherche) -->
             <div id="site-header-bg" aria-hidden="true">
                 <?php get_template_part('templates/vagues-animees'); ?>
             </div>
@@ -22,7 +22,7 @@
             <nav class="relative flex w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2 md:px-8 md:py-2.5 lg:flex-nowrap" aria-label="Navigation principale">
 
                 <!-- Logo à gauche -->
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="order-1 shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-20">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="order-1 shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-15">
                     <?php
                     if (has_custom_logo()) {
                         echo wp_get_attachment_image(get_theme_mod('custom_logo'), 'medium', false, ['alt' => get_bloginfo('name')]);
@@ -72,39 +72,40 @@
                         ));
                         ?>
                     </div>
-
-                    <!-- Barre de recherche dépliante (PC et mobile) -->
-                    <div id="site-search-panel" class="order-4 w-full">
-                        <div class="site-search-inner">
-                            <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
-                                class="mx-auto flex w-full max-w-2xl items-center gap-2">
-                                <label for="header-search-input" class="sr-only">Rechercher sur le site</label>
-                                <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-black bg-white p-1 pl-4 shadow-[0_4px_0_#0f0e0f]">
-                                    <input id="header-search-input"
-                                        type="text"
-                                        name="s"
-                                        value="<?php echo esc_attr(get_search_query()); ?>"
-                                        placeholder="Rechercher sur la radio…"
-                                        class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-black placeholder:text-black/45 focus:outline-none sm:text-base">
-                                    <button type="submit"
-                                        class="shrink-0 cursor-pointer rounded-full border-2 border-black bg-yellow px-4 py-1.5 font-title text-xs font-black uppercase text-black transition-colors hover:bg-orange hover:text-white sm:px-5 sm:text-sm">
-                                        OK
-                                    </button>
-                                </div>
-                                <button type="button"
-                                    id="header-search-close"
-                                    aria-label="Fermer la recherche"
-                                    class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-beige transition-colors hover:text-black">
-                                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-                                        <path d="M6 6l12 12M18 6 6 18" />
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
                 </div>
 
             </nav>
+
+            <!-- Barre de recherche dépliante (PC et mobile, en dehors de #site-nav-menu) -->
+            <div id="site-search-panel" class="w-full px-4 md:px-8">
+                <div class="site-search-inner">
+                    <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
+                        class="mx-auto flex w-full max-w-2xl items-center gap-2">
+                        <label for="header-search-input" class="sr-only">Rechercher sur le site</label>
+                        <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-black bg-white p-1 pl-4 shadow-[0_4px_0_#0f0e0f]">
+                            <input id="header-search-input"
+                                type="text"
+                                name="s"
+                                enterkeyhint="search"
+                                value="<?php echo esc_attr(get_search_query()); ?>"
+                                placeholder="Rechercher sur la radio…"
+                                class="min-w-0 flex-1 bg-transparent text-base font-semibold text-black placeholder:text-black/45 focus:outline-none">
+                            <button type="submit"
+                                class="shrink-0 cursor-pointer rounded-full border-2 border-black bg-yellow px-4 py-1.5 font-title text-xs font-black uppercase text-black transition-colors hover:bg-orange hover:text-white sm:px-5 sm:text-sm">
+                                OK
+                            </button>
+                        </div>
+                        <button type="button"
+                            id="header-search-close"
+                            aria-label="Fermer la recherche"
+                            class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-beige transition-colors hover:text-black">
+                            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6 6 18" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
         </header>
 
         <script>
