@@ -1,4 +1,4 @@
-document.querySelectorAll('.programme-title').forEach((title) => {
+document.querySelectorAll('.programme-titre-spotlight').forEach((title) => {
   let animationFrame = 0;
   let pointerX = 0;
   let pointerY = 0;

@@ -890,6 +890,21 @@ main.programme-single {
   transform-origin: left center;
 }
 
+.programme-titre-spotlight {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  background-image: radial-gradient(
+    circle 5rem at var(--spot-x, -20rem) var(--spot-y, -20rem),
+    var(--color-yellow) 0,
+    var(--color-yellow) 45%,
+    currentColor 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .hero-wave:has(+ main.programme-page) {
   background-color: var(--color-black);
 }
