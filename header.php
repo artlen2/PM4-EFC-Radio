@@ -14,15 +14,15 @@
     <div class="relative">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond + vagues animées du bas (opacité 0 -> visible au scroll ou menu ouvert) -->
+            <!-- Fond unique + vagues animées du bas (couvre tout le header et le menu mobile) -->
             <div id="site-header-bg" aria-hidden="true">
                 <?php get_template_part('templates/vagues-animees'); ?>
             </div>
 
-            <nav class="relative flex w-full items-center justify-between gap-4 px-4 py-2 md:px-8 md:py-2.5" aria-label="Navigation principale">
+            <nav class="relative flex w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2 md:px-8 md:py-2.5 lg:flex-nowrap" aria-label="Navigation principale">
 
                 <!-- Logo à gauche -->
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-11">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="order-1 shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-11">
                     <?php
                     if (has_custom_logo()) {
                         echo wp_get_attachment_image(get_theme_mod('custom_logo'), 'medium', false, ['alt' => get_bloginfo('name')]);
@@ -32,21 +32,8 @@
                     ?>
                 </a>
 
-                <!-- Menu principal -->
-                <div id="site-nav-menu"
-                    class="hidden absolute inset-x-0 top-full w-full px-6 pb-6 pt-2 text-beige lg:static lg:block lg:w-auto lg:bg-transparent lg:p-0">
-                    <?php
-                    wp_nav_menu(array(
-                        'theme_location' => 'main-menu',
-                        'container'      => false,
-                        'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
-                    ));
-                    ?>
-                    <?php get_template_part('templates/vagues-animees'); ?>
-                </div>
-
                 <!-- Recherche + bouton burger à droite -->
-                <div class="flex shrink-0 items-center gap-3">
+                <div class="order-2 flex shrink-0 items-center gap-3 lg:order-3">
                     <a href="<?php echo esc_url(home_url('/?s=')); ?>"
                         aria-label="Rechercher"
                         class="inline-flex size-10 items-center justify-center text-beige transition-colors duration-300 hover:text-black">
@@ -69,6 +56,19 @@
                             <path d="M6 6l12 12M18 6 6 18" />
                         </svg>
                     </button>
+                </div>
+
+                <!-- Menu principal (glisse vers le bas avec les vagues sur mobile) -->
+                <div id="site-nav-menu" class="order-3 w-full text-beige lg:order-2 lg:w-auto">
+                    <div class="site-nav-inner">
+                        <?php
+                        wp_nav_menu(array(
+                            'theme_location' => 'main-menu',
+                            'container'      => false,
+                            'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
+                        ));
+                        ?>
+                    </div>
                 </div>
 
             </nav>
@@ -103,7 +103,6 @@
                 if (!btn || !menu) return;
 
                 const setOpen = (open) => {
-                    menu.classList.toggle('hidden', !open);
                     menu.classList.toggle('is-mobile-open', open);
                     header.classList.toggle('is-menu-open', open);
                     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
