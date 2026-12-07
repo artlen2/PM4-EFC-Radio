@@ -535,7 +535,7 @@
                 <div class="flex items-end gap-3 mb-12">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphoneorange.png'); ?>" alt="img-nouvelles" class="w-110 absolute translate-y-75 -translate-x-60 rotate-2">
-                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase translate-x-30">Dernières nouvelles</h2>
+                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase translate-x-25">Dernières nouvelles</h2>
                 </div>
                 <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
                     actualités locales, vie communautaire, culture et sport.

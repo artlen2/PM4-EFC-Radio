@@ -3335,6 +3335,19 @@ body.admin-bar #site-header {
   animation: none;
 }
 
+/* cards concours accueil : garde la transition du zoom au survol */
+.home-contest-card.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 300ms ease;
+}
+
+.home-contest-card.apparition-defilement.est-visible {
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
+}
+
 .mascotte-meteo {
   position: relative;
   display: block;
