@@ -553,28 +553,57 @@ Version: 1.0
   border-radius: 50%;
   content: "";
   pointer-events: none;
+  animation: about-team-float 6s ease-in-out infinite;
 }
 
 .about-team-section::before {
   top: 34%;
   left: 2%;
-  background: rgb(239 71 111 / 12%);
+  background: rgb(239 71 111 / 18%);
 }
 
 .about-team-section::after {
   top: 8%;
   right: 7%;
-  background: rgb(253 190 0 / 13%);
+  background: rgb(253 190 0 / 20%);
+  animation-delay: -2.4s;
 }
 
 .about-team-section__vector {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-color: rgb(167 104 244 / 38%);
-  -webkit-mask: url("../objets/vecteur.png") center / cover no-repeat;
-  mask: url("../objets/vecteur.png") center / cover no-repeat;
+  background-color: rgb(167 104 244 / 46%);
+  -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
+  mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   pointer-events: none;
+}
+
+.about-team-section__bubble {
+  position: absolute;
+  z-index: 0;
+  top: 48%;
+  left: 14%;
+  width: clamp(2.5rem, 5vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(253 190 0 / 24%);
+  pointer-events: none;
+  animation: about-team-float 4.8s ease-in-out infinite;
+}
+
+.about-team-section__bubble--middle {
+  animation-delay: -1.2s;
+}
+
+@keyframes about-team-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.85rem;
+  }
 }
 
 .radio-card {

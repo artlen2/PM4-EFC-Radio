@@ -187,6 +187,7 @@ if (!function_exists('radio_carousel')) {
     ?>
         <section class="about-team-section relative isolate py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
             <div class="about-team-section__vector" aria-hidden="true"></div>
+            <span class="about-team-section__bubble about-team-section__bubble--middle" aria-hidden="true"></span>
             <!-- Carousel header -->
             <div class="container relative z-10 mx-auto mb-8 flex items-center gap-4 px-10">
                 <h2 id="<?php echo esc_attr($id); ?>"
