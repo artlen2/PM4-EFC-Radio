@@ -14,15 +14,15 @@
     <div class="relative">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond + vagues animées du bas (opacité 0 -> visible au scroll ou menu ouvert) -->
+            <!-- Fond unique + vagues animées du bas (couvre tout le header et le menu mobile) -->
             <div id="site-header-bg" aria-hidden="true">
                 <?php get_template_part('templates/vagues-animees'); ?>
             </div>
 
-            <nav class="relative flex w-full items-center justify-between gap-4 px-4 py-2 md:px-8 md:py-2.5" aria-label="Navigation principale">
+            <nav class="relative flex w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2 md:px-8 md:py-2.5 lg:flex-nowrap" aria-label="Navigation principale">
 
                 <!-- Logo à gauche -->
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-11">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="order-1 shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-20">
                     <?php
                     if (has_custom_logo()) {
                         echo wp_get_attachment_image(get_theme_mod('custom_logo'), 'medium', false, ['alt' => get_bloginfo('name')]);
@@ -32,29 +32,19 @@
                     ?>
                 </a>
 
-                <!-- Menu principal -->
-                <div id="site-nav-menu"
-                    class="hidden absolute inset-x-0 top-full w-full px-6 pb-6 pt-2 text-beige lg:static lg:block lg:w-auto lg:bg-transparent lg:p-0">
-                    <?php
-                    wp_nav_menu(array(
-                        'theme_location' => 'main-menu',
-                        'container'      => false,
-                        'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
-                    ));
-                    ?>
-                    <?php get_template_part('templates/vagues-animees'); ?>
-                </div>
-
                 <!-- Recherche + bouton burger à droite -->
-                <div class="flex shrink-0 items-center gap-3">
-                    <a href="<?php echo esc_url(home_url('/?s=')); ?>"
-                        aria-label="Rechercher"
-                        class="inline-flex size-10 items-center justify-center text-beige transition-colors duration-300 hover:text-black">
+                <div class="order-2 flex shrink-0 items-center gap-3 lg:order-3">
+                    <button type="button"
+                        id="header-search-btn"
+                        aria-controls="site-search-panel"
+                        aria-expanded="false"
+                        aria-label="Ouvrir la recherche"
+                        class="inline-flex size-10 cursor-pointer items-center justify-center bg-transparent text-beige transition-colors duration-300 hover:text-black">
                         <svg class="size-6 md:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7" />
                             <path d="m20 20-3.5-3.5" />
                         </svg>
-                    </a>
+                    </button>
 
                     <button type="button"
                         id="burger-menu-btn"
@@ -71,6 +61,49 @@
                     </button>
                 </div>
 
+                <!-- Menu principal (glisse vers le bas avec les vagues sur mobile) -->
+                <div id="site-nav-menu" class="order-3 w-full text-beige lg:order-2 lg:w-auto">
+                    <div class="site-nav-inner">
+                        <?php
+                        wp_nav_menu(array(
+                            'theme_location' => 'main-menu',
+                            'container'      => false,
+                            'menu_class'     => 'flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-6 xl:gap-10 text-xl lg:text-xl xl:text-2xl font-extrabold [&_a]:block [&_a]:px-2 [&_a]:py-1 [&_a]:transition-[color] [&_a]:duration-300 [&_a]:ease-in-out [&_a:hover]:text-black [&_.current-menu-item>a]:text-purple [&_.current-menu-item>a]:-rotate-6',
+                        ));
+                        ?>
+                    </div>
+
+                    <!-- Barre de recherche dépliante (PC et mobile) -->
+                    <div id="site-search-panel" class="order-4 w-full">
+                        <div class="site-search-inner">
+                            <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
+                                class="mx-auto flex w-full max-w-2xl items-center gap-2">
+                                <label for="header-search-input" class="sr-only">Rechercher sur le site</label>
+                                <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-black bg-white p-1 pl-4 shadow-[0_4px_0_#0f0e0f]">
+                                    <input id="header-search-input"
+                                        type="text"
+                                        name="s"
+                                        value="<?php echo esc_attr(get_search_query()); ?>"
+                                        placeholder="Rechercher sur la radio…"
+                                        class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-black placeholder:text-black/45 focus:outline-none sm:text-base">
+                                    <button type="submit"
+                                        class="shrink-0 cursor-pointer rounded-full border-2 border-black bg-yellow px-4 py-1.5 font-title text-xs font-black uppercase text-black transition-colors hover:bg-orange hover:text-white sm:px-5 sm:text-sm">
+                                        OK
+                                    </button>
+                                </div>
+                                <button type="button"
+                                    id="header-search-close"
+                                    aria-label="Fermer la recherche"
+                                    class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-beige transition-colors hover:text-black">
+                                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                                        <path d="M6 6l12 12M18 6 6 18" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
             </nav>
         </header>
 
@@ -81,6 +114,11 @@
                 const menu = document.getElementById('site-nav-menu');
                 const iconOpen = document.getElementById('burger-icon-open');
                 const iconClose = document.getElementById('burger-icon-close');
+
+                const searchBtn = document.getElementById('header-search-btn');
+                const searchPanel = document.getElementById('site-search-panel');
+                const searchInput = document.getElementById('header-search-input');
+                const searchClose = document.getElementById('header-search-close');
 
                 if (!header) return;
 
@@ -100,10 +138,8 @@
                     passive: true
                 });
 
-                if (!btn || !menu) return;
-
-                const setOpen = (open) => {
-                    menu.classList.toggle('hidden', !open);
+                const setMenuOpen = (open) => {
+                    if (!btn || !menu) return;
                     menu.classList.toggle('is-mobile-open', open);
                     header.classList.toggle('is-menu-open', open);
                     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -112,21 +148,55 @@
                     iconClose?.classList.toggle('hidden', !open);
                 };
 
-                btn.addEventListener('click', () => {
-                    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+                const setSearchOpen = (open) => {
+                    if (!searchBtn || !searchPanel) return;
+                    if (open) setMenuOpen(false);
+                    searchPanel.classList.toggle('is-search-open', open);
+                    header.classList.toggle('is-search-open', open);
+                    searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    searchBtn.setAttribute('aria-label', open ? 'Fermer la recherche' : 'Ouvrir la recherche');
+                    if (open && searchInput) {
+                        setTimeout(() => searchInput.focus(), 120);
+                    }
+                };
+
+                btn?.addEventListener('click', () => {
+                    const next = btn.getAttribute('aria-expanded') !== 'true';
+                    if (next) setSearchOpen(false);
+                    setMenuOpen(next);
+                });
+
+                searchBtn?.addEventListener('click', () => {
+                    setSearchOpen(searchBtn.getAttribute('aria-expanded') !== 'true');
+                });
+
+                searchClose?.addEventListener('click', () => {
+                    setSearchOpen(false);
+                    searchBtn?.focus();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (header.classList.contains('is-search-open') && !header.contains(e.target)) {
+                        setSearchOpen(false);
+                    }
                 });
 
                 window.addEventListener('resize', () => {
                     updateScrollState();
-                    if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') {
-                        setOpen(false);
+                    if (window.innerWidth >= 1024 && btn?.getAttribute('aria-expanded') === 'true') {
+                        setMenuOpen(false);
                     }
                 });
 
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-                        setOpen(false);
-                        btn.focus();
+                    if (e.key === 'Escape') {
+                        if (header.classList.contains('is-search-open')) {
+                            setSearchOpen(false);
+                            searchBtn?.focus();
+                        } else if (btn?.getAttribute('aria-expanded') === 'true') {
+                            setMenuOpen(false);
+                            btn.focus();
+                        }
                     }
                 });
             });
@@ -159,7 +229,7 @@
                         } elseif (is_home()) {
                             echo esc_html(get_the_title(get_option('page_for_posts')));
                         } elseif (is_search()) {
-                            echo 'Recherche : ' . esc_html(get_search_query());
+                            echo 'Recherche';
                         } elseif (is_404()) {
                             echo 'Page introuvable';
                         } else {

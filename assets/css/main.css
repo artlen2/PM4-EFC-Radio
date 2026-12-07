@@ -540,6 +540,72 @@ Version: 1.0
   );
 }
 
+.about-team-section {
+  isolation: isolate;
+}
+
+.about-team-section::before,
+.about-team-section::after {
+  position: absolute;
+  z-index: 0;
+  width: clamp(7rem, 17vw, 13rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: about-team-float 6s ease-in-out infinite;
+}
+
+.about-team-section::before {
+  top: 34%;
+  left: 2%;
+  background: rgb(239 71 111 / 18%);
+}
+
+.about-team-section::after {
+  top: 8%;
+  right: 7%;
+  background: rgb(253 190 0 / 20%);
+  animation-delay: -2.4s;
+}
+
+.about-team-section__vector {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-color: rgb(167 104 244 / 46%);
+  -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
+  mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.about-team-section__bubble {
+  position: absolute;
+  z-index: 0;
+  top: 48%;
+  left: 14%;
+  width: clamp(2.5rem, 5vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(253 190 0 / 24%);
+  pointer-events: none;
+  animation: about-team-float 4.8s ease-in-out infinite;
+}
+
+.about-team-section__bubble--middle {
+  animation-delay: -1.2s;
+}
+
+@keyframes about-team-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.85rem;
+  }
+}
+
 .radio-card {
   width: var(--card-w, 18rem);
   flex: none;
@@ -2810,7 +2876,8 @@ body.admin-bar #site-header {
 }
 
 #site-header.is-scrolled #site-header-bg,
-#site-header.is-menu-open #site-header-bg {
+#site-header.is-menu-open #site-header-bg,
+#site-header.is-search-open #site-header-bg {
   opacity: 1;
 }
 
@@ -2855,9 +2922,40 @@ body.admin-bar #site-header {
 }
 
 #site-header.is-scrolled .waves-reveal,
-#site-header.is-menu-open .waves-reveal {
+#site-header.is-menu-open .waves-reveal,
+#site-header.is-search-open .waves-reveal {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Barre de recherche dépliante dans le header */
+#site-search-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 320ms ease;
+}
+
+#site-search-panel > .site-search-inner {
+  overflow: hidden;
+  padding: 0;
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#site-search-panel.is-search-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#site-search-panel.is-search-open > .site-search-inner {
+  padding: 0.75rem 0 1rem;
 }
 
 /* Mouvement vertical haut / bas */
@@ -2909,25 +3007,35 @@ body.admin-bar #site-header {
   }
 }
 
-#site-header-bg .site-header-wave-multi {
-  display: block;
-}
-
-#site-nav-menu .site-header-wave-multi {
-  display: none;
-}
-
-#site-nav-menu.is-mobile-open {
-  background-color: rgba(255, 134, 0, 0.95);
-}
-
-#site-nav-menu.is-mobile-open .site-header-wave-multi {
-  display: block;
-}
-
+/* Mobile : ouverture fluide vers le bas qui pousse les vagues */
 @media (max-width: 1023px) {
-  #site-header.is-menu-open #site-header-bg .site-header-wave-multi {
-    display: none;
+  #site-nav-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease,
+      visibility 360ms ease;
+  }
+
+  #site-nav-menu > .site-nav-inner {
+    overflow: hidden;
+    padding: 0;
+    transition: padding 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #site-nav-menu.is-mobile-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #site-nav-menu.is-mobile-open > .site-nav-inner {
+    padding: 0.75rem 0.5rem 1rem;
   }
 }
 
@@ -2951,8 +3059,16 @@ body.admin-bar #site-header {
 /* Desktop (lg+) : bulle mauve centrée et fluide */
 /* Desktop (lg+) : boutons-pilules dynamiques en cascade sans boîte autour */
 @media (min-width: 1024px) {
-  #site-nav-menu.is-mobile-open {
-    background-color: transparent;
+  #site-nav-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #site-nav-menu > .site-nav-inner {
+    overflow: visible;
+    padding: 0;
   }
 
   #site-nav-menu.is-mobile-open .site-header-wave-multi {
@@ -3186,7 +3302,7 @@ body.admin-bar #site-header {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.12;
+  opacity: 0.18;
   pointer-events: none;
 }
 
@@ -3198,7 +3314,11 @@ body.admin-bar #site-header {
   width: clamp(9rem, 19vw, 18rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background-image: radial-gradient(circle, rgb(255 104 235 / 85%) 0 0.22rem, transparent 0.28rem);
+  background-image: radial-gradient(
+    circle,
+    rgb(255 104 235 / 85%) 0 0.22rem,
+    transparent 0.28rem
+  );
   background-position: center;
   background-size: 1.15rem 1.15rem;
   mask-image: radial-gradient(circle, #000 0 45%, transparent 75%);

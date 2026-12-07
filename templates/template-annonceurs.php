@@ -43,31 +43,34 @@ get_header(); ?>
             <!-- asset décoratif -->
             <svg class="max-md:hidden pointer-events-none absolute inset-0 top-240 z-[0]  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
-                    fill="none" stroke="#fef2ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
+                    fill="none" stroke="#fef2cacc" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
             </svg>
 
 
-            <!-- asset décoratif -->
+            <!-- asset décoratif personnage -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
                 alt="asset bonhomme"
                 class="max-md:hidden w-60 absolute top-280 left-290 donation-float z-20 ">
 
-            <!-- asset décoratif -->
+            <!-- asset décoratif etoile blanche -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star5.png"
+                alt="texture de point overlay"
+                class="max-md:hidden w-30 absolute top-350 right-50 -rotate-15 ">
+
+            <!-- asset décoratif etoile jaune  -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star.png"
                 alt="texture de point overlay"
-                class="max-md:hidden w-30 absolute top-270 left-60 -rotate-15 ">
+                class="max-md:hidden w-30 absolute top-270 left-60 -rotate-15 donation-float  ">
 
-            <!-- asset décoratif -->
+
+
+            <!-- asset décoratif pointillée -->
             <svg class="max-md:hidden pointer-events-none absolute inset-0 top-450 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
                     fill="none" stroke="#e0cafe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
             </svg>
 
-            <!-- asset décoratif -->
-            <svg class="max-md:hidden pointer-events-none absolute inset-0 top-450 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
-                    fill="none" stroke="#e0cafe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
-            </svg>
+
             <div class="relative z-10 container mx-auto max-w-6xl">
                 <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <div>
@@ -94,7 +97,7 @@ get_header(); ?>
                 ];
                 ?>
 
-                <div class="overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f]">
+                <div class="overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out">
                     <!-- En-tête vague orange/jaune/lilas -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
@@ -177,12 +180,12 @@ get_header(); ?>
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="texture de point overlay"
-                            class="rotate-[30deg] w-110 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 absolute top-10 mix-blend-overlay brightness-1000 scale-90   ">
+                            class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
 
                     </div>
 
                     <div class="ml-50 max-md:ml-0 relative z-10">
-                        <div class="bg-violet w-full   md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-72 [-webkit-mask-size:100%_70%] mask-size-[100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
+                        <div class="bg-violet w-full hover:-rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out   md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-72 [-webkit-mask-size:100%_70%] mask-size-[100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
                             style="-webkit-mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         -webkit-mask-position: center; mask-position: center;
