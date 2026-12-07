@@ -14,7 +14,7 @@
     $meteo = function_exists('efc_get_meteo') ? efc_get_meteo() : null;
 
     ?>
-    <section class="section-meteo flow-root relative z-0 -mt-14 md:-mt-22 pt-14 md:pt-28" style="background: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>') right top / auto 100% no-repeat var(--color-beige);">
+    <section id="section-meteo" class="section-meteo flow-root relative z-0 -mt-14 md:-mt-22 pt-14 md:pt-28" style="background: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>') right top / auto 100% no-repeat var(--color-beige);">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 items-start px-4 py-12">
 
             <!-- titre et texte -->
@@ -311,7 +311,7 @@
 
         </div>
         <!-- état des routes -->
-        <div class="vecteurs-routes relative isolate grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 pt-12 lg:pt-16 pb-12 mb-20 lg:h-[600px] lg:box-content">
+        <div id="etat-routes" class="vecteurs-routes relative isolate grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch px-4 pt-12 lg:pt-16 pb-12 mb-20 lg:h-[600px] lg:box-content">
             <div class="vecteurs-routes__calque pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
                 <!-- marge de gauche : en zigzag pour pas que ce soit tapponé -->
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
@@ -528,7 +528,7 @@
     </section>
 
     <!-- dernieres nouvelles -->
-        <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
+    <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
     <svg class="hero-wave full-bleed relative z-10 -mt-16 md:-mt-24 -mb-px block h-16 w-full text-violet md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"

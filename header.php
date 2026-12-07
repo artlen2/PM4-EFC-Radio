@@ -81,7 +81,7 @@
                                 <label for="header-search-input" class="sr-only">Rechercher sur le site</label>
                                 <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-black bg-white p-1 pl-4 shadow-[0_4px_0_#0f0e0f]">
                                     <input id="header-search-input"
-                                        type="search"
+                                        type="text"
                                         name="s"
                                         value="<?php echo esc_attr(get_search_query()); ?>"
                                         placeholder="Rechercher sur la radio…"
@@ -229,7 +229,7 @@
                         } elseif (is_home()) {
                             echo esc_html(get_the_title(get_option('page_for_posts')));
                         } elseif (is_search()) {
-                            echo 'Recherche : ' . esc_html(get_search_query());
+                            echo 'Recherche';
                         } elseif (is_404()) {
                             echo 'Page introuvable';
                         } else {
