@@ -111,7 +111,7 @@ function efc_enqueue_scripts()
         );
     }
 
-    if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page('programmation') || is_singular('programme')) {
+    if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page_template('templates/template-soutenir.php') || is_page('programmation') || is_page('soutenir') || is_singular('programme')) {
         $scroll_reveal_script = get_template_directory() . '/assets/scripts/scroll.js';
         wp_enqueue_script(
             'efc-scroll',

@@ -66,7 +66,7 @@ $project_copy = [
             <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
             <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
             <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
-            <h1 class="programme-heading font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet">
+            <h1 class="programme-heading font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet" programme-title-spotlight>
                 Programmation
             </h1>
             <p class="mt-4 max-w-2xl text-base font-bold text-white/75 sm:text-lg">
