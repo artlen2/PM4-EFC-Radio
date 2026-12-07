@@ -186,7 +186,7 @@ if (!function_exists('radio_carousel')) {
         }
     ?>
         <section class="relative py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
-            <!-- Carousel header (title, icon, previous / next arrows) -->
+            <!-- Carousel header -->
             <div class="container mx-auto mb-8 flex items-center gap-4 px-10">
                 <h2 id="<?php echo esc_attr($id); ?>"
                     class="font-title font-black uppercase text-yellow">
@@ -201,16 +201,6 @@ if (!function_exists('radio_carousel')) {
                     <?php echo esc_html($icon); ?>
                 <?php endif; ?>
 
-                <div class="ml-auto flex gap-2">
-                    <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>"
-                        class="cursor-pointer rounded-full btn-press bg-white size-10 font-bold
-                               hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
-                        aria-label="Précédent">←</button>
-                    <button type="button" data-scroll="1" data-target="<?php echo esc_attr($id); ?>"
-                        class="cursor-pointer rounded-full btn-press bg-white size-10 font-bold
-                               hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
-                        aria-label="Suivant">→</button>
-                </div>
             </div>
 
             <!-- The row of cards. data-track = infinite loop -->
@@ -221,6 +211,21 @@ if (!function_exists('radio_carousel')) {
                     radio_member_card($member);
                 } ?>
             </ul>
+
+            <div class="container mx-auto mt-2 flex justify-center gap-3 px-10">
+                <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>"
+                    class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
+                           hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
+                           disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                    aria-label="<?php echo esc_attr('Afficher le précédent : ' . $title); ?>"
+                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer."<?php endif; ?>>←</button>
+                <button type="button" data-scroll="1" data-target="<?php echo esc_attr($id); ?>"
+                    class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
+                           hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
+                           disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                    aria-label="<?php echo esc_attr('Afficher le suivant : ' . $title); ?>"
+                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer."<?php endif; ?>>→</button>
+            </div>
 
             <!-- One popup per person, outside of the <ul> so they are never cloned -->
             <?php foreach ($members as $member) {
@@ -279,26 +284,60 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
     </svg>
 
     <!-- Mission (page title + text). Full-width violet band so it joins the waves above and below -->
-    <?php $mascotte_rel = radio_find_asset('assets/objets/Personnage2.png'); ?>
-    <section class="bg-violet text-white" aria-labelledby="mission-title">
-        <div class="container mx-auto px-10 py-12 md:py-16">
+    <?php
+    $mission_mascot_rel = radio_find_asset('assets/objets/Personnage2.png');
+    $mission_megaphone_rel = radio_find_asset('assets/objets/megaphone23.png');
+    $mission_vector_rel = radio_find_asset('assets/objets/vecteur.png');
+    $mission_stars = [
+        ['asset' => 'Star2.png', 'class' => 'about-mission__star--one'],
+        ['asset' => 'Star5.png', 'class' => 'about-mission__star--two'],
+        ['asset' => 'Star3.png', 'class' => 'about-mission__star--three'],
+    ];
+    ?>
+    <section class="about-mission relative isolate overflow-hidden bg-violet text-white" aria-labelledby="mission-title">
+        <?php if ($mission_vector_rel) : ?>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_vector_rel); ?>"
+                alt="" aria-hidden="true" class="about-mission__vector">
+        <?php endif; ?>
 
-            <!-- Titre et mascotte décorative côte à côte -->
-            <div class="flex flex-wrap items-center gap-4">
-                <h1 id="mission-title" class="font-title font-black uppercase text-white">
-                    <?php echo esc_html($mission_title ?: get_the_title()); ?>
-                </h1>
-                <?php if ($mascotte_rel) : ?>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mascotte_rel); ?>"
-                        alt="" aria-hidden="true" class="radio-icon -scale-x-100 -rotate-6">
+        <div class="about-mission__sound" aria-hidden="true"></div>
+        <?php if ($mission_megaphone_rel) : ?>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_megaphone_rel); ?>"
+                alt="" aria-hidden="true" class="about-mission__megaphone">
+        <?php endif; ?>
+        <?php foreach ($mission_stars as $star) :
+            $star_rel = radio_find_asset('assets/objets/' . $star['asset']);
+            if (!$star_rel) {
+                continue;
+            }
+        ?>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $star_rel); ?>"
+                alt="" aria-hidden="true"
+                class="soutenir-attraper soutenir-draggable donation-float about-mission__star <?php echo esc_attr($star['class']); ?>">
+        <?php endforeach; ?>
+        <div class="container relative z-10 mx-auto px-6 py-14 sm:px-10 md:py-20">
+            <div class="about-mission__copy">
+                <div class="mb-5 flex items-center gap-3 sm:gap-6">
+                    <h1 id="mission-title" class="titre-section-accueil about-mission__title font-title font-black uppercase">
+                        <?php echo esc_html($mission_title ?: get_the_title()); ?>
+                    </h1>
+                    <?php if ($mission_mascot_rel) : ?>
+                        <button type="button" class="mascotte-meteo about-mission__mascot" aria-label="Faire sauter la mascotte">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_mascot_rel); ?>"
+                                alt="" aria-hidden="true">
+                            <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--one" aria-hidden="true">♪</span>
+                            <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--two" aria-hidden="true">♫</span>
+                            <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--three" aria-hidden="true">♪</span>
+                        </button>
+                    <?php endif; ?>
+                </div>
+
+                <?php if ($mission_text) : ?>
+                    <div class="about-mission__text leading-relaxed">
+                        <?php echo wp_kses_post(wpautop($mission_text)); ?>
+                    </div>
                 <?php endif; ?>
             </div>
-
-            <?php if ($mission_text) : ?>
-                <div class="mt-6 max-w-2xl text-left leading-relaxed">
-                    <?php echo wp_kses_post(wpautop($mission_text)); ?>
-                </div>
-            <?php endif; ?>
         </div>
     </section>
 
@@ -317,22 +356,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
     <!-- Everything below is a regular text/logo section inside the page container -->
     <div class="container mx-auto px-4">
 
-        <!-- Nos Fréquences -->
-        <?php if ($nos_frequences_title || $nos_frequences_texte) : ?>
-            <section class="px-6 py-10" aria-labelledby="politique-title">
-                <?php if ($nos_frequences_title) : ?>
-                    <h2 id="politique-title" class="mb-4 font-title font-black uppercase text-yellow">
-                        <?php echo esc_html($nos_frequences_title); ?>
-                    </h2>
-                <?php endif; ?>
-                <?php if ($nos_frequences_texte) : ?>
-                    <div class="space-y-3 leading-relaxed">
-                        <?php echo wp_kses_post(wpautop($nos_frequences_texte)); ?>
-                    </div>
-                <?php endif; ?>
-            </section>
-        <?php endif; ?>
-
+      
         <!-- Partenaires (logo grid, each logo links to the partner's site if a link is set) -->
         <?php if (!empty($all_partners)) : ?>
             <section class="px-6 py-16" aria-labelledby="partenaires-title">
@@ -390,21 +414,6 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             </section>
         <?php endif; ?>
 
-        <!-- Nos Politiques -->
-        <?php if ($politique_title || $politique_texte) : ?>
-            <section class="px-6 py-10" aria-labelledby="politique-title">
-                <?php if ($politique_title) : ?>
-                    <h2 id="politique-title" class="mb-4 font-title font-black uppercase text-yellow">
-                        <?php echo esc_html($politique_title); ?>
-                    </h2>
-                <?php endif; ?>
-                <?php if ($politique_texte) : ?>
-                    <div class="space-y-3 leading-relaxed">
-                        <?php echo wp_kses_post(wpautop($politique_texte)); ?>
-                    </div>
-                <?php endif; ?>
-            </section>
-        <?php endif; ?>
 
     </div>
 
@@ -413,7 +422,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
 <!-- SCRIPT - carousel loop, arrows & popups -->
 <script>
     (function() {
-        var reduceMotion = false;
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Copy of a card for the loop: hidden from screen readers and skipped by Tab
         function makeClone(card) {
@@ -430,6 +439,10 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             var originals = Array.prototype.slice.call(track.querySelectorAll('[data-card]'));
             var count = originals.length;
             if (!count) return;
+            if (count < 2) {
+                originals[0].dataset.active = 'true';
+                return;
+            }
 
             var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
             var setWidth = count * (originals[0].offsetWidth + gap); // width of one full set of cards
@@ -545,10 +558,29 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
         document.querySelectorAll('[data-scroll]').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var track = document.getElementById(btn.dataset.target);
-                var card = track.querySelector('[data-card]');
-                var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-                track.scrollBy({
-                    left: (card.offsetWidth + gap) * Number(btn.dataset.scroll),
+                if (!track) return;
+
+                var cards = Array.prototype.slice.call(track.querySelectorAll('[data-card]'));
+                if (!cards.length) return;
+
+                var center = track.scrollLeft + track.clientWidth / 2;
+                var currentIndex = 0;
+                var closestDistance = Infinity;
+                cards.forEach(function(card, index) {
+                    var cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                    var distance = Math.abs(cardCenter - center);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        currentIndex = index;
+                    }
+                });
+
+                var direction = Number(btn.dataset.scroll) < 0 ? -1 : 1;
+                var target = cards[currentIndex + direction];
+                if (!target) return;
+
+                track.scrollTo({
+                    left: target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2,
                     behavior: reduceMotion ? 'auto' : 'smooth'
                 });
             });
@@ -557,10 +589,10 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
         // ---- "Voir plus" popups ----
         // Open (delegated so the cloned cards work too)
         document.addEventListener('click', function(e) {
-            var openBtn = e.target.closest('[data-open]');
+            var openBtn = e.target instanceof Element ? e.target.closest('[data-open]') : null;
             if (!openBtn) return;
             var dlg = document.getElementById(openBtn.dataset.open);
-            if (dlg) dlg.showModal();
+            if (dlg instanceof HTMLDialogElement && !dlg.open) dlg.showModal();
         });
         // Close with the ✕ button or by clicking outside the popup
         document.querySelectorAll('dialog').forEach(function(dlg) {

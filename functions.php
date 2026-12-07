@@ -91,6 +91,26 @@ function efc_enqueue_scripts()
         );
     }
 
+    if (is_page_template('templates/template-about.php')) {
+        $about_title_animation_script = get_template_directory() . '/assets/scripts/carousel-accueil.js';
+        wp_enqueue_script(
+            'efc-about-title-animation',
+            get_template_directory_uri() . '/assets/scripts/carousel-accueil.js',
+            [],
+            filemtime($about_title_animation_script),
+            true
+        );
+
+        $about_mascot_script = get_template_directory() . '/assets/scripts/mascotte-meteo.js';
+        wp_enqueue_script(
+            'efc-about-mascot',
+            get_template_directory_uri() . '/assets/scripts/mascotte-meteo.js',
+            [],
+            filemtime($about_mascot_script),
+            true
+        );
+    }
+
     if (is_singular('post')) {
         $news_dark_mode_script = get_template_directory() . '/assets/scripts/mode-sombre.js';
         wp_enqueue_script(
@@ -182,6 +202,7 @@ function efc_enqueue_scripts()
         is_front_page() ||
         is_page_template('templates/template-soutenir.php') ||
         is_page_template('templates/template-programmation.php') ||
+        is_page_template('templates/template-about.php') ||
         is_page('programmation')
     ) {
         $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
