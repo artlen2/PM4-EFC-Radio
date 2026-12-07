@@ -11,6 +11,7 @@ const revealTargets = document.querySelectorAll([
   '#home-news .home-news-card',
   '#home-contests h2',
   '#home-contests .home-contest-card',
+  '.soutenir-page .soutenir-reveal',
 ].join(', '));
 
 if (!('IntersectionObserver' in window)) {

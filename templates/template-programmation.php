@@ -66,7 +66,7 @@ $project_copy = [
             <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
             <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
             <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
-            <h1 class="programme-heading font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet">
+            <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet">
                 Programmation
             </h1>
             <p class="mt-4 max-w-2xl text-base font-bold text-white/75 sm:text-lg">
@@ -210,7 +210,7 @@ $project_copy = [
         <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
             <div class="relative z-10">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
-                    Déposez un projet d’émission
+                    Dépose un projet d’émission
                 </h2>
                 <p class="mt-4 max-w-lg text-base font-semibold leading-relaxed text-white/90 sm:text-lg">
                     Une idée d’émission, une chronique ou un événement à faire connaître? La radio, c’est aussi la tienne!
@@ -219,17 +219,17 @@ $project_copy = [
 
             <div class="btn-press relative z-10 rounded-[1.75rem] bg-white p-6 text-black sm:p-8">
                 <span class="inline-flex rounded-full bg-purple px-4 py-1 text-xs font-black uppercase tracking-wider text-white">
-                    Projet d’émission
+                    Projet d'émission
                 </span>
                 <h3 class="mt-4 font-title text-2xl font-black uppercase text-black sm:text-3xl">
                     En remplissant ce formulaire
                 </h3>
                 <p class="mt-3 text-base leading-relaxed text-black/80">
-                    Présentez-nous votre concept d’émission ou de chronique en quelques minutes via notre formulaire en ligne.
+                    Présentez-nous votre concept d'émission ou de chronique en quelques minutes via notre formulaire en ligne.
                 </p>
 
                 <div class="mt-5 rounded-2xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
-                    Seuls les membres pourront réaliser un projet d’émission.
+                    Seuls les membres pourront réaliser un projet d'émission.
                     <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="ml-1 underline hover:text-orange">
                         Devenir membre →
                     </a>

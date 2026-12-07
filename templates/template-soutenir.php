@@ -36,7 +36,7 @@ while (have_posts()) : the_post();
     $payment_security_text = efc_soutenir_field('payment_security_text', 'Merci pour votre confiance et votre soutien!');
 ?>
 
-    <main class="overflow-x-clip bg-violet font-sans text-black">
+    <main class="soutenir-page overflow-x-clip bg-violet font-sans text-black">
         <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
             viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor"
@@ -60,7 +60,7 @@ while (have_posts()) : the_post();
                 <img src="<?php echo esc_url($asset . 'micro.png'); ?>" alt="" aria-hidden="true"
                     class="soutenir-attraper soutenir-draggable absolute left-2 top-5 z-10 w-24 md:-left-10 md:top-1/2 md:w-56 md:-translate-y-1/2 lg:-left-56 lg:w-128">
 
-                <div class="relative z-10 pt-28 md:py-4 md:pl-48 lg:pl-72">
+                <div class="soutenir-reveal relative z-10 pt-28 md:py-4 md:pl-48 lg:pl-72">
                     <div class="flex flex-wrap items-center gap-4">
                         <h1 id="member-title" class="font-title text-4xl font-black uppercase text-orange sm:text-5xl md:text-6xl">
                             <?php echo esc_html($member_title); ?>
@@ -79,7 +79,7 @@ while (have_posts()) : the_post();
 
                 <div class="relative z-20 mx-auto flex w-full max-w-[15rem] items-center justify-center sm:max-w-[17rem] md:ml-0 md:max-w-none md:-translate-x-4 md:translate-y-4">
                     <button type="button" data-soutenir-mascotte
-                        class="relative z-20 w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
+                        class="soutenir-reveal relative z-20 w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
                         aria-label="Faire sauter la mascotte">
                         <img src="<?php echo esc_url($asset . 'disque.png'); ?>" alt="" aria-hidden="true"
                             class="block w-full object-contain" loading="lazy">
@@ -114,7 +114,7 @@ while (have_posts()) : the_post();
                 class="soutenir-attraper soutenir-draggable donation-float absolute bottom-4 right-[8%] w-28 sm:right-[12%] sm:w-36">
 
             <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
-                <article class="btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
+                <article class="soutenir-reveal btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
                     <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white"><?php echo esc_html($community_badge); ?></span>
                     <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
                     <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
@@ -122,7 +122,7 @@ while (have_posts()) : the_post();
                     </p>
                 </article>
 
-                <article class="relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
+                <article class="soutenir-reveal relative mx-auto min-h-[18rem] w-full max-w-lg p-10 sm:p-12 md:mr-0">
                     <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
                         data-soutenir-no-motion class="soutenir-attraper soutenir-draggable absolute inset-0 size-full object-fill">
                     <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
@@ -169,7 +169,7 @@ while (have_posts()) : the_post();
                 class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
 
             <div class="relative mx-auto grid w-full max-w-7xl items-center gap-10 pt-5 sm:gap-12 lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] lg:gap-16">
-                <div class="relative flex flex-col items-start lg:min-h-[42rem]">
+                <div class="soutenir-reveal relative flex flex-col items-start lg:min-h-[42rem]">
                     <span class="relative z-10 inline-flex rounded-full bg-purple px-4 py-1.5 text-xs font-black uppercase text-white shadow-sm sm:text-sm">
                         <?php echo esc_html($donate_badge); ?>
                     </span>
@@ -186,7 +186,7 @@ while (have_posts()) : the_post();
                 <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
                     <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
                         class="soutenir-attraper soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
-                    <div class="btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
+                    <div class="soutenir-reveal btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
                         <?php if ($donate_form_shortcode !== '') : ?>
                             <div class="mb-5">
                                 <span class="inline-flex rounded-full bg-purple px-6 py-2 text-sm font-black uppercase text-white shadow-sm sm:px-7 sm:py-2.5 sm:text-base">

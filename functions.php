@@ -111,7 +111,7 @@ function efc_enqueue_scripts()
         );
     }
 
-    if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page('programmation') || is_singular('programme')) {
+    if (is_front_page() || is_page_template('templates/template-programmation.php') || is_page_template('templates/template-soutenir.php') || is_page('programmation') || is_page('soutenir') || is_singular('programme')) {
         $scroll_reveal_script = get_template_directory() . '/assets/scripts/scroll.js';
         wp_enqueue_script(
             'efc-scroll',
@@ -158,6 +158,15 @@ function efc_enqueue_scripts()
     }
 
     if (is_singular('programme') || is_page_template('templates/template-programmation.php') || is_page('programmation')) {
+        $programme_title_spotlight_script = get_template_directory() . '/assets/scripts/programme-title-spotlight.js';
+        wp_enqueue_script(
+            'efc-programme-title-spotlight',
+            get_template_directory_uri() . '/assets/scripts/programme-title-spotlight.js',
+            [],
+            filemtime($programme_title_spotlight_script),
+            true
+        );
+
         $programme_interactions_script = get_template_directory() . '/assets/scripts/programme-personnage.js';
         wp_enqueue_script(
             'efc-programme-personnage',

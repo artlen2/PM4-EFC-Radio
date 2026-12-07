@@ -133,24 +133,24 @@
         </script>
 
         <!-- hero -->
-        <section class="relative h-svh overflow-hidden">
+        <section class="relative overflow-hidden pt-16 <?php echo is_front_page() ? 'pb-8' : 'pb-12'; ?> md:h-svh md:p-0">
             <!-- bg -->
             <img class="absolute inset-0 size-full object-cover" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/background.png'); ?>" alt="">
-            <?php if (is_front_page()) : ?>
-                <!-- titre -->
-                <div class="absolute left-1/2 top-[10%] z-10 aspect-[1440/900] w-[min(77vw,130svh)] -translate-x-1/2 lg:scale-115">
-                    <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                </div>
 
-            <?php else : ?>
-                <!-- titre -->
-                <div class="absolute left-1/2 top-[10%] z-10 aspect-[1440/900] w-[min(77vw,130svh)] -translate-x-1/2 lg:scale-115">
-                    <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                </div>
+            <!-- Titre mobile -->
+            <div class="relative z-10 mx-auto w-[88vw] max-w-[420px] md:hidden">
+                <img class="block h-auto w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title-mobile.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+            </div>
 
-                <!-- titre des autres pages -->
-                <div class="absolute inset-x-0 bottom-[22%] z-10 px-4 md:pl-[20%] md:pr-8">
-                    <p class="inter max-w-[min(90vw,48rem)] break-words text-4xl -rotate-3 font-extrabold leading-tight text-violet sm:text-5xl md:text-6xl">
+            <!-- Titre desktop (inchangé) -->
+            <div class="hidden md:block md:absolute md:left-1/2 md:top-[10%] md:z-10 md:aspect-[1440/900] md:w-[min(77vw,130svh)] md:-translate-x-1/2 lg:scale-115">
+                <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+            </div>
+
+            <?php if (!is_front_page()) : ?>
+                <!-- Titre des autres pages -->
+                <div class="relative z-10 mt-2 px-6 md:absolute md:inset-x-0 md:bottom-[22%] md:mt-0 md:pl-[20%] md:pr-8">
+                    <p class="inter max-w-[min(90vw,48rem)] break-words text-3xl -rotate-3 font-extrabold leading-tight text-violet sm:text-4xl md:text-6xl">
                         <?php
                         if (is_singular('post')) {
                             echo esc_html(wp_trim_words(get_the_title(), 5, '…'));
@@ -171,7 +171,7 @@
             <?php endif; ?>
         </section>
 
-        <!-- la boule reste fixe  -->
+        <!-- la boule reste fixe -->
         <div class="disco-fixed-page">
             <button type="button" class="disco-confettis-trigger disco-fixed cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
                 <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
