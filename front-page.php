@@ -721,26 +721,25 @@
         'annonces'   => ['titre' => 'Annonces',                'texte' => 'Objets à vendre, services, activités et avis à la population : les petites annonces de chez nous, partagées en ondes et sur le site.'],
         'commerces'  => ['titre' => 'Commerces<br>&amp; organismes', 'texte' => 'Nouvelles ouvertures, événements et initiatives des commerces et organismes de la région. Découvrez ce qui bouge près de chez vous et encouragez l’achat local.'],
         'emplois'    => ['titre' => 'Emploi',                  'texte' => 'Les offres d’emploi des entreprises et organismes de La Matanie, mises à jour chaque semaine. Vous embauchez ? Faites-nous parvenir votre offre.'],
-        'avis-deces' => ['titre' => 'Avis de<br>décès',        'texte' => 'Les avis de décès de la région, partagés avec respect. Une pensée pour les familles et les proches qui traversent un moment difficile.'],
+        'avis-deces' => ['titre' => 'Avis de<br>décès',        'texte' => 'Les avis de décès de la région, partagés avec respect. Une pensée pour les familles et les proches qui traversent un moment difficile.', 'image' => 'https://projet4.timmatane.ca/2026/efc/eq1/wp-content/uploads/2026/12/david-tomaseti-AaZlf5FgUws-unsplash-scaled-e1796674816257.jpg'],
     ];
 
     $url_vitrine = static fn(string $slug): string => add_query_arg('filtre_vitrine', $slug, $url_concours) . '#vitrine-locale';
 
     // carte (texte à gauche, image à droite)
-    $carte_vie_locale = static function (string $slug) use ($vie_locale, $vie_locale_cartes, $vie_locale_image, $url_vitrine): void {
+    $carte_vie_locale = static function (string $slug, string $classes = '') use ($vie_locale, $vie_locale_cartes, $vie_locale_image, $url_vitrine): void {
         $carte  = $vie_locale_cartes[$slug];
         $posts  = $vie_locale[$slug];
-        $image  = $vie_locale_image($posts);
+        $image  = $carte['image'] ?? $vie_locale_image($posts);
         $date   = !empty($posts) ? get_the_date('j M. Y', $posts[0]) : '';
     ?>
-        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale group relative z-10 flex min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
+        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale group relative z-10 flex <?php echo esc_attr($classes); ?> min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
             <div class="flex flex-1 flex-col gap-3 p-6">
                 <?php if ($date) : ?>
                     <p class="text-sm text-black/70"><?php echo esc_html($date); ?></p>
                 <?php endif; ?>
                 <h3 class="font-title text-4xl font-black uppercase leading-none text-purple"><?php echo wp_kses($carte['titre'], ['br' => []]); ?></h3>
                 <p class="text-lg leading-snug text-black"><?php echo esc_html($carte['texte']); ?></p>
-                <span class="mt-auto self-end rounded-full bg-orange px-5 py-2 text-base font-bold text-white">Voir plus</span>
             </div>
             <div class="w-[38%] shrink-0 overflow-hidden bg-gray-200">
                 <?php if ($image) : ?>
@@ -751,19 +750,24 @@
     <?php
     };
     ?>
-    <section id="home-vie-locale" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-yellow pb-12!">
+    <section id="home-vie-locale" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-yellow pb-12! md:pb-24!">
+
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[27rem] z-0 hidden w-full max-w-none md:block">
 
         <div class="relative px-4 py-12">
 
-            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-12">Vie Locale</h2>
+            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-24">Vie Locale</h2>
 
             <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
+
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/discoball 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-40 -right-70 z-0 hidden w-100 md:block">
 
                 <!-- colonne gauche -->
                 <div class="flex flex-col gap-12">
 
                     <!-- anniversaires -->
-                    <div class="relative z-10 -rotate-2 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
+                    <div class="relative z-10 -rotate-3 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-25 -right-20 z-20 hidden w-70 md:block">
                         <h3 class="font-title text-5xl md:text-6xl font-black uppercase leading-none text-purple">Anniversaires</h3>
                         <p class="mt-3 text-2xl leading-tight text-black/80">Bonne fête à nos auditeurs et auditrices de La Matanie !</p>
                         <ul class="mt-6 flex flex-col gap-2">
@@ -783,14 +787,20 @@
                         </ul>
                     </div>
 
-                    <?php $carte_vie_locale('commerces'); ?>
-                    <?php $carte_vie_locale('avis-deces'); ?>
+                    <div class="relative">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bags 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute top-1/2 -left-65 z-20 hidden w-70 -translate-y-1/4 md:block">
+                        <?php $carte_vie_locale('commerces', '-rotate-3 md:translate-x-10'); ?>
+                    </div>
+                    <div class="relative">
+                        <?php $carte_vie_locale('avis-deces', '-rotate-3 md:-translate-x-6'); ?>
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/flowers 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-40 -right-28 z-20 hidden w-74 md:block">
+                    </div>
                 </div>
 
                 <!-- colonne droite (décalée vers le bas) -->
                 <div class="flex flex-col gap-12 md:pt-48">
-                    <?php $carte_vie_locale('annonces'); ?>
-                    <?php $carte_vie_locale('emplois'); ?>
+                    <?php $carte_vie_locale('annonces', 'rotate-3'); ?>
+                    <?php $carte_vie_locale('emplois', 'rotate-2 md:translate-x-6'); ?>
                 </div>
             </div>
         </div>
