@@ -3530,17 +3530,22 @@ body.admin-bar #site-header {
 
 .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
   width: min(680px, 84vw);
+  margin-inline: 0.75rem; /* espace pour le scale au survol */
 }
 
 @media (width >= 80rem) {
+  /* les 4 cartes tiennent : pas besoin de scroll, donc rien n'est coupé au survol */
+  .carrousel-emissions-accueil {
+    overflow: visible;
+  }
+
   .carrousel-emissions-accueil .carte-emission-accueil {
     width: 18.5%;
   }
 
-  /* prend juste l'espace restant : 3 cartes de 18.5% + 3 gaps (gap-3) */
+  /* prend juste l'espace restant : 3 cartes de 18.5% + 3 gaps (gap-3) + ses marges */
   .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
-    width: calc(100% - 3 * 18.5% - 3 * 0.75rem);
-    width: 42%;
+    width: calc(100% - 3 * 18.5% - 3 * 0.75rem - 1.5rem);
   }
 }
 
@@ -3548,6 +3553,15 @@ body.admin-bar #site-header {
 .carte-emission-accueil__visuel {
   position: relative;
   height: 240px;
+  transition:
+    scale 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+/* survol : toute la carte grossit, en cours comprise */
+.carte-emission-accueil:hover .carte-emission-accueil__visuel,
+.carte-emission-accueil:focus-visible .carte-emission-accueil__visuel {
+  scale: 1.05;
 }
 
 .carte-emission-accueil__image {
