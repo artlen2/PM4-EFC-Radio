@@ -755,7 +755,19 @@
 
         <div class="relative px-4 py-12">
 
-            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-24">Vie Locale</h2>
+            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-24">
+                <span class="inline-flex items-center gap-3">
+                    <!-- lignes gauche -->
+                    <svg class="w-16 shrink-0 -translate-y-5 text-violet" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                        <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+                    </svg>
+                    <span>Vie Locale</span>
+                    <!-- lignes droite -->
+                    <svg class="w-16 shrink-0 -translate-y-5 -scale-x-100 text-violet" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                        <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+                    </svg>
+                </span>
+            </h2>
 
             <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
 
