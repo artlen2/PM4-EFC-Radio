@@ -3924,6 +3924,9 @@ body.admin-bar #site-header {
   }
 }
 
+
+/* a propos page */
+
 .about-partners {
   position: relative;
   isolation: isolate;
@@ -3942,6 +3945,7 @@ body.admin-bar #site-header {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
   text-align: center;
+
 }
 
 .about-partners__grid {
@@ -4040,6 +4044,7 @@ body.admin-bar #site-header {
 }
 
 .about-contact {
+  border: 3px solid var(--color-black);
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -4162,6 +4167,7 @@ body.admin-bar #site-header {
 }
 
 .about-contact__title {
+  border-radius: 1.5rem 1.5rem 0 0;
   padding: 1rem 1.25rem;
   border-bottom: 3px solid var(--color-black);
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
