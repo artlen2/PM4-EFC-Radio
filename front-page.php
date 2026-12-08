@@ -338,10 +338,10 @@
             <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
                 <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
                 <h3 class="text-3xl uppercase mb-3 text-black relative z-10">Avertissements en vigueur</h3>
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="z-5 pointer-events-none w-150 absolute top-15 -right-10 ">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
                 <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/alert.png'); ?>" alt="#" class="w-35 absolute -top-15 left-0 pointer-none">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/alert.png'); ?>" alt="#" class="deco-saut w-35 absolute -top-15 left-0">
 
                     <?php if ($meteo_date) : ?>
                         <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html($meteo_date); ?></p>
@@ -540,7 +540,7 @@
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone-orange.png'); ?>" alt="img-nouvelles" class="w-110 absolute translate-y-75 -translate-x-60 rotate-2">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone-orange.png'); ?>" alt="img-nouvelles" class="deco-saut deco-saut--transform w-110 absolute translate-y-75 -translate-x-60 rotate-2">
                     <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase relative left-25">Dernières nouvelles</h2>
                 </div>
                 <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
@@ -654,12 +654,12 @@
                 <!-- radio et points -->
                 <div class="relative mr-24 h-[300px] w-[340px]">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 ">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="deco-saut deco-saut--transform absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
                 </div>
                 <!-- titre + point d'exclamation -->
                 <div class="relative -mt-36 flex items-center gap-3 -translate-x-25">
                     <h2 class="titre-section-accueil text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="w-[150px] rotate-6">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="deco-saut w-[150px] rotate-6">
                 </div>
                 <p class="mt-6 w-full text-[26px] font-light leading-snug text-black z-10">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
                 <!-- mascotte (tournée vers le bouton) + bouton -->
@@ -732,7 +732,7 @@
         $image  = $carte['image'] ?? $vie_locale_image($posts);
         $date   = !empty($posts) ? get_the_date('j M. Y', $posts[0]) : '';
     ?>
-        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale group relative z-10 flex <?php echo esc_attr($classes); ?> min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
+        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale carte-vie-locale-reveal group relative z-10 flex <?php echo esc_attr($classes); ?> min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
             <div class="flex flex-1 flex-col gap-3 p-6">
                 <?php if ($date) : ?>
                     <p class="text-sm text-black/70"><?php echo esc_html($date); ?></p>
@@ -759,14 +759,14 @@
 
             <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
 
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-65 -right-77 z-0 hidden w-130 -scale-x-100 md:block">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -top-65 -right-77 z-0 hidden w-130 -scale-x-100 md:block">
 
                 <!-- colonne gauche -->
                 <div class="flex flex-col gap-12">
 
                     <!-- anniversaires -->
-                    <div class="relative z-10 -rotate-3 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-25 -right-20 z-20 hidden w-70 md:block">
+                    <div class="carte-vie-locale-reveal relative z-10 -rotate-3 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none meteo-sun-spin absolute -top-30 -right-40 z-20 hidden w-90 md:block">
                         <h3 class="font-title text-5xl md:text-6xl font-black uppercase leading-none text-purple">Anniversaires</h3>
                         <p class="mt-3 text-2xl leading-tight text-black/80">Bonne fête à nos auditeurs et auditrices de La Matanie !</p>
                         <ul class="mt-6 flex flex-col gap-2">
@@ -777,7 +777,7 @@
                                 $ville = function_exists('get_field') ? get_field('vitrine_sous_titre', $fete->ID) : '';
                             ?>
                                 <li class="flex items-baseline gap-3">
-                                    <a href="<?php echo esc_url(get_permalink($fete)); ?>" class="font-title text-2xl font-black uppercase text-black no-underline hover:text-purple"><?php echo esc_html(get_the_title($fete)); ?></a>
+                                    <a href="<?php echo esc_url(get_permalink($fete)); ?>" class="font-title text-2xl font-black uppercase text-black no-underline hover:text-purple transition-colors ease-in"><?php echo esc_html(get_the_title($fete)); ?></a>
                                     <?php if ($ville) : ?>
                                         <span class="text-sm font-semibold text-orange"><?php echo esc_html($ville); ?></span>
                                     <?php endif; ?>
@@ -787,12 +787,12 @@
                     </div>
 
                     <div class="relative">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bags 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute top-1/2 -left-65 z-20 hidden w-75 -translate-y-90 md:block">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bags 1.png'); ?>" alt="" aria-hidden="true" class="deco-saut deco-saut--transform absolute top-1/2 -left-65 z-20 hidden w-75 -translate-y-90 md:block">
                         <?php $carte_vie_locale('commerces', '-rotate-3 md:translate-x-10'); ?>
                     </div>
                     <div class="relative">
                         <?php $carte_vie_locale('avis-deces', '-rotate-3 md:-translate-x-6'); ?>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/flowers 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-40 -right-28 z-20 hidden w-74 md:block">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/flowers 1.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -bottom-40 -right-28 z-20 hidden w-74 md:block">
                     </div>
                 </div>
 

@@ -19,6 +19,8 @@ const revealTargets = document.querySelectorAll([
   '.annonceurs-page .annonceurs-plan-table',
   '.annonceurs-page .annonceurs-contact',
   '.soutenir-page .soutenir-reveal',
+  '#home-vie-locale h2',
+  '#home-vie-locale .carte-vie-locale-reveal',
 ].join(', '));
 
 if (!('IntersectionObserver' in window)) {
@@ -33,7 +35,14 @@ if (!('IntersectionObserver' in window)) {
     threshold: 0.05,
   });
 
-  revealTargets.forEach((target, index) => {
+  // le délai repart à 0 dans chaque section, pour que les cartes apparaissent une après l'autre
+  const indexParSection = new Map();
+
+  revealTargets.forEach((target) => {
+    const section = target.closest('section') || document.body;
+    const index = indexParSection.get(section) || 0;
+    indexParSection.set(section, index + 1);
+
     target.classList.add('apparition-defilement');
     target.style.setProperty('--delai-defilement', `${Math.min(index % 5 * 90, 360)}ms`);
     revealObserver.observe(target);

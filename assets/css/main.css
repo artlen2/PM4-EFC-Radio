@@ -579,7 +579,7 @@ Version: 1.0
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-color: rgba(255, 252, 244, 0.822);
+  background-color: rgba(255, 252, 244, 0.308);
   -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   pointer-events: none;
@@ -3663,6 +3663,27 @@ body.admin-bar #site-header {
     scale 420ms ease-in-out;
 }
 
+/* cartes Vie locale : elles ont des translate-x Tailwind, donc on les fait monter avec top
+   (elles sont en relative) et on garde les transitions de btn-press */
+.carte-vie-locale-reveal.apparition-defilement {
+  top: 1.5rem;
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+  transition:
+    opacity 650ms ease,
+    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 300ms,
+    color 300ms;
+}
+
+.carte-vie-locale-reveal.apparition-defilement.est-visible {
+  top: 0;
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms, 0ms;
+}
+
 .titre-section-accueil.apparition-defilement.est-visible {
   transition-delay:
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
@@ -3788,6 +3809,38 @@ body.admin-bar #site-header {
   100% {
     opacity: 0;
     transform: translate3d(0.8rem, -2.4rem, 0) rotate(12deg) scale(1.1);
+  }
+}
+
+/* Saut au survol des images décoratives (même effet que la mascotte cassette de la météo) */
+img.deco-saut {
+  pointer-events: auto;
+  transition: filter 220ms ease;
+}
+
+img.deco-saut:hover {
+  filter: drop-shadow(0 8px 8px rgba(84, 13, 110, 0.16));
+  animation: mascotte-meteo-hop 900ms cubic-bezier(0.2, 0.8, 0.25, 1) infinite;
+}
+
+/* images qui ont déjà un translate Tailwind : le saut passe par transform pour ne pas l'écraser */
+img.deco-saut--transform:hover {
+  animation-name: deco-saut-transform;
+}
+
+@keyframes deco-saut-transform {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-1rem);
+  }
+  68% {
+    transform: translateY(0.15rem);
+  }
+  84% {
+    transform: translateY(-0.3rem);
   }
 }
 
