@@ -12,7 +12,7 @@ $blog_url = $blog_page_id
     : home_url('/');
 ?>
 
-<!-- Wave transition: yellow header -> beige main -->
+
 <svg
     class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 bg-[#a768f4] text-[#fdbe00] md:h-24"
     viewBox="0 0 1440 100"
@@ -47,7 +47,7 @@ $blog_url = $blog_page_id
     </div>
     <div class="news-single__content-wrap mx-auto max-w-6xl px-4 sm:px-6">
 
-        <!-- Back to the news listing -->
+       
         <nav class="news-return" aria-label="Retour aux actualités">
             <a
                 href="<?php echo esc_url($blog_url); ?>"
@@ -139,7 +139,7 @@ $blog_url = $blog_page_id
                     </div>
                 </div>
 
-                <!-- Full article -->
+               
                 <div class="news-story__body">
                     <div class="news-story__tools">
                         <button
@@ -164,7 +164,7 @@ $blog_url = $blog_page_id
 
             </article>
 
-            <!-- Previous / next article -->
+        
             <?php
             $older_post = get_previous_post();
             $newer_post = get_next_post();
@@ -217,7 +217,7 @@ $blog_url = $blog_page_id
     </div>
 </main>
 
-<!-- Wave transition: beige main -> footer -->
+
 <svg
     class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-violet md:h-24"
     viewBox="0 0 1440 100"

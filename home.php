@@ -10,7 +10,7 @@
 
 get_header();
 
-// Filters: category slug => label shown on the button
+
 $filters = [
     'communaute' => 'Communauté',
     'culturel'   => 'Culturel',
@@ -18,28 +18,26 @@ $filters = [
     'sport'      => 'Sport',
 ];
 
-// URL of this page (the filter links point back to it)
+
 $blog_page_id = (int) get_option('page_for_posts');
 $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : home_url('/');
 
-// Current filter, from the URL: /actualites/?categorie=sport (empty = "Tous")
+
 $current = isset($_GET['categorie']) ? sanitize_key(wp_unslash($_GET['categorie'])) : '';
 if (!isset($filters[$current])) {
     $current = '';
 }
 
-// Current page number (for the pagination)
+
 $paged = max(1, (int) get_query_var('paged'));
 
-// Use WordPress's main query, configured in functions.php.
+
 global $wp_query;
 $news = $wp_query;
 ?>
 
 <?php
-/* ============================================================
- *  PAGE MARKUP - the look of the page starts here
- * ============================================================ */
+
 ?>
 
 <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-beige" viewBox="0 0 1440 100"
@@ -51,7 +49,10 @@ $news = $wp_query;
 <main class="overflow-x-clip bg-orange py-12 font-sans text-black">
     <div class="container mx-auto px-4">
 
-        <!-- Filters: "Tous" + one button per category. aria-current marks the active one -->
+ <h1 id="titre-section-accueil" class="about-mission__title font-title font-black class="mb-8 text-left text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl m-15 text-black">
+            Venez voir les dernières actualités ici !  </h1>
+
+      
         <nav class="mb-12 flex flex-wrap gap-3 px-6" aria-label="Filtrer les nouvelles">
             <a href="<?php echo esc_url($blog_url); ?>"
                 <?php echo $current === '' ? 'aria-current="page"' : ''; ?>
@@ -74,12 +75,12 @@ $news = $wp_query;
 
         <?php if ($news->have_posts()) : ?>
 
-            <!-- Grid of news cards -->
+          
             <div class="grid grid-cols-1 gap-10 px-6 lg:grid-cols-2">
                 <?php while ($news->have_posts()) : $news->the_post(); ?>
 
                     <article class="news-card group relative grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-[2.5rem] border-[3px] border-purple bg-white <?php echo has_post_thumbnail() ? 'sm:grid-cols-2' : ''; ?>">
-                        <!-- Text -->
+                        
                         <div class="flex min-w-0 flex-col p-6 sm:p-7 xl:p-8">
                             <?php $card_categories = get_the_category(); ?>
 
