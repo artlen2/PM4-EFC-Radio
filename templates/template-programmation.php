@@ -40,15 +40,15 @@ $project_copy = [
 ];
 ?>
 
-<!-- la vague reste en haut avant le titre -->
-<svg class="hero-wave programme-hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-black text-yellow md:h-24"
+<!-- la vague reste en haut  -->
+<svg class="hero-wave programme-hero-wave pointer-events-none relative z-20 -mt-1 -mb-16 block h-16 w-full bg-transparent text-yellow md:-mb-24 md:h-24"
     viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
-        d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
+        d="M0 0 H1440 V60 Q1380 100 1320 60 T1200 60 T1080 60 T960 60 T840 60 T720 60 T600 60 T480 60 T360 60 T240 60 T120 60 T0 60 Z" />
 </svg>
 
 <main class="programme-page overflow-x-clip bg-beige text-black">
-    <section class="programme-hero relative bg-black px-4 pt-10 pb-8 text-white sm:px-6 md:pt-14 md:pb-10 lg:px-8">
+    <section class="programme-hero relative bg-black px-4 pt-20 pb-20 text-white sm:px-6 md:pt-28 md:pb-28 lg:px-8">
         <div class="programme-hero__glows" aria-hidden="true">
             <span class="programme-hero__glow programme-hero__glow--violet"></span>
             <span class="programme-hero__glow programme-hero__glow--orange"></span>
@@ -63,26 +63,23 @@ $project_copy = [
             <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
         </button>
         <div class="programme-hero__content mx-auto max-w-6xl">
-            <!-- en gros str_split transforme programmation en tableau de lettres >https://www.php.net/manual/fr/function.str-split.php -->
-            <!-- foreach prend les lettres une par une et le php met la lettre actuelle dans $letter >https://www.php.net/manual/fr/control-structures.foreach.php -->
-            <!-- esc_attr et esc_html securisent la lettre et les spans activent les animations >https://developer.wordpress.org/apis/security/escaping/ -->
-            <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(2.7rem,7vw,5rem)] font-black uppercase leading-none text-violet">
+            <h1 class="programme-heading font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
                 Programmation
             </h1>
-            <p class="mt-4 max-w-2xl text-base font-bold text-white/75 sm:text-lg">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam vestibulum nisl sit amet elit scelerisque, et ornare erat mattis. Proin tempor tortor eget luctus ullamcorper.
+            <p class="mt-4 max-w-2xl pr-18 text-base font-semibold leading-relaxed text-white/80 sm:text-lg md:pr-0">
+                Découvrez nos émissions locales, nos chroniques culturelles et les rendez-vous musicaux qui font vibrer La Matanie tout au long de la semaine.
             </p>
         </div>
     </section>
 
-    <svg class="-mb-px block h-12 w-full bg-beige text-black md:h-16" viewBox="0 0 1440 100"
+    <svg class="pointer-events-none relative z-20 -mt-12 -mb-px block h-12 w-full bg-transparent text-beige md:-mt-16 md:h-16" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
-            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V0 H0 Z" />
+            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
     </svg>
 
     <section class="relative z-10 px-4 pt-8 pb-20 sm:px-6 md:pt-10 md:pb-28 lg:px-8" aria-label="Grille de programmation">
-        <div class="programme-floating-art absolute inset-0 z-0" aria-hidden="true">
+        <div class="programme-floating-art pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt=""
                 class="soutenir-attraper soutenir-draggable donation-float pointer-events-auto absolute left-[1%] top-12 z-0 w-40 sm:w-56 md:w-64">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt=""
@@ -180,10 +177,10 @@ $project_copy = [
         </div>
     </section>
 
-    <svg class="-mb-px block h-12 w-full bg-violet text-beige md:h-16" viewBox="0 0 1440 100"
+    <svg class="pointer-events-none relative z-20 -mt-12 -mb-px block h-12 w-full bg-transparent text-violet md:-mt-16 md:h-16" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
-            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V0 H0 Z" />
+            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
     </svg>
 
     <?php
@@ -194,7 +191,7 @@ $project_copy = [
     ?>
 
     <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
-        <div class="programme-project-art pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <div class="programme-project-art pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone.png')); ?>" alt="" data-programme-megaphone
                 class="programme-project-megaphone">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt=""
@@ -207,7 +204,7 @@ $project_copy = [
                 class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed pointer-events-auto absolute left-[38%] bottom-[12%] z-0 w-28 sm:w-36 md:w-40">
         </div>
 
-        <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
+        <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] lg:gap-16">
             <div class="relative z-10">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
                     Dépose un projet d'émission
@@ -244,11 +241,12 @@ $project_copy = [
         </div>
     </section>
 
-    <svg class="block h-12 w-full bg-violet text-beige md:h-16" viewBox="0 0 1440 100"
-        preserveAspectRatio="none" aria-hidden="true">
-        <path fill="currentColor"
-            d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
-    </svg>
 </main>
+
+<svg class="hero-wave -mt-1 -mb-px block h-12 w-full rotate-180 bg-transparent text-violet md:h-16" viewBox="0 20 1440 80"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <?php get_footer(); ?>
