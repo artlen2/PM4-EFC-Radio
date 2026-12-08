@@ -579,7 +579,7 @@ Version: 1.0
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-color: rgb(167 104 244 / 46%);
+  background-color: rgba(167, 104, 244, 0.336);
   -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   pointer-events: none;
@@ -3902,6 +3902,8 @@ body.admin-bar #site-header {
 .about-partners {
   position: relative;
   isolation: isolate;
+  width: min(100%, 68rem);
+  margin-inline: auto;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border: 3px solid var(--color-black);
   border-radius: 1.25rem;
@@ -3914,6 +3916,12 @@ body.admin-bar #site-header {
   color: var(--color-white);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
+  text-align: center;
+}
+
+.about-partners__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 21rem));
+  justify-content: center;
 }
 
 .about-partner-card {
