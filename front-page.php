@@ -751,11 +751,11 @@
     ?>
     <section id="home-vie-locale" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-yellow pb-12! md:pb-24!">
 
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur3.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-50 translate-x-100 z-0 hidden w-350 max-w-none md:block">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur4.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-35 translate-x-100 z-0 hidden w-350 max-w-none md:block opacity-85">
 
         <div class="relative px-4 py-12">
 
-            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-24">
+            <h2 class="titre-section-accueil text-white text-6xl leading-14 uppercase -rotate-3 mb-12">
                 <span class="inline-flex items-center gap-3">
                     <!-- lignes gauche -->
                     <svg class="w-16 shrink-0 -translate-y-5 text-violet" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
@@ -771,14 +771,14 @@
 
             <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
 
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -top-65 -right-77 z-0 hidden w-130 -scale-x-100 md:block">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -top-78 -right-75 z-0 hidden w-130 -scale-x-100 md:block">
 
                 <!-- colonne gauche -->
                 <div class="flex flex-col gap-12">
 
                     <!-- anniversaires -->
                     <div class="carte-vie-locale-reveal relative z-10 -rotate-3 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none meteo-sun-spin absolute -top-30 -right-40 z-20 hidden w-90 md:block">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none meteo-sun-spin absolute -top-40 -right-40 z-20 hidden w-90 md:block">
                         <h3 class="font-title text-5xl md:text-6xl font-black uppercase leading-none text-purple">Anniversaires</h3>
                         <p class="mt-3 text-2xl leading-tight text-black/80">Bonne fête à nos auditeurs et auditrices de La Matanie !</p>
                         <ul class="mt-6 flex flex-col gap-2">
