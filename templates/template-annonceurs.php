@@ -64,11 +64,7 @@ get_header(); ?>
 
 
 
-            <!-- asset décoratif pointillée -->
-            <svg class="max-md:hidden pointer-events-none absolute inset-0 top-450 z-0  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
-                    fill="none" stroke="#e0cafe" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 18" />
-            </svg>
+
 
 
             <div class="relative z-10 container mx-auto max-w-6xl">
@@ -98,7 +94,7 @@ get_header(); ?>
                 ?>
 
                 <div class="annonceurs-plan-table overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out">
-                    <!-- En-tête vague orange/jaune/lilas -->
+                    <!-- En-tête vague -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
                             <path fill="currentColor" d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V100 H0 Z" />
@@ -156,7 +152,7 @@ get_header(); ?>
 
 
         <!-- nous joindre -->
-        <section class="bg-beige px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
+        <section class="bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
 
 
             <article class="annonceurs-contact container mx-auto mx-32 max-md:mx-0 max-md:scale-100 relative flex flex-col scale-110 md:flex-row md:items-center  gap-4 md:gap-24">
