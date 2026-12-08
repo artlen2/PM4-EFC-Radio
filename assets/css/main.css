@@ -4025,6 +4025,8 @@ body.admin-bar #site-header {
   pointer-events: none;
 }
 
+/* les vecteurs etoiles danns la partie a propos en bas */
+
 .about-section-art__star {
   width: clamp(2.5rem, 5vw, 4rem);
 }
@@ -4061,8 +4063,8 @@ body.admin-bar #site-header {
 }
 
 .about-section-art__star--contact-two {
-  bottom: -1.75rem;
-  left: 8%;
+  bottom: -0.75rem;
+  left: 12%;
   width: clamp(3rem, 6vw, 4.5rem);
   rotate: -12deg;
   animation-delay: -1.7s;
@@ -4073,8 +4075,8 @@ body.admin-bar #site-header {
 }
 
 .about-section-art__dot--contact {
-  top: 50%;
-  right: -1rem;
+  top: 80%;
+  right: -4rem;
   animation-delay: -2.6s;
 }
 
