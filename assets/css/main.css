@@ -4188,7 +4188,7 @@ body.admin-bar #site-header {
   padding: 0.25rem 0.4rem;
   border-radius: 6px;
   background: #fff;
-  color: #0f0e0f;
+  color: var(--color-violet);
   content: attr(data-color);
   font-size: 0.75rem;
   line-height: 1rem;
@@ -4227,9 +4227,6 @@ body.admin-bar #site-header {
     transform: scale(1.12);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-   .identite-palette-item {
-      transition: none;
-    }
-}
+ 
+
                              

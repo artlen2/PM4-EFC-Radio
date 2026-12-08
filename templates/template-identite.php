@@ -48,7 +48,7 @@ get_header(); ?>
                     <?php endif; ?>
 
                     <!-- card logos -->
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-white border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
 
                         <?php if ($image_logo) : ?>
                             <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="w-48 h-auto hover:scale-105 transition-transform duration-300">
@@ -60,7 +60,7 @@ get_header(); ?>
                     </article>
 
 
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow -rotate-2 p-6 rounded-[30px] shadow-md">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-white border-4 border-b-12 border-yellow -rotate-2 p-6 rounded-[30px] shadow-md">
 
                         <?php if ($image_asset) : ?>
                             <img src="<?php echo esc_url($image_asset); ?>" alt="Asset graphique" class="w-48 h-auto hover:scale-105 transition-transform duration-300">
@@ -74,10 +74,10 @@ get_header(); ?>
                     <!-- palette de couleurs -->
 
 
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-white border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
 
-                        <h3 class="text-xl font-bold">Palette de couleurs</h3>
-                        <div class="identite-palette-items" aria-label="Couleurs de la charte">
+
+                        <div class="identite-palette-items scale-150 m-20" aria-label="Couleurs de la charte">
                             <button type="button" class="identite-palette-item" style="--color: #0f0e0f" data-color="#0f0e0f" data-name="Noir" aria-label="Copier le noir, #0f0e0f"></button>
                             <button type="button" class="identite-palette-item" style="--color: #540d6e" data-color="#540d6e" data-name="Violet foncé" aria-label="Copier le violet foncé, #540d6e"></button>
                             <button type="button" class="identite-palette-item" style="--color: #a768f4" data-color="#a768f4" data-name="Violet" aria-label="Copier le violet, #a768f4"></button>
