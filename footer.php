@@ -60,7 +60,10 @@
       <p class="text-sm text-black ">
         <?php bloginfo('name'); ?>, tous droits réservés &copy; <?php echo esc_html(date('Y')); ?>
       </p>
-      <a href="https://projet4.timmatane.ca/2026/efc/eq1/confidentialite/" class="text-sm text-black ">
+      <a href="https://cgmatane.sharepoint.com/:w:/r/sites/Section_A26-58251KMT-00101/_layouts/15/doc2.aspx?action=edit&sourcedoc=%7B25ff459e-594b-4e71-a973-08a530cfff15%7D&wdExp=TEAMS-TREATMENT&web=1" class="text-sm text-black hover:text-orange ease-in-out duration-200">
+        politique de rotation musicale
+      </a>
+      <a href="https://cgmatane.sharepoint.com/sites/Section_A26-58251KMT-00101/Supports%20de%20cours/_EFC/Documents%20du%20client/Re%CC%80glements%20ge%CC%81ne%CC%81raux%20-%20adopte%CC%81s%2020251119.pdf?CT=1796745477327&OR=ItemsView&wdOrigin=TEAMSFILE.FILEBROWSER.DOCUMENTLIBRARY" class="text-sm text-black hover:text-orange ease-in-out duration-200">
         politique de confidentialité
       </a>
     </div>

@@ -178,6 +178,8 @@ get_header(); ?>
                             alt="texture de point overlay"
                             class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 max-md:top-70  absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
 
+
+
                     </div>
 
                     <div class="ml-50 max-md:ml-0 relative z-10">
@@ -186,6 +188,7 @@ get_header(); ?>
                         mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         -webkit-mask-position: center; mask-position: center;
                         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;">
+
 
 
 
