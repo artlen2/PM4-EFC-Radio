@@ -2,18 +2,7 @@
 /* Template Name: Identité Visuelle */
 
 
-get_header(); ?>
-
-<svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] z-20 md:h-24 bg-orange" viewBox="0 0 1440 100"
-    preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor"
-        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-</svg>
-
-<main class=" w-full overflow-hidden ">
-    <?php
-
-    // url du fichier
+if (!function_exists('identite_visuelle_url')) {
     function identite_visuelle_url($champ)
     {
         if (is_array($champ)) {
@@ -24,29 +13,66 @@ get_header(); ?>
         }
         return $champ ?: '';
     }
+}
 
-    while (have_posts()) : the_post();
-
-
-
-
-        
-    ?>
-
-    <h2>Identité Visuelle</h2>
+get_header(); ?>
 
 
+<?php while (have_posts()) : the_post();
 
 
-        
+    $titre      = get_field('titre');
+    $description = get_field('description');
+    $logos       = identite_visuelle_url(get_field('logos'));
+    $image_logo  = identite_visuelle_url(get_field('image_logo'));
+    $assets_graphiques = identite_visuelle_url(get_field('assets_graphiques'));
+?>
+
+    <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] z-20 md:h-24 bg-violet" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
+
+    <main class="w-full overflow-hidden ">
+
+        <section class="  bg-violet text-beige py-8 px-4 md:py-16 md:px-8">
+
+            <h2 class=" titre-section-accueil titre-section-accueil--meteo  uppercase  cursor-pointer container mx-auto px-4 md:px-8 text-7xl  "><?php the_title(); ?></h2>
+
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center justify-center">
+                    <?php if ($description) : ?>
+                        <p class="text-lg w-150  "><?php echo esc_html($description); ?></p>
+                    <?php endif; ?>
 
 
-</main>
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
 
-<svg class="hero-wave -mt-px -mb-px block h-12 w-full rotate-180 text-beige md:h-16" viewBox="0 20 1440 80"
-    preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor"
-        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-</svg>
+                        <?php if ($image_logo) : ?>
+                            <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="w-48 h-auto">
+                        <?php endif; ?>
 
-<?php get_footer();?>
+                        <?php if ($logos) : ?>
+                            <a href="<?php echo esc_url($logos); ?>" download class="inline-block bg-orange text-beige font-bold btn-press no-underline hover:bg-violet hover:text-beige py-2 px-4 rounded-[20px] transition duration-300">Télécharger les logos</a>
+                        <?php endif; ?>
+                    </article>
+                </div>
+            </div>
+
+            <?php if ($assets_graphiques) : ?>
+                <a href="<?php echo esc_url($assets_graphiques); ?>" download class="inline-block bg-orange text-beige font-bold btn-press no-underline hover:bg-violet hover:text-beige py-2 px-4 rounded-[20px] transition duration-300">Télécharger les assets graphiques</a>
+            <?php endif; ?>
+
+        <?php endwhile; ?>
+
+        </section>
+    </main>
+
+    <svg class="hero-wave -mt-px -mb-px block h-12 w-full rotate-180 text-violet md:h-16" viewBox="0 20 1440 80"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
+
+    <?php get_footer(); ?>
