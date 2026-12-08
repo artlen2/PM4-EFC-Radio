@@ -40,14 +40,15 @@ $project_copy = [
 ];
 ?>
 
-<!-- la vague reste en haut  -->
-<svg class="hero-wave programme-hero-wave pointer-events-none relative z-20 -mt-1 -mb-16 block h-16 w-full bg-transparent text-yellow md:-mb-24 md:h-24"
-    viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor"
-        d="M0 0 H1440 V60 Q1380 100 1320 60 T1200 60 T1080 60 T960 60 T840 60 T720 60 T600 60 T480 60 T360 60 T240 60 T120 60 T0 60 Z" />
-</svg>
 
 <main class="programme-page overflow-x-clip bg-beige text-black">
+    <!-- la vague reste en haut  -->
+    <svg class="hero-wave programme-hero-wave pointer-events-none relative z-20 -mt-1 -mb-16 block h-16 w-full bg-transparent text-yellow md:-mb-24 md:h-24"
+        viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 0 H1440 V60 Q1380 100 1320 60 T1200 60 T1080 60 T960 60 T840 60 T720 60 T600 60 T480 60 T360 60 T240 60 T120 60 T0 60 Z" />
+    </svg>
+
     <section class="programme-hero relative bg-black px-4 pt-20 pb-20 text-white sm:px-6 md:pt-28 md:pb-28 lg:px-8">
         <div class="programme-hero__glows" aria-hidden="true">
             <span class="programme-hero__glow programme-hero__glow--violet"></span>
