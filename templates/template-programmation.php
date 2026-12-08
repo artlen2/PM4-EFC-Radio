@@ -210,10 +210,10 @@ $project_copy = [
         <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(24rem,1.1fr)] md:gap-16">
             <div class="relative z-10">
                 <h2 id="depot-projet-title" class="font-title text-4xl font-black uppercase text-yellow sm:text-5xl md:text-6xl">
-                    Dépose un projet d’émission
+                    Dépose un projet d'émission
                 </h2>
                 <p class="mt-4 max-w-lg text-base font-semibold leading-relaxed text-white/90 sm:text-lg">
-                    Une idée d’émission, une chronique ou un événement à faire connaître? La radio, c’est aussi la tienne!
+                    Une idée d'émission, une chronique ou un événement à faire connaître? La radio, c'est aussi la tienne!
                 </p>
             </div>
 
