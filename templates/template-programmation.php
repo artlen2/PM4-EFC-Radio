@@ -49,7 +49,7 @@ $project_copy = [
             d="M0 0 H1440 V60 Q1380 100 1320 60 T1200 60 T1080 60 T960 60 T840 60 T720 60 T600 60 T480 60 T360 60 T240 60 T120 60 T0 60 Z" />
     </svg>
 
-    <section class="programme-hero relative bg-black px-4 pt-20 pb-20 text-white sm:px-6 md:pt-28 md:pb-28 lg:px-8">
+    <section class="programme-hero relative bg-black px-4 pt-24 pb-24 text-white sm:px-6 md:pt-36 md:pb-32 lg:px-8">
         <div class="programme-hero__glows" aria-hidden="true">
             <span class="programme-hero__glow programme-hero__glow--violet"></span>
             <span class="programme-hero__glow programme-hero__glow--orange"></span>
@@ -67,7 +67,7 @@ $project_copy = [
             <h1 class="programme-heading font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
                 Programmation
             </h1>
-            <p class="mt-4 max-w-2xl pr-18 text-base font-semibold leading-relaxed text-white/80 sm:text-lg md:pr-0">
+            <p class="mt-4 max-w-2xl pr-18 text-base font-semibold leading-relaxed text-white/80 sm:text-lg md:pr-0 pb-5">
                 Découvrez nos émissions locales, nos chroniques culturelles et les rendez-vous musicaux qui font vibrer La Matanie tout au long de la semaine.
             </p>
         </div>

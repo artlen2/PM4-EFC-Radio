@@ -782,7 +782,7 @@ main.programme-single {
 }
 
 .programme-hero {
-  min-height: 13.5rem;
+  min-height: 24rem;
   padding-bottom: 2rem;
 }
 
@@ -790,11 +790,11 @@ main.programme-single {
   position: absolute;
   z-index: 2;
   display: block;
-  top: calc(50% + 2.25rem);
+  top: 52%;
   bottom: auto;
-  left: max(1rem, calc((100vw - 72rem) / 2 - 13rem));
+  left: max(1rem, calc((100vw - 72rem) / 2 - 12rem));
   right: auto;
-  width: clamp(10.5rem, 18vw, 15.5rem);
+  width: clamp(10rem, 16vw, 14rem);
   overflow: visible;
   cursor: pointer;
   touch-action: manipulation;
@@ -909,21 +909,24 @@ main.programme-single {
 }
 
 .programme-hero__glows,
-.programme-hero__glow {
+.programme-hero__glow,
+.programme-hero::after {
   content: "";
   position: absolute;
   z-index: 0;
   pointer-events: none;
 }
 
-.hero-wave:has(+ main.programme-page),
-.hero-wave.programme-hero-wave:has(+ main.programme-page) {
-  background-color: transparent;
-}
-
 .programme-hero__glows {
   inset: -5rem 0;
   overflow: visible;
+}
+
+.programme-hero::after {
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
 
 .programme-hero__glow {
@@ -1004,8 +1007,12 @@ main.programme-single {
   -webkit-text-fill-color: transparent;
 }
 
+.hero-wave:has(+ main.programme-page) {
+  background-color: var(--color-black);
+}
+
 .hero-wave.programme-hero-wave:has(+ main.programme-page) {
-  background-color: transparent;
+  background-color: var(--color-black);
 }
 
 .programme-titre-lettre.is-bouncing {
@@ -1380,9 +1387,7 @@ main.programme-single {
 
 @media (max-width: 767px) {
   .programme-hero {
-    min-height: 0;
-    padding-top: 5rem;
-    padding-bottom: 4.5rem;
+    min-height: 14rem;
   }
   .programme-hero__mascot {
     top: auto;
@@ -3682,7 +3687,8 @@ body.admin-bar #site-header {
   top: 0;
   translate: var(--tw-translate-x) var(--tw-translate-y);
   transition-delay:
-    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms, 0ms;
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms,
+    0ms;
 }
 
 .titre-section-accueil.apparition-defilement.est-visible {
@@ -3978,7 +3984,6 @@ img.deco-saut--transform:hover {
   }
 }
 
-
 /* a propos page */
 
 .about-partners {
@@ -3999,7 +4004,6 @@ img.deco-saut--transform:hover {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
   text-align: center;
-
 }
 
 .about-partners__grid {
@@ -4104,7 +4108,7 @@ img.deco-saut--transform:hover {
   box-sizing: border-box;
   width: min(calc(100% - 1rem), 46rem);
   margin-inline: auto;
-  border-radius: 1.50rem;
+  border-radius: 1.5rem;
   background: rgb(253 190 0 / 90%);
   box-shadow: 0.45rem 0.45rem 0 var(--color-black);
   transition:
