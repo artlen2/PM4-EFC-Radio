@@ -41,6 +41,31 @@ get_header(); ?>
 
             <h2 class=" titre-section-accueil titre-section-accueil--meteo  uppercase  cursor-pointer container mx-auto px-4 md:px-8 text-7xl  "><?php the_title(); ?></h2>
 
+            <!-- asset décoratif etoile jaune -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star5.png"
+                alt="étoile blanche décorative"
+                class="max-md:hidden w-30 absolute top-300 right-20 -rotate-15 donation-float ">
+
+            <!-- asset décoratif ellipse purple -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Ellipse9.png"
+                alt="Ellipse mauve décorative"
+                class="max-md:hidden w-30 absolute top-350 left-150 -rotate-15 donation-float ">
+
+            <!-- asset décoratif étoile orange -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star2.png"
+                alt="Étoile orange décorative"
+                class="max-md:hidden w-20 absolute top-260 left-50 -rotate-15 donation-float ">
+
+            <!-- asset décoratif point blanc -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
+                alt="points blancs décorative"
+                class="max-md:hidden w-100 absolute top-380 right-30 -rotate-15 donation-float  ">
+
+            <!-- asset décoratif étoile orange -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/discoball1.png"
+                alt="Étoile orange décorative"
+                class="max-md:hidden w-100 absolute top-380 right-30 -rotate-15   ">
+
             <div class="container mx-auto px-4 md:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center justify-center">
                     <?php if ($description) : ?>
