@@ -39,7 +39,7 @@ get_header(); ?>
 
 
         <!-- Plan de visibilité 2026 -->
-        <section id="plan-visibilite" class=" bg-orange px-4 pt-12 pb-6 md:px-8 md:pt-16">
+        <section id="plan-visibilite" class=" bg-orange px-4 pt-12 pb-12 md:px-8 md:pt-16">
             <!-- asset décoratif -->
             <svg class="max-md:hidden pointer-events-none absolute inset-0 top-240 z-[0]  size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
@@ -153,6 +153,11 @@ get_header(); ?>
 
         <!-- nous joindre -->
         <section class="bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
+
+            <!-- asset décoratif soleil  -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/soleil.png"
+                alt="Étoile orange décorative"
+                class="max-2xl:hidden w-70 absolute top-560 right-90 z-20 meteo-sun-spin">
 
 
             <article class="annonceurs-contact container mx-auto mx-32 max-md:mx-0 max-md:scale-100 relative flex flex-col scale-110 md:flex-row md:items-center  gap-4 md:gap-24">
