@@ -5,7 +5,7 @@ Template Name: À propos
 
 get_header();
 
-/* QUERIES */
+
 $query_args = [
     'post_status' => 'publish',
     'posts_per_page' => -1,
@@ -16,8 +16,7 @@ $all_animators = get_posts($query_args + ['post_type' => 'animateur']);
 $all_team_members = get_posts($query_args + ['post_type' => 'equipe']);
 $all_partners = get_posts($query_args + ['post_type' => 'partenaire']);
 
-/* HELPERS */
-// Turns an SCF image field (array, id or url) into ['url' => ..., 'alt' => ...]
+
 if (!function_exists('radio_image')) {
     function radio_image($field, $fallback_alt = '')
     {
@@ -40,8 +39,7 @@ if (!function_exists('radio_image')) {
     }
 }
 
-// Find a file in the theme, ignoring upper/lower case in the file name
-// (Linux servers are case-sensitive: "Old-Cam.png" is not "old-cam.png")
+
 if (!function_exists('radio_find_asset')) {
     function radio_find_asset($relative)
     {
@@ -67,7 +65,6 @@ if (!function_exists('radio_find_asset')) {
     }
 }
 
-// CARD: one person in the carousel (only the <li>, the popup is printed separately)
 if (!function_exists('radio_member_card')) {
     function radio_member_card($member)
     {
@@ -75,9 +72,9 @@ if (!function_exists('radio_member_card')) {
         $img = radio_image($member['photo'], $member['name']);
         $radius = $member['shape'] === 'round' ? 'rounded-full' : 'rounded-3xl';
 ?>
-        <!-- Card width comes from .radio-card (main.css) -->
+        
         <li class="radio-card group shrink-0 snap-center scale-90 opacity-50 transition duration-300 data-[active=true]:scale-100 data-[active=true]:opacity-100" data-card>
-            <!-- Name + role. Fixed height so every photo lines up, tall enough for a 2 line name + 2 line role -->
+           
             <div class="radio-card-head flex flex-col justify-end">
                 <h4 class="font-title text-2xl font-black uppercase leading-tight sm:text-3xl wrap-anywhere">
                     <?php echo esc_html($member['name']); ?>
@@ -89,7 +86,7 @@ if (!function_exists('radio_member_card')) {
                 <?php endif; ?>
             </div>
 
-            <!-- Photo (or the first letter of the name if there is no photo) + "Voir plus" button -->
+     
             <div class="relative mt-2">
                 <div class="aspect-square overflow-hidden border-[3px] border-violet bg-white
                             group-data-[active=true]:border-purple <?php echo $radius; ?>">
@@ -106,7 +103,7 @@ if (!function_exists('radio_member_card')) {
                     <?php endif; ?>
                 </div>
 
-                <!-- data-open = id of the popup to open (see the script at the bottom) -->
+               
                 <button type="button"
                     data-open="<?php echo esc_attr($uid); ?>"
                     class="absolute -bottom-2 right-0 translate-x-2 cursor-pointer rounded-lg border-2 border-black
@@ -121,7 +118,6 @@ if (!function_exists('radio_member_card')) {
     }
 }
 
-// POPUP: the "Voir plus" window
 if (!function_exists('radio_member_dialog')) {
     function radio_member_dialog($member)
     {
@@ -154,7 +150,7 @@ if (!function_exists('radio_member_dialog')) {
                         <?php endif; ?>
                     </div>
 
-                    <!-- data-close = closes the popup (see the script at the bottom) -->
+                   
                     <button type="button" data-close
                         class="shrink-0 cursor-pointer rounded-full btn-press bg-white px-3 py-1 font-bold
                                hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
@@ -163,7 +159,7 @@ if (!function_exists('radio_member_dialog')) {
                     </button>
                 </div>
 
-                <!-- Bio / description -->
+                
                 <?php if ($member['text']) : ?>
                     <div class="max-w-prose space-y-3 leading-relaxed wrap-anywhere">
                         <?php echo wp_kses_post(wpautop($member['text'])); ?>
@@ -176,8 +172,6 @@ if (!function_exists('radio_member_dialog')) {
     }
 }
 
-// CAROUSEL: title + icon + arrows + the row of cards + the popups
-// $icon = 'assets/objets/micro.png'
 if (!function_exists('radio_carousel')) {
     function radio_carousel($id, $title, $icon, $members)
     {
@@ -188,7 +182,7 @@ if (!function_exists('radio_carousel')) {
         <section class="about-team-section relative isolate py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
             <div class="about-team-section__vector" aria-hidden="true"></div>
             <span class="about-team-section__bubble about-team-section__bubble--middle" aria-hidden="true"></span>
-            <!-- Carousel header -->
+          
             <div class="container relative z-10 mx-auto mb-8 flex items-center gap-4 px-10">
                 <h2 id="<?php echo esc_attr($id); ?>"
                     class="font-title font-black uppercase text-yellow">
@@ -205,7 +199,7 @@ if (!function_exists('radio_carousel')) {
 
             </div>
 
-            <!-- The row of cards. data-track = infinite loop -->
+         
             <ul id="<?php echo esc_attr($id); ?>-track" data-track
                 class="radio-track relative flex snap-x snap-mandatory overflow-x-auto pb-8 pt-6
                        list-none m-0 scrollbar-none [&::-webkit-scrollbar]:hidden">
@@ -230,7 +224,7 @@ if (!function_exists('radio_carousel')) {
                     <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>>→</button>
             </div>
 
-            <!-- One popup per person, outside of the <ul> so they are never cloned -->
+            
             <?php foreach ($members as $member) {
                 radio_member_dialog($member);
             } ?>
@@ -239,7 +233,7 @@ if (!function_exists('radio_carousel')) {
     }
 }
 
-/* DATA PREPARATION */
+
 $animators = array_map(function ($p) {
     return [
         'id'    => $p->ID,
@@ -262,7 +256,7 @@ $team = array_map(function ($p) {
     ];
 }, $all_team_members);
 
-// Text fields of this page (edit them in the WordPress admin, on the "À propos" page)
+
 $mission_title = get_field('mission_title');
 $mission_text = get_field('mission_text');
 $politique_title = get_field('politique_title');
@@ -271,14 +265,26 @@ $nous_joindre_title = get_field('nous_joindre_title');
 $nous_joindre_texte = get_field('nous_joindre_texte');
 $nos_frequences_title = get_field('nos_frequences_title');
 $nos_frequences_texte = get_field('nos_frequences_texte');
+$about_section_art = [
+    'partners' => [
+        ['asset' => 'Star3.png', 'class' => 'about-section-art__star about-section-art__star--partners-one'],
+        ['asset' => 'Star2.png', 'class' => 'about-section-art__star about-section-art__star--partners-two'],
+        ['asset' => 'vecteur2.png', 'class' => 'about-section-art__wave about-section-art__wave--partners'],
+    ],
+    'contact' => [
+        ['asset' => 'Star5.png', 'class' => 'about-section-art__star about-section-art__star--contact-one'],
+        ['asset' => 'Star2.png', 'class' => 'about-section-art__star about-section-art__star--contact-two'],
+        ['asset' => 'Ellipse9.png', 'class' => 'about-section-art__dot about-section-art__dot--contact'],
+    ],
+];
 ?>
 
 
 <?php
-/* PAGE MARKUP - the look of the page starts here */
+
 ?>
 
-<!-- overflow-x-clip hides the sideways overflow of the carousel copies -->
+
 <main class="overflow-x-clip bg-beige pb-12 font-sans text-black">
     <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-violet" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
@@ -286,7 +292,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <!-- Mission (page title + text). Full-width violet band so it joins the waves above and below -->
+   
     <?php
     $mission_mascot_rel = radio_find_asset('assets/objets/Personnage2.png');
     $mission_megaphone_rel = radio_find_asset('assets/objets/megaphone.png');
@@ -350,67 +356,86 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <!-- Animateurs  -->
+   
     <?php radio_carousel('animateurs', 'Animateurs', 'assets/objets/micro.png', $animators); ?>
 
-    <!-- Employés  -->
+    
     <?php radio_carousel('equipe', 'Employés', 'assets/objets/old-cam.png', $team); ?>
 
-    <!-- Everything below is a regular text/logo section inside the page container -->
+    
     <div class="container mx-auto px-4">
 
 
-        <!-- Partenaires (logo grid, each logo links to the partner's site if a link is set) -->
+        
         <?php if (!empty($all_partners)) : ?>
-            <section class="px-6 py-16" aria-labelledby="partenaires-title">
-                <h2 id="partenaires-title"
-                    class="mb-10 font-title font-black uppercase text-yellow">
+            <section class="about-partners my-16" aria-labelledby="partenaires-title">
+                <div class="about-section-art about-section-art--partners" aria-hidden="true">
+                    <?php foreach ($about_section_art['partners'] as $art) :
+                        $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
+                        if (!$art_rel) {
+                            continue;
+                        }
+                    ?>
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
+                            alt="" class="donation-float <?php echo esc_attr($art['class']); ?>">
+                    <?php endforeach; ?>
+                </div>
+                <h2 id="partenaires-title" class="about-partners__title font-title font-black uppercase">
                     Partenaires
                 </h2>
 
-                <ul class="grid list-none grid-cols-2 gap-6 p-0 m-0 sm:grid-cols-3 lg:grid-cols-4">
+                <ul class="about-partners__grid grid list-none grid-cols-1 gap-6 p-0 m-0 sm:grid-cols-2 lg:grid-cols-4">
                     <?php foreach ($all_partners as $partner) :
                         $logo = radio_image(get_field('logo', $partner->ID), get_the_title($partner));
                         $link = get_field('link', $partner->ID);
-                        // No logo = skip this partner
+                       
                         if (!$logo || !$logo['url']) {
                             continue;
                         }
                     ?>
-                        <li>
-                            <!-- With a link: <a>. Without: a plain <div>. Both closed after the <img> -->
-                            <?php if ($link) : ?>
-                                <a href="<?php echo esc_url($link); ?>"
-                                    target="_blank" rel="noopener noreferrer"
-                                    class="flex aspect-3/2 items-center justify-center rounded-2xl border-2 border-purple/20 bg-white p-6
-                                           transition hover:border-purple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
-                                    aria-label="<?php echo esc_attr(sprintf('Visiter le site de %s (nouvel onglet)', get_the_title($partner))); ?>">
-                                <?php else : ?>
-                                    <div class="flex aspect-3/2 items-center justify-center rounded-2xl border-2 border-purple/20 bg-white p-6">
-                                    <?php endif; ?>
-
-                                    <img src="<?php echo esc_url($logo['url']); ?>"
-                                        alt="<?php echo esc_attr($logo['alt']); ?>"
-                                        class="max-h-full max-w-full object-contain"
-                                        loading="lazy">
-
-                                    <?php echo $link ? '</a>' : '</div>'; ?>
+                        <li class="about-partner-card">
+                            <h3 class="about-partner-card__name font-title font-black uppercase">
+                                <?php echo esc_html(get_the_title($partner)); ?>
+                            </h3>
+                            <div class="about-partner-card__body">
+                                <img src="<?php echo esc_url($logo['url']); ?>"
+                                    alt="<?php echo esc_attr($logo['alt']); ?>"
+                                    class="about-partner-card__logo"
+                                    loading="lazy">
+                                <?php if ($link) : ?>
+                                    <a href="<?php echo esc_url($link); ?>"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="about-card-button"
+                                        aria-label="<?php echo esc_attr(sprintf('Visiter le site de %s (nouvel onglet)', get_the_title($partner))); ?>">
+                                        Découvrir
+                                    </a>
+                                <?php endif; ?>
+                            </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
             </section>
         <?php endif; ?>
 
-        <!-- Nous joindre -->
+       
         <?php if ($nous_joindre_title || $nous_joindre_texte) : ?>
-            <section class="px-6 py-10 pb-16" aria-labelledby="contact-title">
-                <?php if ($nous_joindre_title) : ?>
-                    <h2 id="contact-title" class="mb-4 font-title font-black uppercase text-yellow">
-                        <?php echo esc_html($nous_joindre_title); ?>
-                    </h2>
-                <?php endif; ?>
+            <section class="about-contact my-16" aria-labelledby="contact-title">
+                <div class="about-section-art about-section-art--contact" aria-hidden="true">
+                    <?php foreach ($about_section_art['contact'] as $art) :
+                        $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
+                        if (!$art_rel) {
+                            continue;
+                        }
+                    ?>
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
+                            alt="" class="donation-float <?php echo esc_attr($art['class']); ?>">
+                    <?php endforeach; ?>
+                </div>
+                <h2 id="contact-title" class="about-contact__title font-title font-black uppercase">
+                    <?php echo esc_html($nous_joindre_title ?: 'Nous joindre'); ?>
+                </h2>
                 <?php if ($nous_joindre_texte) : ?>
-                    <div class="space-y-3 leading-relaxed">
+                    <div class="about-contact__text leading-relaxed">
                         <?php echo wp_kses_post(wpautop($nous_joindre_texte)); ?>
                     </div>
                 <?php endif; ?>
@@ -422,12 +447,12 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
 
 </main>
 
-<!-- SCRIPT - carousel loop, arrows & popups -->
+
 <script>
     (function() {
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Copy of a card for the loop: hidden from screen readers and skipped by Tab
+        
         function makeClone(card) {
             var clone = card.cloneNode(true);
             clone.setAttribute('aria-hidden', 'true');
@@ -437,7 +462,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             return clone;
         }
 
-        // ---- Infinite carousels: runs once for each row of cards ----
+     
         document.querySelectorAll('[data-track]').forEach(function(track) {
             var originals = Array.prototype.slice.call(track.querySelectorAll('[data-card]'));
             var count = originals.length;
@@ -448,16 +473,16 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             }
 
             var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-            var setWidth = count * (originals[0].offsetWidth + gap); // width of one full set of cards
+            var setWidth = count * (originals[0].offsetWidth + gap); 
 
-            // Move the scroll position without the snapping interfering
+           
             function jump(left) {
                 track.style.scrollSnapType = 'none';
                 track.scrollLeft = left;
                 track.style.scrollSnapType = '';
             }
 
-            // Put identical copies of the set before and after the real cards  
+              
             var perSide = Math.ceil(track.clientWidth / setWidth) + 1;
             var before = document.createDocumentFragment();
             var after = document.createDocumentFragment();
@@ -470,10 +495,10 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             track.insertBefore(before, originals[0]);
             track.appendChild(after);
 
-            // All cards, copies included
+            
             var cards = track.querySelectorAll('[data-card]');
 
-            // The active card is the one closest to the center of the track makes it bigger and fully visible
+           
             function updateActive() {
                 var center = track.scrollLeft + track.clientWidth / 2;
                 var best = null;
@@ -490,7 +515,6 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 });
             }
 
-            // When scrolling stops on a copy, jump to the identical real card
             var touching = false;
             var timer = null;
             var ticking = false;
@@ -506,12 +530,11 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                         target = track.scrollLeft - setWidth;
                     }
                     if (target !== null) {
-                        // The copy and the real card look identical, but the real one was "inactive"
-                        // (faded + small), so the CSS transition made it flash. Swap with transitions off.
+                        
                         track.classList.add('is-jumping');
                         jump(target);
                         updateActive();
-                        void track.offsetWidth; // apply the instant change before re-enabling transitions
+                        void track.offsetWidth; 
                         requestAnimationFrame(function() {
                             track.classList.remove('is-jumping');
                         });
@@ -521,7 +544,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 updateActive();
             }
 
-            // While scrolling - update the active card, and wait until scrolling stops to do the jump
+           
             track.addEventListener('scroll', function() {
                 if (!ticking) {
                     ticking = true;
@@ -536,7 +559,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 passive: true
             });
 
-            // Do not jump while a finger is still on the track
+            
             track.addEventListener('touchstart', function() {
                 touching = true;
             }, {
@@ -552,12 +575,12 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
                 });
             });
 
-            // Start on the first real card, centered
+          
             jump(originals[0].offsetLeft - (track.clientWidth - originals[0].offsetWidth) / 2);
             updateActive();
         });
 
-        // ---- Previous / next arrows: scroll the carousel by one card ----
+       
         document.querySelectorAll('[data-scroll]').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var track = document.getElementById(btn.dataset.target);
@@ -589,20 +612,20 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
             });
         });
 
-        // ---- "Voir plus" popups ----
-        // Open (delegated so the cloned cards work too)
+        // ---- Voir plus popup ----
+      
         document.addEventListener('click', function(e) {
             var openBtn = e.target instanceof Element ? e.target.closest('[data-open]') : null;
             if (!openBtn) return;
             var dlg = document.getElementById(openBtn.dataset.open);
             if (dlg instanceof HTMLDialogElement && !dlg.open) dlg.showModal();
         });
-        // Close with the ✕ button or by clicking outside the popup
+        
         document.querySelectorAll('dialog').forEach(function(dlg) {
             dlg.querySelector('[data-close]').addEventListener('click', function() {
                 dlg.close();
             });
-            dlg.addEventListener('click', function(e) { // click on the backdrop
+            dlg.addEventListener('click', function(e) { 
                 if (e.target === dlg) dlg.close();
             });
         });
