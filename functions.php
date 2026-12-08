@@ -122,6 +122,17 @@ function efc_enqueue_scripts()
         );
     }
 
+    if (is_page_template('templates/template-annonceurs.php')) {
+        $annonceurs_title_animation_script = get_template_directory() . '/assets/scripts/carousel-accueil.js';
+        wp_enqueue_script(
+            'efc-annonceurs-title-animation',
+            get_template_directory_uri() . '/assets/scripts/carousel-accueil.js',
+            [],
+            filemtime($annonceurs_title_animation_script),
+            true
+        );
+    }
+
     if (is_singular('post')) {
         $news_dark_mode_script = get_template_directory() . '/assets/scripts/mode-sombre.js';
         wp_enqueue_script(
