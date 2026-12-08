@@ -3643,6 +3643,19 @@ body.admin-bar #site-header {
   will-change: auto;
 }
 
+.news-card.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card.apparition-defilement.est-visible {
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
+}
+
 .titre-section-accueil.apparition-defilement {
   transition:
     opacity 650ms ease,
@@ -4051,7 +4064,7 @@ img.deco-saut--transform:hover {
   justify-content: center;
   padding: 0.7rem 1.5rem;
   border: 2px solid var(--color-black);
-  border-radius: 0.85rem;
+  border-radius: 1rem;
   background: var(--color-purple);
   box-shadow: 0 4px 0 var(--color-black);
   color: var(--color-white);
@@ -4065,7 +4078,7 @@ img.deco-saut--transform:hover {
 
 .about-card-button:hover {
   transform: translateY(-2px);
-  background: #6b1a86;
+  background: #e27822;
 }
 
 .about-card-button:active {
@@ -4082,12 +4095,20 @@ img.deco-saut--transform:hover {
 .about-contact {
   position: relative;
   isolation: isolate;
-  width: min(100%, 46rem);
+  box-sizing: border-box;
+  width: min(calc(100% - 1rem), 46rem);
   margin-inline: auto;
-  border: 3px solid var(--color-black);
-  border-radius: 1.25rem;
+  border-radius: 1.50rem;
   background: rgb(253 190 0 / 90%);
   box-shadow: 0.45rem 0.45rem 0 var(--color-black);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.about-contact:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0.55rem 0.65rem 0 var(--color-black);
 }
 
 .about-partners > :not(.about-section-art),
@@ -4141,14 +4162,42 @@ img.deco-saut--transform:hover {
   animation-delay: -2.6s;
 }
 
+.about-section-art__star--partners-three {
+  top: 28%;
+  left: clamp(-6rem, -7vw, -3rem);
+  width: clamp(3.5rem, 5vw, 4.5rem);
+  rotate: -14deg;
+  animation-delay: -1.2s;
+}
+
+.about-section-art__star--partners-four {
+  right: clamp(-6rem, -7vw, -3rem);
+  bottom: 18%;
+  rotate: 14deg;
+  animation-delay: -2.3s;
+}
+
+.about-section-art__dot--partners {
+  top: 22%;
+  right: clamp(-3rem, -4vw, -1.5rem);
+  animation-delay: -1.5s;
+}
+
+.about-section-art__wave--partners-two {
+  bottom: 26%;
+  left: clamp(-6rem, -7vw, -3rem);
+  rotate: 16deg;
+  animation-delay: -2.8s;
+}
+
 .about-section-art__star--contact-one {
-  top: -1.5rem;
+  top: -3rem;
   right: 12%;
   rotate: 10deg;
 }
 
 .about-section-art__star--contact-two {
-  bottom: -0.75rem;
+  bottom: -3rem;
   left: 12%;
   width: clamp(3rem, 6vw, 4.5rem);
   rotate: -12deg;
@@ -4187,34 +4236,48 @@ img.deco-saut--transform:hover {
   min-height: 2.8rem;
   align-items: center;
   justify-content: center;
-  margin: 0.35rem 0.35rem 0 0;
-  padding: 0.55rem 1rem;
+  margin: 0.45rem 0.45rem 0 0;
+  padding: 1rem 1.1rem;
   border: 2px solid var(--color-black);
-  border-radius: 0.75rem;
+  border-radius: 0.55rem;
   background: var(--color-purple);
-  box-shadow: 0 3px 0 var(--color-black);
+  box-shadow: 0 6px 0 var(--color-black);
   color: var(--color-white);
   font-weight: 800;
+  text-decoration: none;
   transition:
     transform 160ms ease,
     box-shadow 160ms ease,
     background-color 160ms ease;
 }
 
-.about-contact__text a:hover {
-  transform: translateY(3px);
-  background: #6b1a86;
+.about-contact__text a:is(:hover, :focus-visible) {
+  transform: translateY(6px);
+  background: var(--color-orange);
   box-shadow: 0 0 0 var(--color-black);
 }
 
 .about-contact__text a:active {
-  transform: translateY(3px);
+  transform: translateY(6px);
   box-shadow: 0 0 0 var(--color-black);
+}
+
+@media (max-width: 767px) {
+  .about-section-art__star--partners-three,
+  .about-section-art__wave--partners-two {
+    left: 1rem;
+  }
+
+  .about-section-art__star--partners-four,
+  .about-section-art__dot--partners {
+    right: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .about-partner-card,
   .about-card-button,
+  .about-contact,
   .about-contact__text a,
   .about-section-art > img {
     transition: none;

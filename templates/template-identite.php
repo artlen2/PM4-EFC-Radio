@@ -35,7 +35,7 @@ get_header(); ?>
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <main class="w-full overflow-hidden ">
+    <main class="identite-page w-full overflow-hidden ">
 
         <section class="  bg-violet text-beige py-8 px-4 md:py-16 md:px-8">
 

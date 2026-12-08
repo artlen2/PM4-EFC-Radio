@@ -10,7 +10,7 @@ get_header(); ?>
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
 </svg>
 
-<main class=" w-full overflow-hidden ">
+<main class="annonceurs-page w-full overflow-hidden ">
     <?php
 
     // url du fichier
@@ -74,7 +74,7 @@ get_header(); ?>
             <div class="relative z-10 container mx-auto max-w-6xl">
                 <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 class="font-title text-4xl text-white uppercase leading-none text-black sm:text-5xl md:text-6xl">
+                        <h2 class="font-title text-4xl text-white titre-section-accueil titre-section-accueil--meteo uppercase leading-none text-black sm:text-5xl md:text-6xl">
                             Plan de visibilité
                         </h2>
                         <p class="mt-3 max-w-2xl text-base text-white leading-relaxed text-black/80 sm:text-lg">
@@ -97,7 +97,7 @@ get_header(); ?>
                 ];
                 ?>
 
-                <div class="overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out">
+                <div class="annonceurs-plan-table overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out">
                     <!-- En-tête vague orange/jaune/lilas -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
@@ -159,7 +159,7 @@ get_header(); ?>
         <section class="bg-beige px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
 
 
-            <article class="container mx-auto mx-32 max-md:mx-0 max-md:scale-100 relative flex flex-col scale-110 md:flex-row md:items-center  gap-4 md:gap-24">
+            <article class="annonceurs-contact container mx-auto mx-32 max-md:mx-0 max-md:scale-100 relative flex flex-col scale-110 md:flex-row md:items-center  gap-4 md:gap-24">
 
                 <article class="container mx-auto relative flex flex-col scale md:flex-row md:items-center gap-4 md:gap-24">
 
@@ -170,7 +170,7 @@ get_header(); ?>
                             alt="" aria-hidden="true"
                             class="w-30 self-end z-20  md:w-38 md:absolute md:-top-10 md:right-56">
 
-                        <h2 class="text-5xl top-0 md:text-6xl  text-violet rotate-[-3deg]   ">On jase?</h2>
+                        <h2 class="text-5xl top-0 md:text-6xl titre-section-accueil titre-section-accueil--meteo text-violet rotate-[-3deg]   ">On jase?</h2>
 
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"

@@ -528,6 +528,36 @@ $nous_joindre_title = get_field('nous_joindre_title');
 
 $nous_joindre_texte = get_field('nous_joindre_texte');
 
+$nous_joindre_html = $nous_joindre_texte ? make_clickable(wpautop($nous_joindre_texte)) : '';
+
+if ($nous_joindre_html) {
+
+    $nous_joindre_html = preg_replace_callback(
+
+        '~<a\b[^>]*>.*?</a>(*SKIP)(*F)|(?<![\w/])(\+?1?[\s().-]*\d{3}[\s().-]*\d{3}[\s.-]*\d{4})(?!\w)~is',
+
+        function ($matches) {
+
+            if (empty($matches[1])) {
+
+                return $matches[0];
+
+            }
+
+            $number = trim($matches[1]);
+
+            $telephone = preg_replace('/[^\d+]/', '', $number);
+
+            return '<a href="tel:' . esc_attr($telephone) . '">' . esc_html($number) . '</a>';
+
+        },
+
+        $nous_joindre_html
+
+    );
+
+}
+
 $nos_frequences_title = get_field('nos_frequences_title');
 
 $nos_frequences_texte = get_field('nos_frequences_texte');
@@ -542,6 +572,14 @@ $about_section_art = [
 
         ['asset' => 'Star4.png', 'class' => 'about-section-art__wave about-section-art__wave--partners'],
 
+        ['asset' => 'Star5.png', 'class' => 'about-section-art__star about-section-art__star--partners-three'],
+
+        ['asset' => 'Star.png', 'class' => 'about-section-art__star about-section-art__star--partners-four'],
+
+        ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--partners'],
+
+        ['asset' => 'vecteur2.png', 'class' => 'about-section-art__wave about-section-art__wave--partners-two'],
+
     ],
 
     'contact' => [
@@ -552,9 +590,9 @@ $about_section_art = [
 
         ['asset' => 'Ellipse9.png', 'class' => 'about-section-art__dot about-section-art__dot--contact'],
 
-        ['asset' => 'Star3.png', 'class' => 'about-section-art__star about-section-art__star--contact-three'],
 
-        ['asset' => 'vecteur2.png', 'class' => 'about-section-art__wave about-section-art__wave--contact'],
+
+     
 
         ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--contact-two'],
 
@@ -880,7 +918,7 @@ $about_section_art = [
 
                     <div class="about-contact__text leading-relaxed">
 
-                        <?php echo wp_kses_post(wpautop($nous_joindre_texte)); ?>
+                        <?php echo wp_kses_post($nous_joindre_html); ?>
 
                     </div>
 
