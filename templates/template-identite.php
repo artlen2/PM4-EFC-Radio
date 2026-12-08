@@ -26,6 +26,7 @@ get_header(); ?>
     $logos       = identite_visuelle_url(get_field('logos'));
     $image_logo  = identite_visuelle_url(get_field('image_logo'));
     $assets_graphiques = identite_visuelle_url(get_field('assets_graphiques'));
+    $image_asset = identite_visuelle_url(get_field('image_asset'));
 ?>
 
     <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] z-20 md:h-24 bg-violet" viewBox="0 0 1440 100"
@@ -46,23 +47,50 @@ get_header(); ?>
                         <p class="text-lg w-150  "><?php echo esc_html($description); ?></p>
                     <?php endif; ?>
 
-
+                    <!-- card logos -->
                     <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
 
                         <?php if ($image_logo) : ?>
-                            <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="w-48 h-auto">
+                            <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="w-48 h-auto hover:scale-105 transition-transform duration-300">
                         <?php endif; ?>
 
                         <?php if ($logos) : ?>
                             <a href="<?php echo esc_url($logos); ?>" download class="inline-block bg-orange text-beige font-bold btn-press no-underline hover:bg-violet hover:text-beige py-2 px-4 rounded-[20px] transition duration-300">Télécharger les logos</a>
                         <?php endif; ?>
                     </article>
+
+
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow -rotate-2 p-6 rounded-[30px] shadow-md">
+
+                        <?php if ($image_asset) : ?>
+                            <img src="<?php echo esc_url($image_asset); ?>" alt="Asset graphique" class="w-48 h-auto hover:scale-105 transition-transform duration-300">
+                        <?php endif; ?>
+                        <?php if ($assets_graphiques) : ?>
+                            <a href="<?php echo esc_url($assets_graphiques); ?>" download class="inline-block bg-orange text-beige font-bold btn-press no-underline hover:bg-violet hover:text-beige py-2 px-4 rounded-[20px] transition duration-300">Télécharger les assets graphiques</a>
+                        <?php endif; ?>
+
+                    </article>
+
+                    <!-- palette de couleurs -->
+
+
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 bg-beige border-4 border-b-12 border-yellow rotate-2 p-6 rounded-[30px] shadow-md">
+
+                        <h3 class="text-xl font-bold">Palette de couleurs</h3>
+                        <div class="identite-palette-items" aria-label="Couleurs de la charte">
+                            <button type="button" class="identite-palette-item" style="--color: #0f0e0f" data-color="#0f0e0f" data-name="Noir" aria-label="Copier le noir, #0f0e0f"></button>
+                            <button type="button" class="identite-palette-item" style="--color: #540d6e" data-color="#540d6e" data-name="Violet foncé" aria-label="Copier le violet foncé, #540d6e"></button>
+                            <button type="button" class="identite-palette-item" style="--color: #a768f4" data-color="#a768f4" data-name="Violet" aria-label="Copier le violet, #a768f4"></button>
+                            <button type="button" class="identite-palette-item" style="--color: #ff8600" data-color="#ff8600" data-name="Orange" aria-label="Copier l’orange, #ff8600"></button>
+                            <button type="button" class="identite-palette-item" style="--color: #fdbe00" data-color="#fdbe00" data-name="Jaune" aria-label="Copier le jaune, #fdbe00"></button>
+                            <button type="button" class="identite-palette-item" style="--color: #fef2ca" data-color="#fef2ca" data-name="Beige" aria-label="Copier le beige, #fef2ca"></button>
+                        </div>
+                        <p class="identite-palette-status" aria-live="polite"></p>
+                    </article>
+
                 </div>
             </div>
 
-            <?php if ($assets_graphiques) : ?>
-                <a href="<?php echo esc_url($assets_graphiques); ?>" download class="inline-block bg-orange text-beige font-bold btn-press no-underline hover:bg-violet hover:text-beige py-2 px-4 rounded-[20px] transition duration-300">Télécharger les assets graphiques</a>
-            <?php endif; ?>
 
         <?php endwhile; ?>
 
