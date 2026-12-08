@@ -289,7 +289,7 @@ $nos_frequences_texte = get_field('nos_frequences_texte');
     <!-- Mission (page title + text). Full-width violet band so it joins the waves above and below -->
     <?php
     $mission_mascot_rel = radio_find_asset('assets/objets/Personnage2.png');
-    $mission_megaphone_rel = radio_find_asset('assets/objets/megaphone23.png');
+    $mission_megaphone_rel = radio_find_asset('assets/objets/megaphone.png');
     $mission_vector_rel = radio_find_asset('assets/objets/vecteur.png');
     $mission_stars = [
         ['asset' => 'Star2.png', 'class' => 'about-mission__star--one'],
