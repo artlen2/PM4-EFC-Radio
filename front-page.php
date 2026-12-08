@@ -625,11 +625,11 @@
 
         <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_34rem] gap-16 px-4 py-12 items-center">
             <!-- cartes des concours (colonne de gauche) -->
-            <div class="flex flex-col gap-8 w-[80%] min-w-0 max-w-[800px] justify-self-start">
+            <div class="flex flex-col gap-6 w-[80%] min-w-0 max-w-[800px] justify-self-start">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
                         <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="home-contest-card flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
-                            <div class="h-[130px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-3xl">
+                            <div class="h-[150px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-3xl">
                                 <?php if (has_post_thumbnail($concours)) : ?>
                                     <?php echo get_the_post_thumbnail($concours, 'thumbnail', ['class' => 'h-full w-full object-cover']); ?>
                                 <?php endif; ?>
@@ -652,7 +652,6 @@
             <!-- titre, texte et bouton (colonne de droite) -->
             <div class="relative flex flex-col items-end text-right text-black">
                 <!-- radio et points -->
-                <!-- radio et points (gros, derrière le titre) -->
                 <div class="relative mr-24 h-[300px] w-[340px]">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 ">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
@@ -666,7 +665,7 @@
                 <!-- mascotte (tournée vers le bouton) + bouton -->
                 <div class="mt-2 flex w-full items-center justify-between pl-12">
                     <button type="button" class="programme-hero__mascot mascotte-concours-accueil" aria-label="Faire sauter la mascotte">
-                        <img class="programme-hero__mascot-image"
+                        <img class="programme-hero__mascot-image translate-y-18 translate-x-20"
                             src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>"
                             alt="" aria-hidden="true">
                         <span class="programme-hero__note programme-hero__note--one" aria-hidden="true">♪</span>
@@ -681,7 +680,7 @@
 
     <!-- Vie locale -->
     <?php
-    // Vitrine locale : on regroupe les publications par catégorie
+    // regroupe les publications par catégorie
     $vie_locale_slugs = static function ($raw): array {
         $slugs = [];
         foreach ((array) $raw as $item) {
@@ -752,7 +751,7 @@
     ?>
     <section id="home-vie-locale" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-yellow pb-12! md:pb-24!">
 
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[27rem] z-0 hidden w-full max-w-none md:block">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/vecteur3.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-50 translate-x-100 z-0 hidden w-350 max-w-none md:block">
 
         <div class="relative px-4 py-12">
 
@@ -760,7 +759,7 @@
 
             <div class="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-[6fr_5fr] md:gap-x-16">
 
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/discoball 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-40 -right-70 z-0 hidden w-100 md:block">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-65 -right-77 z-0 hidden w-130 -scale-x-100 md:block">
 
                 <!-- colonne gauche -->
                 <div class="flex flex-col gap-12">
@@ -780,7 +779,7 @@
                                 <li class="flex items-baseline gap-3">
                                     <a href="<?php echo esc_url(get_permalink($fete)); ?>" class="font-title text-2xl font-black uppercase text-black no-underline hover:text-purple"><?php echo esc_html(get_the_title($fete)); ?></a>
                                     <?php if ($ville) : ?>
-                                        <span class="text-base font-semibold text-orange"><?php echo esc_html($ville); ?></span>
+                                        <span class="text-sm font-semibold text-orange"><?php echo esc_html($ville); ?></span>
                                     <?php endif; ?>
                                 </li>
                             <?php endforeach; ?>
@@ -788,7 +787,7 @@
                     </div>
 
                     <div class="relative">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bags 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute top-1/2 -left-65 z-20 hidden w-70 -translate-y-1/4 md:block">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bags 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute top-1/2 -left-65 z-20 hidden w-75 -translate-y-90 md:block">
                         <?php $carte_vie_locale('commerces', '-rotate-3 md:translate-x-10'); ?>
                     </div>
                     <div class="relative">
