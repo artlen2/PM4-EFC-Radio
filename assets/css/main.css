@@ -3643,6 +3643,19 @@ body.admin-bar #site-header {
   will-change: auto;
 }
 
+.news-card.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card.apparition-defilement.est-visible {
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
+}
+
 .titre-section-accueil.apparition-defilement {
   transition:
     opacity 650ms ease,
