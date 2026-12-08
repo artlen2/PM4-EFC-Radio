@@ -59,6 +59,7 @@ Version: 1.0
   }
 
   html {
+    scroll-behavior: smooth;
     body {
       @apply font-sans;
 
@@ -84,6 +85,11 @@ Version: 1.0
         @apply text-2xl;
       }
     }
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 7.5rem;
   }
 }
 
@@ -573,7 +579,7 @@ Version: 1.0
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-color: rgb(167 104 244 / 46%);
+  background-color: rgba(167, 104, 244, 0.336);
   -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   pointer-events: none;
@@ -3076,13 +3082,13 @@ body.admin-bar #site-header {
   }
 
   /* Léger rebond dynamique sur les liens principaux au survol */
-  #site-nav-menu > ul > li > a {
+  #site-nav-menu .site-nav-inner > ul > li > a {
     transition:
       color 220ms ease,
       transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  #site-nav-menu > ul > li:hover > a {
+  #site-nav-menu .site-nav-inner > ul > li:hover > a {
     transform: translateY(-2px) rotate(-3deg);
   }
 
@@ -3135,13 +3141,20 @@ body.admin-bar #site-header {
     transform: translateY(0) scale(1) rotate(-2deg);
   }
 
+  #site-nav-menu .menu-item-has-children:hover > .sub-menu > li:nth-child(even),
+  #site-nav-menu
+    .menu-item-has-children:focus-within
+    > .sub-menu
+    > li:nth-child(even) {
+    transform: translateY(0) scale(1) rotate(2deg);
+  }
+
   #site-nav-menu .menu-item-has-children:hover > .sub-menu > li:nth-child(2),
   #site-nav-menu
     .menu-item-has-children:focus-within
     > .sub-menu
     > li:nth-child(2) {
-    transition-delay: 65ms;
-    transform: translateY(0) scale(1) rotate(2deg);
+    transition-delay: 55ms;
   }
 
   #site-nav-menu .menu-item-has-children:hover > .sub-menu > li:nth-child(3),
@@ -3149,8 +3162,15 @@ body.admin-bar #site-header {
     .menu-item-has-children:focus-within
     > .sub-menu
     > li:nth-child(3) {
-    transition-delay: 130ms;
-    transform: translateY(0) scale(1) rotate(-1.5deg);
+    transition-delay: 110ms;
+  }
+
+  #site-nav-menu .menu-item-has-children:hover > .sub-menu > li:nth-child(4),
+  #site-nav-menu
+    .menu-item-has-children:focus-within
+    > .sub-menu
+    > li:nth-child(4) {
+    transition-delay: 165ms;
   }
 
   /* Style pilule .btn-press sur chaque sous-lien */
@@ -3174,7 +3194,7 @@ body.admin-bar #site-header {
   }
 
   #site-nav-menu .sub-menu a:hover,
-  #site-nav-menu .sub-menu .current-menu-item > a {
+  #site-nav-menu .sub-menu .current-menu-item > a:not([href*="#"]) {
     background-color: var(--color-yellow);
     color: var(--color-black);
     transform: translateY(2px) scale(1.04);
@@ -3882,6 +3902,8 @@ body.admin-bar #site-header {
 .about-partners {
   position: relative;
   isolation: isolate;
+  width: min(100%, 68rem);
+  margin-inline: auto;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border: 3px solid var(--color-black);
   border-radius: 1.25rem;
@@ -3894,6 +3916,12 @@ body.admin-bar #site-header {
   color: var(--color-white);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
+  text-align: center;
+}
+
+.about-partners__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 21rem));
+  justify-content: center;
 }
 
 .about-partner-card {
@@ -4017,6 +4045,8 @@ body.admin-bar #site-header {
   pointer-events: none;
 }
 
+/* les vecteurs etoiles danns la partie a propos en bas */
+
 .about-section-art__star {
   width: clamp(2.5rem, 5vw, 4rem);
 }
@@ -4053,8 +4083,8 @@ body.admin-bar #site-header {
 }
 
 .about-section-art__star--contact-two {
-  bottom: -1.75rem;
-  left: 8%;
+  bottom: -0.75rem;
+  left: 12%;
   width: clamp(3rem, 6vw, 4.5rem);
   rotate: -12deg;
   animation-delay: -1.7s;
@@ -4065,8 +4095,8 @@ body.admin-bar #site-header {
 }
 
 .about-section-art__dot--contact {
-  top: 50%;
-  right: -1rem;
+  top: 80%;
+  right: -4rem;
   animation-delay: -2.6s;
 }
 
