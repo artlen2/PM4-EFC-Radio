@@ -148,7 +148,7 @@ if (!function_exists('radio_member_card')) {
 
        
 
-        <li class="radio-card group shrink-0 snap-center scale-90 opacity-50 transition duration-300 data-[active=true]:scale-100 data-[active=true]:opacity-100" data-card>
+        <li class="radio-card group shrink-0 snap-center scale-80 opacity-50 transition duration-300 data-[active=true]:scale-100 data-[active=true]:opacity-100" data-card>
 
            
 
@@ -252,7 +252,7 @@ if (!function_exists('radio_member_dialog')) {
 
     ?>
 
-        <!-- Popup width comes from .radio-dialog (main.css) -->
+        <!-- détail des cards pop up-->
 
         <dialog id="<?php echo esc_attr($uid); ?>"
 
@@ -266,7 +266,7 @@ if (!function_exists('radio_member_dialog')) {
 
 
 
-                <!-- Popup header -->
+                <!--  -->
 
                 <div class="flex items-start gap-4">
 
@@ -1270,7 +1270,7 @@ $about_section_art = [
 
 
 
-        // ---- Voir plus popup ----
+        // ---- voir plus pop up ----
 
      
 
