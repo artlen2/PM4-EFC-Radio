@@ -52,12 +52,12 @@ get_header(); ?>
                 alt="asset bonhomme"
                 class="max-md:hidden w-60 absolute top-280 left-290 donation-float z-20 ">
 
-            <!-- asset décoratif etoile blanche -->
+            <!-- asset décoratif etoile jaune -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star5.png"
                 alt="texture de point overlay"
                 class="max-md:hidden w-30 absolute top-350 right-50 -rotate-15 ">
 
-            <!-- asset décoratif etoile jaune  -->
+            <!-- asset décoratif etoile blanche  -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star.png"
                 alt="texture de point overlay"
                 class="max-md:hidden w-30 absolute top-270 left-60 -rotate-15 donation-float  ">
