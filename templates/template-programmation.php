@@ -101,7 +101,7 @@ $project_copy = [
 
         <!-- les objets decoratifs restent dans les marges pour laisser les cards lisibles -->
         <div class="programme-side-art z-20" aria-hidden="true">
-            <img class="programme-side-art__megaphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" loading="lazy">
+            <img class="programme-side-art__megaphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone.png')); ?>" alt="" loading="lazy">
             <img class="programme-side-art__microphone" src="<?php echo esc_url(get_theme_file_uri('assets/objets/micro.png')); ?>" alt="" loading="lazy">
         </div>
 
@@ -195,7 +195,7 @@ $project_copy = [
 
     <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
         <div class="programme-project-art pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone23.png')); ?>" alt="" data-programme-megaphone
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone.png')); ?>" alt="" data-programme-megaphone
                 class="programme-project-megaphone">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt=""
                 class="soutenir-attraper soutenir-draggable donation-float pointer-events-auto absolute left-[8%] top-[8%] z-0 w-28 sm:w-36">

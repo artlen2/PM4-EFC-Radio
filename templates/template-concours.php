@@ -66,7 +66,7 @@ $boombox_url   = $theme_asset('assets/objets/Personnage.png');
 $cassette_url  = $theme_asset('assets/objets/Personnage2.png');
 $star_mascotte = $theme_asset('assets/objets/Personnage3.png');
 $micro_url     = $theme_asset('assets/objets/micro.png');
-$megaphone_url = $theme_asset('assets/objets/megaphone23.png');
+$megaphone_url = $theme_asset('assets/objets/megaphone.png');
 $studio_def    = $theme_asset('assets/objets/photo-équipe.png');
 $star_beige    = $theme_asset('assets/objets/Star.png');
 $star_orange   = $theme_asset('assets/objets/Star2.png');
@@ -533,7 +533,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
             <div class="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
-                <!-- Photo studio (photo-équipe.png) + Star5.png + megaphone23.png -->
+                <!-- Photo studio (photo-équipe.png) + Star5.png + megaphone.png -->
                 <div class="relative flex justify-center lg:col-span-4">
                     <div class="relative w-full max-w-xs">
                         <?php if ($star_yellow) : ?>

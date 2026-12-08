@@ -1,7 +1,28 @@
 <?php get_header(); ?>
 
-<div class="relative overflow-hidden bg-[radial-gradient(circle_at_center,_#6d28d9_0%,_black_25%)]">
+<div class="relative isolate overflow-hidden bg-black text-white">
 
+    <!-- Fond texture + halos violets/oranges plus larges -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <img src="<?php echo esc_url(efc_theme_asset('assets/objets/vecteur.png')); ?>" alt=""
+            class="size-full object-cover opacity-5">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,rgba(167,104,244,0.38)_0%,rgba(84,13,110,0.32)_45%,transparent_80%)]"></div>
+        <div class="absolute -left-24 top-1/4 size-96 rounded-full bg-orange/20 blur-3xl"></div>
+        <div class="absolute -right-24 bottom-1/4 size-96 rounded-full bg-violet/25 blur-3xl"></div>
+    </div>
+
+
+    <!-- Éléments décoratifs flottants dans les marges sur tablette/PC -->
+    <div class="pointer-events-none absolute inset-0 z-10 hidden md:block" aria-hidden="true">
+        <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Star2.png')); ?>" alt=""
+            class="soutenir-attraper donation-float pointer-events-auto absolute left-[6%] top-[18%] w-20 lg:w-28">
+        <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Ellipse9.png')); ?>" alt=""
+            class="soutenir-attraper donation-float donation-float-delayed pointer-events-auto absolute right-[8%] top-[20%] w-28 lg:w-40">
+        <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Star5.png')); ?>" alt=""
+            class="soutenir-attraper donation-float pointer-events-auto absolute right-[10%] bottom-[16%] w-24 lg:w-32">
+        <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Star3.png')); ?>" alt=""
+            class="soutenir-attraper donation-float donation-float-delayed pointer-events-auto absolute left-[8%] bottom-[16%] w-20 lg:w-28">
+    </div>
 
     <svg class="hero-wave relative z-20 -mt-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
@@ -9,22 +30,47 @@
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <main class="relative px-4 pt-12 pb-20">
+    <main class="relative z-10 px-4 py-14 sm:px-6 md:py-24">
+        <div class="container mx-auto max-w-5xl">
+            <article class="flex flex-col items-center text-center gap-15">
+
+                <div class="relative mb-6 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+                    <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Personnage2.png')); ?>"
+                        alt="" aria-hidden="true"
+                        class="donation-float hidden w-28 sm:block md:w-36">
+
+                    <div class="relative inline-block">
+                        <h1 class="font-title text-[6.5rem] font-black leading-none tracking-tight text-yellow drop-shadow-[0_8px_0_#540d6e] sm:text-[9.5rem] md:text-[12rem]">
+                            404
+                        </h1>
+                    </div>
+
+                    <img src="<?php echo esc_url(efc_theme_asset('assets/objets/micro.png')); ?>"
+                        alt="Micro vintage"
+                        class="donation-float donation-float-delayed w-20 rotate-12 sm:w-28 md:w-32">
+                </div>
+
+                <div class="relative mb-6 flex flex-wrap items-center justify-center">
+                    <h2 class="font-title text-3xl font-black uppercase leading-tight text-white sm:text-5xl">
+                        Oups… mauvaise fréquence!
+                    </h2>
+
+                    <p class="mt-4 max-w-xl text-base leading-relaxed text-beige/90 sm:text-xl">
+                        Désolé, cette page est introuvable ou la bobine s’est emmêlée.
+                    </p>
+                </div>
 
 
+                <!-- Boutons d'action -->
+                <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                    <a href="<?php echo esc_url(home_url('/')); ?>"
+                        class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-3.5 font-title text-base font-black text-black no-underline hover:bg-orange hover:text-white">
+                        ← Revenir à l’accueil
+                    </a>
+                </div>
 
-        <div class="container relative z-10 mx-auto">
-            <article class="relative flex flex-col items-center justify-center gap-4 text-center">
-                <img src="<?php echo esc_url(efc_theme_asset('assets/objets/micro.png')); ?>"
-                    alt="Micro vintage"
-                    class="w-40 h-40 mb-4 rotate-[10deg] absolute top-54 left-[52%] translate-x-10 soutenir-mascotte-saut">
-                <h2 class="text-9xl font-bold mb-4 text-yellow-500 donation-float">404</h2>
-                <p class="mb-4 text-lg text-white">Désolé... Il n'y a rien ici.</p>
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="m-10 bg-violet hover:bg-yellow text-white font-bold p-4 rounded-[30px] btn-press">Revenir à la page d'accueil</a>
             </article>
         </div>
-
-
     </main>
 
 </div>
