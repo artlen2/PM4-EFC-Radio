@@ -120,6 +120,16 @@
                 const searchPanel = document.getElementById('site-search-panel');
                 const searchInput = document.getElementById('header-search-input');
                 const searchClose = document.getElementById('header-search-close');
+                const progressInput = document.getElementById('live-player-progress');
+
+                if (progressInput instanceof HTMLInputElement) {
+                    const updateProgress = () => {
+                        progressInput.style.setProperty('--progress', progressInput.value + '%');
+                    };
+
+                    updateProgress();
+                    progressInput.addEventListener('input', updateProgress);
+                }
 
                 if (!header) return;
 
@@ -252,4 +262,59 @@
         <!--  -->
         <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
 
-    </div>
+
+        <!-- img disque -->
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/cd.png'); ?>" alt="disque" class="absolute fixed inset-x-0 ml-8 mb-3 bottom-0  z-30  w-30  meteo-sun-spin ">
+
+
+        <!-- lecteur en direct -->
+        <div class="fixed inset-x-0 mb-3 bottom-0 z-50 mx-auto grid w-440 p-4 grid-cols-3 items-center gap-2 rounded-full  border-4 border-b-10 border-black bg-purple hover:scale-105 transition-all duration-300 p-1 md:gap-6 lg:gap-8">
+
+            <div class="flex items-center gap-4 mx-8">
+
+                <!-- img des podacst ici -->
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="ellipse violette" class="w-10 h-10 md:w-12 md:h-12">
+
+                <p class=" uppercase text-white font-bold ">Podcast #58</p>
+                <p class="rounded-full bg-orange p-2 text-white scale-50 uppercase font-bold">⦁ en ondeS</p>
+            </div>
+
+
+            <!-- les btn du player -->
+            <div class="absolute flex items-center justify-center gap-1" style="left: 50%; transform: translateX(-50%);">
+                <!-- btn before -->
+                <button class="place-items-center rounded-full scale-50 hover:scale-55 hover:-rotate-12 transition-all duration-300 cursor-pointer" aria-label="Revenir en arrière">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/before.png'); ?>" alt="bouton précédent" class="object-contain md:size-12">
+                </button>
+
+                <!-- btn player -->
+                <button class="place-items-center rounded-full bg-yellow p-2 text-white scale-80 cursor-pointer btn-press hover:bg-violet transition-all duration-300 border-4 border-black" aria-label="Lire le podcast en direct">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/player.png'); ?>" alt="bouton lecture" class="object-contain scale-50 md:size-12">
+                </button>
+
+                <!-- btn next -->
+                <button class="place-items-center rounded-full scale-50 hover:scale-55 hover:rotate-12 transition-all duration-300 cursor-pointer" aria-label="Passer au podcast suivant">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/next.png'); ?>" alt="bouton suivant" class="object-contain md:size-12">
+                </button>
+            </div>
+
+
+            <!-- progress bar -->
+            <div class="flex min-w-0 items-center gap-2" style="grid-column: 3;">
+                <div class="flex min-w-0 flex-1 items-center gap-2">
+                    <p class="uppercase text-beige font-bold scale-50">00:00</p>
+
+                    <input id="live-player-progress" type="range" min="0" max="100" value="50" class="live-player-progress min-w-0 w-full cursor-pointer ">
+
+                    <p class="uppercase text-beige font-bold scale-50">03:45</p>
+
+
+                </div>
+
+                <!-- volume controler -->
+                <div class="flex min-w-0 flex-1 items-center gap-2 scale-60">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="icone volume" class="object-contain scale-50 md:size-12">
+                    <input type="range" min="0" max="100" value="50" class="min-w-0 w-full h-1 bg-beige rounded-lg appearance-none cursor-pointer dark:bg-purple volume-player-progress">
+                </div>
+            </div>
+        </div>
