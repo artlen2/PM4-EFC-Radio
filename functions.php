@@ -174,6 +174,7 @@ function efc_enqueue_scripts()
     );
 
 
+
     // filtre pour la page programmation
     if (is_page_template('templates/template-programmation.php') || is_page('programmation')) {
         $programme_filter_script = get_template_directory() . '/assets/scripts/programme-filtre.js';

@@ -263,8 +263,7 @@
         <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
 
 
-        <!-- img disque -->
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/cd.png'); ?>" alt="disque" class="absolute fixed inset-x-0 ml-8 mb-3 bottom-0  z-30  w-30  meteo-sun-spin ">
+
 
 
         <!-- lecteur en direct -->
