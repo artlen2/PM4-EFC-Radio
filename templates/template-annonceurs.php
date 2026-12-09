@@ -42,6 +42,11 @@ get_header(); ?>
         <section id="plan-visibilite" class=" bg-orange px-4 pt-12 pb-12 md:px-8 md:pt-16">
 
 
+            <!-- asset décoratif bouquet de fleur -->
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/flowers 1.png"
+                alt="asset bonhomme"
+                class="max-md:hidden w-60 absolute top-378 left-50 -rotate-12  z-20  deco-saut ">
+
 
             <!-- asset décoratif personnage -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
