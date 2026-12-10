@@ -44,8 +44,11 @@
 
       <!-- en ondes -->
       <div class="flex flex-col gap-4 text-black">
-        <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">En ondes</h3>
+        <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">En direct</h3>
         <p class="text-lg">Écoutez-nous en direct, partout dans La Matanie!</p>
+
+
+
         <!-- btn faire un don -->
         <a href="<?php echo esc_url(function_exists('efc_get_template_page_url') ? efc_get_template_page_url('templates/template-soutenir.php', '/soutenir/') : home_url('/soutenir/')); ?>"
           class="bg-white text-black font-bold no-underline text-center p-4 w-full md:w-50  rounded-[30px] btn-press">
