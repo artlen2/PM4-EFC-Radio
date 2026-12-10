@@ -120,16 +120,18 @@
                 const searchPanel = document.getElementById('site-search-panel');
                 const searchInput = document.getElementById('header-search-input');
                 const searchClose = document.getElementById('header-search-close');
-                const progressInput = document.getElementById('live-player-progress');
-
-                if (progressInput instanceof HTMLInputElement) {
+                // la ligne colorée suit la boule (progress + volume)
+                document.querySelectorAll('.live-player-progress, .volume-player-progress').forEach((input) => {
                     const updateProgress = () => {
-                        progressInput.style.setProperty('--progress', progressInput.value + '%');
+                        const min = Number(input.min) || 0;
+                        const max = Number(input.max) || 100;
+                        const pct = ((input.value - min) / (max - min)) * 100;
+                        input.style.setProperty('--progress', pct + '%');
                     };
 
                     updateProgress();
-                    progressInput.addEventListener('input', updateProgress);
-                }
+                    input.addEventListener('input', updateProgress);
+                });
 
                 if (!header) return;
 
@@ -282,7 +284,7 @@
             <!-- les btn du player -->
             <div class="ml-auto flex shrink-0 items-center justify-center gap-1 min-[1600px]:ml-0 min-[1600px]:absolute min-[1600px]:left-1/2 min-[1600px]:-translate-x-1/2">
                 <!-- btn player -->
-                <button class="place-items-center rounded-full bg-yellow p-2 text-white scale-80 cursor-pointer btn-press hover:bg-violet transition-all duration-300 border-4 border-black" aria-label="Lire le podcast en direct">
+                <button class="place-items-center rounded-full bg-yellow p-2 text-white scale-80 cursor-pointer btn-press hover:bg-white transition-all duration-300 border-4 border-black" aria-label="Lire le podcast en direct">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/player.png'); ?>" alt="bouton lecture" class="object-contain scale-50 size-8 md:size-12">
                 </button>
             </div>
@@ -303,7 +305,7 @@
                 <!-- volume controler -->
                 <div class="hidden min-w-0 flex-1 items-center gap-2 scale-60 min-[1600px]:flex">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="icone volume" class="object-contain scale-50 md:size-12">
-                    <input type="range" min="0" max="100" value="50" class="min-w-0 w-full h-1 bg-beige rounded-lg appearance-none cursor-pointer dark:bg-purple volume-player-progress">
+                    <input type="range" min="0" max="100" value="50" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
                 </div>
             </div>
         </div>
