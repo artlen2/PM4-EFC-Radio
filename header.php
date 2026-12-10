@@ -276,17 +276,14 @@
         <!-- lecteur en direct -->
         <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
 
-            <!-- infos du podcast -->
+            <!-- infos -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
-                <!-- img des podacst ici -->
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp'); ?>" alt="" class="size-10 shrink-0 rounded-[3px] object-cover md:size-14">
+                <img id="live-player-photo" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp'); ?>" alt="" class="size-10 shrink-0 rounded-[3px] object-cover md:size-14">
 
-                <p class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Nom d'émission</p>
-
-                <p class="hidden shrink-0 items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-white whitespace-nowrap sm:flex">
-                    <span class="meteo-live-dot inline-block size-2 rounded-full bg-white" aria-hidden="true"></span>
-                    <span>En direct</span>
-                </p>
+                <div class="min-w-0">
+                    <p id="live-player-titre" class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Radio en direct</p>
+                    <p id="live-player-artiste" class="truncate text-xs font-semibold text-beige md:text-sm"></p>
+                </div>
             </div>
 
             <!-- btn lecture / pause -->

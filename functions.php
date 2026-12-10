@@ -255,6 +255,21 @@ function efc_enqueue_scripts()
         [],
         filemtime($disco_confettis_script),
         true
+
+        // Lecteur radio 
+        $lecteur_script = get_template_directory() . '/assets/scripts/lecteur-radio.js';
+        wp_enqueue_script(
+        'efc-lecteur-radio',
+        get_template_directory_uri() . '/assets/scripts/lecteur-radio.js',
+        [],
+        filemtime($lecteur_script),
+        true
+    );
+    wp_localize_script('efc-lecteur-radio', 'efcLecteur', [
+        'flux'       => get_theme_mod('efc_lecteur_flux', ''),
+        'meta'       => get_theme_mod('efc_lecteur_meta', ''),
+        'photoDefaut' => get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp',
+    ]);
     );
 
 
@@ -330,6 +345,34 @@ function efc_enqueue_scripts()
     }
 }
 add_action("wp_enqueue_scripts", "efc_enqueue_scripts");
+
+/*
+ * Lecteur radio : réglages modifiables dans Apparence > Personnaliser
+ */
+function efc_lecteur_customizer($wp_customize)
+{
+    $wp_customize->add_section('efc_lecteur', [
+        'title'    => 'Lecteur radio',
+        'priority' => 30,
+    ]);
+
+    $wp_customize->add_setting('efc_lecteur_flux', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_control('efc_lecteur_flux', [
+        'label'       => 'URL du flux audio',
+        'description' => 'Ex. : https://serveur.exemple/radio.mp3 (en https)',
+        'section'     => 'efc_lecteur',
+        'type'        => 'url',
+    ]);
+
+    $wp_customize->add_setting('efc_lecteur_meta', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_control('efc_lecteur_meta', [
+        'label'       => 'URL des métadonnées (titre / artiste)',
+        'description' => 'AzuraCast : /api/nowplaying/station — Icecast : /status-json.xsl',
+        'section'     => 'efc_lecteur',
+        'type'        => 'url',
+    ]);
+}
+add_action('customize_register', 'efc_lecteur_customizer');
 
 /*
  * Actualités : pagination et filtres de la requête principale.
