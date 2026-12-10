@@ -59,7 +59,7 @@ get_header(); ?>
             <!-- asset décoratif point blanc -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                 alt="points blancs décorative"
-                class="max-2xl:hidden w-110 absolute top-350 right-30 -rotate-15 opacity-50 donation-float  ">
+                class="max-2xl:hidden w-110 absolute top-350 right-30 -rotate-15 opacity-50 meteo-sun-spin    ">
 
             <!-- asset décoratif disco -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/discoball2.png"

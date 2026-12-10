@@ -274,7 +274,7 @@
         <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
 
 
-        
+
         <!-- lecteur en direct -->
         <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
 
@@ -312,9 +312,9 @@
                 </div>
 
                 <div class="hidden w-32 shrink-0 items-center gap-3 xl:flex">
-                    <svg class="size-6 shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M4 9h3.5L13 4.5v15L7.5 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z" />
-                    </svg>
+
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="" class="size-4">
+
                     <input type="range" min="0" max="100" value="60" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
                 </div>
             </div>
