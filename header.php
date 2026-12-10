@@ -133,6 +133,16 @@
                     input.addEventListener('input', updateProgress);
                 });
 
+                // btn lecture / pause du lecteur
+                const playToggle = document.getElementById('live-player-toggle');
+                playToggle?.addEventListener('click', () => {
+                    const playing = playToggle.getAttribute('aria-pressed') !== 'true';
+                    playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+                    playToggle.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Lire le podcast en direct');
+                    playToggle.querySelector('.live-player-icon-play')?.classList.toggle('hidden', playing);
+                    playToggle.querySelector('.live-player-icon-pause')?.classList.toggle('hidden', !playing);
+                });
+
                 if (!header) return;
 
                 const isAdminBar = document.body.classList.contains('admin-bar');
@@ -254,7 +264,7 @@
             <?php endif; ?>
         </section>
 
-        <!-- la boule reste fixe -->
+        <!-- Boule -->
         <div class="disco-fixed-page">
             <button type="button" class="disco-confettis-trigger disco-fixed cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
                 <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">
@@ -266,46 +276,46 @@
 
         
         <!-- lecteur en direct -->
-        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-440 items-center gap-2 rounded-full border-4 border-b-10 border-black bg-purple px-5 py-1 md:px-10 min-[1600px]:grid min-[1600px]:grid-cols-3 min-[1600px]:gap-8 min-[1600px]:p-4">
+        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
 
-            <div class="flex min-w-0 flex-1 items-center gap-2 min-[1600px]:mx-8 min-[1600px]:gap-4">
-
+            <!-- infos du podcast -->
+            <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
                 <!-- img des podacst ici -->
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="ellipse violette" class="w-10 h-10 shrink-0 min-[1600px]:w-12 min-[1600px]:h-12">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="" class="size-10 shrink-0 rounded-full object-cover md:size-14">
 
-                <p class="truncate text-sm uppercase text-white font-bold md:text-base">Podcast #58</p>
-                <p class="flex shrink-0 items-center gap-1 rounded-full bg-orange px-2 py-0.5 text-xs font-bold uppercase text-white whitespace-nowrap">
+                <p class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Podcast #58</p>
+
+                <p class="hidden shrink-0 items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-white whitespace-nowrap sm:flex">
                     <span class="meteo-live-dot inline-block size-2 rounded-full bg-white" aria-hidden="true"></span>
                     <span>En ondes</span>
                 </p>
             </div>
 
+            <!-- btn lecture / pause -->
+            <button type="button" id="live-player-toggle" aria-pressed="false" aria-label="Lire le podcast en direct"
+                class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-3 border-b-6 border-black bg-yellow text-black transition-all duration-200 hover:bg-white active:translate-y-0.5 active:border-b-3 md:size-15">
+                <svg class="live-player-icon-play size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z" />
+                </svg>
+                <svg class="live-player-icon-pause hidden size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="5" y="4" width="5" height="16" rx="1.5" />
+                    <rect x="14" y="4" width="5" height="16" rx="1.5" />
+                </svg>
+            </button>
 
-            <!-- les btn du player -->
-            <div class="ml-auto flex shrink-0 items-center justify-center gap-1 min-[1600px]:ml-0 min-[1600px]:absolute min-[1600px]:left-1/2 min-[1600px]:-translate-x-1/2">
-                <!-- btn player -->
-                <button class="place-items-center rounded-full bg-yellow p-2 text-white scale-80 cursor-pointer btn-press hover:bg-white transition-all duration-300 border-4 border-black" aria-label="Lire le podcast en direct">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/player.png'); ?>" alt="bouton lecture" class="object-contain scale-50 size-8 md:size-12">
-                </button>
-            </div>
-
-
-            <!-- progress bar -->
-            <div class="hidden min-w-0 items-center gap-2 min-[1600px]:col-start-3 min-[1600px]:flex">
-                <div class="flex min-w-0 flex-1 items-center gap-2">
-                    <p class="uppercase text-beige font-bold scale-50">00:00</p>
-
-                    <input id="live-player-progress" type="range" min="0" max="100" value="50" class="live-player-progress min-w-0 w-full cursor-pointer ">
-
-                    <p class="uppercase text-beige font-bold scale-50">03:45</p>
-
-
+            <!-- progression + volume -->
+            <div class="flex min-w-0 flex-1 basis-0 items-center justify-end gap-4 lg:gap-6">
+                <div class="hidden min-w-0 flex-1 items-center gap-3 lg:flex ml-20">
+                    <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">XXX</span>
+                    <input id="live-player-progress" type="range" min="0" max="100" value="58" aria-label="Progression" class="live-player-progress min-w-0 w-full cursor-pointer">
+                    <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">YYY</span>
                 </div>
 
-                <!-- volume controler -->
-                <div class="hidden min-w-0 flex-1 items-center gap-2 scale-60 min-[1600px]:flex">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="icone volume" class="object-contain scale-50 md:size-12">
-                    <input type="range" min="0" max="100" value="50" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
+                <div class="hidden w-32 shrink-0 items-center gap-3 xl:flex">
+                    <svg class="size-6 shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M4 9h3.5L13 4.5v15L7.5 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z" />
+                    </svg>
+                    <input type="range" min="0" max="100" value="60" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
                 </div>
             </div>
         </div>

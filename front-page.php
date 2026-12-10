@@ -367,7 +367,7 @@
                 <div class="carte-routes h-full">
                     <div class="carte-routes__inner">
                         <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                        <!-- bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google -->
+                        <!-- notre bouton Québec 511, placé par-dessus celui de Google Maps -->
                         <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
                             <p class="text-sm pl-2">Ouvrir Québec 511</p>
                             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -389,29 +389,29 @@
         </div>
     </div>
 
-    <!-- programation -->
+    <!-- programmation -->
     <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[884px] md:h-[916px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
             <h2 class="titre-section-accueil text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="micro-emissions-flottant w-60 -mt-20 translate-y-13 scale-110">
         </div>
-        <!-- Cards programmation : 4 cards, dont la deuxième affiche l'émission en cours -->
+        <!-- 4 cartes d'émissions, celle en ondes est la 2e -->
         <?php
-        // la date et l'heure actuelle, du fuseau horaire du site wp
+        // date et heure de maintenant (fuseau du site)
         $maintenant = new DateTime('now', wp_timezone());
-        // jour de la semaine en slug
+        // jour de la semaine, ex. "lundi"
         $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
         $jour_actuel = $jours[(int) $maintenant->format('w')];
-        // heure actuelle en minutes depuis minuit
+        // l'heure en minutes depuis minuit, plus simple à comparer
         $minutes_actuelles = (int) $maintenant->format('G') * 60 + (int) $maintenant->format('i');
 
-        // liste des émissions d'aujourd'hui
+        // les émissions d'aujourd'hui
         $emissions_du_jour = [];
 
         $toutes_les_emissions = get_posts(['post_type' => 'programme', 'numberposts' => -1]);
 
         foreach ($toutes_les_emissions as $emission) {
-            // pas le bon jour 
+            // on saute celles qui passent pas aujourd'hui
             if (efc_jour_emission($emission->ID) !== $jour_actuel) {
                 continue;
             }
@@ -419,12 +419,12 @@
             $debut = efc_heure_en_minutes(get_field('time_start', $emission->ID));
             $fin   = efc_heure_en_minutes(get_field('time_end', $emission->ID));
 
-            // heure manquante 
+            // pas d'heure entrée, on peut rien en faire
             if ($debut === null || $fin === null) {
                 continue;
             }
 
-            // émission qui passe minuit
+            // si l'émission finit après minuit, on ajoute 24h à la fin
             if ($fin <= $debut) {
                 $fin += 1440;
             }
@@ -437,12 +437,12 @@
             ];
         }
 
-        // trier de la plus tôt à la plus tard
+        // en ordre d'heure
         usort($emissions_du_jour, function ($a, $b) {
             return $a['debut'] <=> $b['debut'];
         });
 
-        // trouver l'index de l'émission en cours
+        // on cherche celle qui joue en ce moment
         $index_en_cours = null;
 
         foreach ($emissions_du_jour as $index => $emission) {
@@ -452,7 +452,7 @@
             }
         }
 
-        // aucune en ondes 
+        // rien en ondes ? on prend la prochaine
         if ($index_en_cours === null) {
             foreach ($emissions_du_jour as $index => $emission) {
                 if ($emission['debut'] > $minutes_actuelles) {
@@ -464,26 +464,23 @@
 
         ?>
 
-        <?php if ($index_en_cours !== null) : // rien à afficher s'il n'y a pas d'émission 
-            // id de l'émission en cours
+        <?php if ($index_en_cours !== null) : // pas d'émission = pas de cartes
             $id_en_cours = $emissions_du_jour[$index_en_cours]['id'];
-            // on commence une case avant (max = jamais en dessous de 0)
+            // on part une carte avant celle en cours (sans descendre sous 0)
             $depart = max(0, $index_en_cours - 1);
-            // 4 émissions : avant, maintenant, après, après
+            // celle d'avant, celle en cours, pis les 2 suivantes
             $cartes = array_slice($emissions_du_jour, $depart, 4);
         ?>
 
             <div class="carrousel-emissions-accueil flex items-end gap-3 overflow-x-auto px-4 pt-4 pb-4 mt-8"
                 role="region" aria-label="Émissions du jour" tabindex="0">
                 <?php foreach ($cartes as $carte) :
-                    // vrai si c'est l'émission en cours
                     $est_en_cours = $carte['id'] === $id_en_cours;
-                    // vrai si l'émission est déjà finie
                     $est_passee = $carte['fin'] <= $minutes_actuelles;
                     $image = efc_image_en_cours($carte['id']);
-                    // minutes -> "15:30"
+                    // remet les minutes en format "15:30"
                     $heure = sprintf('%02d:%02d', intdiv($carte['debut'], 60) % 24, $carte['debut'] % 60);
-                    // texte de la pastille : maintenant / passé / prochainement
+                    // texte de la petite pastille orange
                     if ($est_passee) {
                         $statut = 'Passé';
                     } elseif ($carte['debut'] <= $minutes_actuelles) {
@@ -492,7 +489,7 @@
                         $statut = 'Prochainement';
                     }
                 ?>
-                    <!-- card (plus large si en cours) -->
+                    <!-- carte (plus large si elle joue en ce moment) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
                         class="carte-emission-accueil group shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?>">
 
@@ -522,13 +519,13 @@
             </div>
         <?php endif; ?>
         <div class="flex mt-4 mr-4 ml-auto w-[280px]">
-            <!-- lien vers programation -->
+            <!-- lien vers la programmation -->
             <a class=" flex flex-1  items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(efc_get_template_page_url('templates/template-programmation.php', '/programmation/')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
         </div>
     </section>
 
-    <!-- dernieres nouvelles -->
-    <!-- vagues au lieu de la classe car le scroll fesait bugger le clip-path -->
+    <!-- dernières nouvelles -->
+    <!-- vague en svg ici parce que le clip-path buggait au scroll -->
     <svg class="hero-wave full-bleed relative z-10 -mt-16 md:-mt-24 -mb-px block h-16 w-full text-violet md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
@@ -554,7 +551,7 @@
             </div>
             <!-- cartes et bouton (colonne de droite) -->
             <div class="w-full min-w-0 max-w-[800px] justify-self-end self-start">
-                <!-- trois dernieres nouvelles -->
+                <!-- les 3 dernières nouvelles -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
                     <?php
                     $dernieres_nouvelles = get_posts([
@@ -598,7 +595,7 @@
     <!-- Concours et Radio Bingo -->
     <section id="home-contests" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
         <?php
-        // 4 concours en cours (date de fin pas encore passée)
+        // on garde les 4 premiers concours qui sont pas encore finis
         $maintenant = current_time('timestamp');
         $concours_accueil = [];
         foreach (get_posts(['post_type' => 'concours', 'numberposts' => -1]) as $concours) {
@@ -614,7 +611,7 @@
             }
         }
 
-        // page qui utilise le template concours
+        // lien vers la page concours (peu importe où le template est rangé)
         $pages_concours = get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'templates/template-concours.php'])
             ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
         $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
@@ -662,7 +659,7 @@
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="deco-saut w-[150px] rotate-6">
                 </div>
                 <p class="mt-6 w-full text-[26px] font-light leading-snug text-black z-10">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
-                <!-- mascotte (tournée vers le bouton) + bouton -->
+                <!-- mascotte qui regarde le bouton -->
                 <div class="mt-2 flex w-full items-center justify-between pl-12">
                     <button type="button" class="programme-hero__mascot mascotte-concours-accueil" aria-label="Faire sauter la mascotte">
                         <img class="programme-hero__mascot-image translate-y-18 translate-x-20"
@@ -680,7 +677,7 @@
 
     <!-- Vie locale -->
     <?php
-    // regroupe les publications par catégorie
+    // transforme les catégories ACF en slugs (avis-de-deces devient avis-deces)
     $vie_locale_slugs = static function ($raw): array {
         $slugs = [];
         foreach ((array) $raw as $item) {
@@ -691,6 +688,7 @@
         return $slugs;
     };
 
+    // on classe les posts vitrine par catégorie
     $vie_locale = ['anniversaires' => [], 'annonces' => [], 'commerces' => [], 'emplois' => [], 'avis-deces' => []];
     foreach (get_posts(['post_type' => 'vitrine', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'DESC']) as $v_post) {
         $raw_cat = function_exists('get_field') ? get_field('vitrine_categorie', $v_post->ID) : [];
@@ -701,7 +699,7 @@
         }
     }
 
-    // image de la publication la plus récente d'une catégorie
+    // prend l'image du post le plus récent qui en a une
     $vie_locale_image = static function (array $posts): string {
         foreach ($posts as $p) {
             $img = function_exists('get_field') ? get_field('vitrine_image', $p->ID) : '';
@@ -725,7 +723,7 @@
 
     $url_vitrine = static fn(string $slug): string => add_query_arg('filtre_vitrine', $slug, $url_concours) . '#vitrine-locale';
 
-    // carte (texte à gauche, image à droite)
+    // affiche une carte : texte à gauche, image à droite
     $carte_vie_locale = static function (string $slug, string $classes = '') use ($vie_locale, $vie_locale_cartes, $vie_locale_image, $url_vitrine): void {
         $carte  = $vie_locale_cartes[$slug];
         $posts  = $vie_locale[$slug];
@@ -808,7 +806,7 @@
                     </div>
                 </div>
 
-                <!-- colonne droite (décalée vers le bas) -->
+                <!-- colonne droite, descendue un peu pour l'effet décalé -->
                 <div class="flex flex-col gap-12 md:pt-48">
                     <?php $carte_vie_locale('annonces', 'rotate-3'); ?>
                     <?php $carte_vie_locale('emplois', 'rotate-2 md:translate-x-6'); ?>
@@ -818,7 +816,7 @@
     </section>
 
     <!-- Espace publicitaire -->
-    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[600px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] pb-24! bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex flex-row-reverse">
             <div class="w-[520px] max-w-full ml-auto mr-10 text-right">
                 <h2 class="titre-section-accueil text-orange text-6xl w-full text-right leading-14 uppercase mt-10 mb-12">Espace publicitaires</h2>
@@ -841,5 +839,42 @@
             </div>
         </div>
     </section>
+    <!-- nous soutenir -->
+    <section id="home-soutenir" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-orange pb-16!">
+        <div class="relative grid grid-cols-1 items-center gap-16 px-4 pt-20 lg:grid-cols-2 lg:gap-20">
+
+            <!-- texte -->
+            <div class="relative flex flex-col items-start">
+                <div class="-rotate-2 mb-6">
+                    <h2 class="titre-section-accueil relative inline-block text-white text-5xl md:text-6xl leading-14 uppercase mb-8">
+                        Nous soutenir
+
+                    </h2>
+                    <p class="soutenir-accueil-reveal max-w-[440px] text-[26px] font-light leading-snug text-white">
+                        Nous soutenir, c’est contribuer à la culture québécoise! Aidez-nous à vous tenir informés de l’actualité. Une radio familiale pour vous, avec vous.
+                    </p>
+                </div>
+                <!-- lien vers la page soutenir -->
+                <a class="soutenir-accueil-reveal mt-10 flex items-center justify-center min-h-16 bg-violet text-white rounded-full btn-press text-2xl font-bold w-[250px]" href="<?php echo esc_url(efc_get_template_page_url('templates/template-soutenir.php', '/soutenir/')); ?>">Faire un don</a>
+            </div>
+
+            <!-- photo -->
+            <div class="soutenir-accueil-reveal relative mt-10 mb-16 lg:mt-0 lg:mb-0">
+                <!-- antenne -->
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/antenne.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-20 -left-6 z-20 w-32 md:-top-24 md:-left-14 md:w-40">
+
+                <img class="relative z-10 aspect-[4/3] w-full rounded-[1.5rem] object-cover grayscale" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/' . rawurlencode('photo-équipe1.png')); ?>" alt="L’équipe de la radio en studio">
+
+                <!-- merci -->
+                <span class="pointer-events-none absolute -bottom-10 right-2 z-20 -rotate-6 text-6xl italic text-white xl:-right-10 xl:text-7xl" style="font-family: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive;" aria-hidden="true">Merci !</span>
+            </div>
+        </div>
+    </section>
+    <!-- vague du bas, la même que celle des nouvelles mais à l'envers -->
+    <svg class="hero-wave full-bleed relative z-10 -mt-px -mb-16 md:-mb-24 block h-16 w-full rotate-180 text-orange md:h-24" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
 </main>
 <?php get_footer(); ?>

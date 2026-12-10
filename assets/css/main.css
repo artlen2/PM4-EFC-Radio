@@ -60,6 +60,7 @@ Version: 1.0
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
     body {
       @apply font-sans;
 
@@ -95,64 +96,61 @@ Version: 1.0
 
 /* contrôle de progression de lecteur en direct */
 
-.live-player-progress {
+.live-player-progress,
+.volume-player-progress {
   appearance: none;
   -webkit-appearance: none;
-  height: 4px;
+  height: 6px;
   border-radius: 9999px;
   background: linear-gradient(
     to right,
     var(--color-orange) 0 var(--progress, 50%),
-    var(--color-violet) var(--progress, 50%) 100%
+    rgb(167 104 244 / 0.35) var(--progress, 50%) 100%
+  );
+}
+
+.volume-player-progress {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--color-white) 0 var(--progress, 50%),
+    rgb(167 104 244 / 0.35) var(--progress, 50%) 100%
   );
 }
 
 .live-player-progress::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border: 0;
   border-radius: 50%;
-  background: var(--color-yellow);
+  background: var(--color-orange);
 }
 
 .live-player-progress::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border: 0;
   border-radius: 50%;
-  background: var(--color-yellow);
+  background: var(--color-orange);
 }
 
-.volume-player-progress {
-  appearance: none;
-  -webkit-appearance: none;
-  height: 4px;
-  border-radius: 9999px;
-  background: linear-gradient(
-    to right,
-    var(--color-beige) 0 var(--progress, 50%),
-    var(--color-violet) var(--progress, 50%) 100%
-  );
-}
-
+/* volume : pas de boule visible, comme la maquette */
 .volume-player-progress::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 12px;
+  width: 0;
   height: 12px;
   border: 0;
-  border-radius: 50%;
-  background: var(--color-yellow);
+  background: transparent;
 }
 
 .volume-player-progress::-moz-range-thumb {
-  width: 12px;
+  width: 0;
   height: 12px;
   border: 0;
-  border-radius: 50%;
-  background: var(--color-yellow);
+  background: transparent;
 }
 
 
@@ -4454,4 +4452,34 @@ img.deco-saut--transform:hover {
 .identite-palette-item:has(+ .identite-palette-item:hover),
 .identite-palette-item:has(+ .identite-palette-item:focus-visible) {
   transform: scale(1.12);
+}
+
+/* nous soutenir (accueil) : le bouton garde l'effet btn-press pendant l'apparition */
+#home-soutenir a.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 300ms;
+}
+
+#home-soutenir a.apparition-defilement.est-visible {
+  transition-delay: var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms;
+}
+
+/* footer : même grandeur que l'ancien scale-120 en lg, mais zoom change vraiment la taille
+   (contrairement à scale), et la largeur max est divisée par 1.2 pour ne jamais dépasser l'écran */
+/* portable (1280 à 1535px) : un peu moins grossi pour que le texte ne se coupe pas ; pas de zoom sous 1280px */
+@media (width >= 80rem) {
+  .footer-card {
+    zoom: 1.1;
+    max-width: min(1440px, calc((100vw - 2rem) / 1.1));
+  }
+}
+@media (width >= 96rem) {
+  .footer-card {
+    zoom: 1.2;
+    max-width: min(1440px, calc((100vw - 2rem) / 1.2));
+  }
 }

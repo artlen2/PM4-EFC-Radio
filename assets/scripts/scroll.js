@@ -21,6 +21,8 @@ const revealTargets = document.querySelectorAll([
   '.soutenir-page .soutenir-reveal',
   '#home-vie-locale h2',
   '#home-vie-locale .carte-vie-locale-reveal',
+  '#home-soutenir h2',
+  '#home-soutenir .soutenir-accueil-reveal',
 ].join(', '));
 
 if (!('IntersectionObserver' in window)) {
