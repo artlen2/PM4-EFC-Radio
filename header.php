@@ -259,47 +259,37 @@
             </button>
         </div>
 
-        <!--  -->
         <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
 
 
-
-
-
+        
         <!-- lecteur en direct -->
-        <div class="fixed inset-x-0 mb-3 bottom-0 z-50 mx-auto grid w-440 p-4 grid-cols-3 items-center gap-2 rounded-full  border-4 border-b-10 border-black bg-purple hover:scale-105 transition-all duration-300 p-1 md:gap-6 lg:gap-8">
+        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-440 items-center gap-2 rounded-full border-4 border-b-10 border-black bg-purple px-5 py-1 md:px-10 min-[1600px]:grid min-[1600px]:grid-cols-3 min-[1600px]:gap-8 min-[1600px]:p-4">
 
-            <div class="flex items-center gap-4 mx-8">
+            <div class="flex min-w-0 flex-1 items-center gap-2 min-[1600px]:mx-8 min-[1600px]:gap-4">
 
                 <!-- img des podacst ici -->
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="ellipse violette" class="w-10 h-10 md:w-12 md:h-12">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="ellipse violette" class="w-10 h-10 shrink-0 min-[1600px]:w-12 min-[1600px]:h-12">
 
-                <p class=" uppercase text-white font-bold ">Podcast #58</p>
-                <p class="rounded-full bg-orange p-2 text-white scale-50 uppercase font-bold">⦁ en ondeS</p>
+                <p class="truncate text-sm uppercase text-white font-bold md:text-base">Podcast #58</p>
+                <p class="flex shrink-0 items-center gap-1 rounded-full bg-orange px-2 py-0.5 text-xs font-bold uppercase text-white whitespace-nowrap">
+                    <span class="meteo-live-dot inline-block size-2 rounded-full bg-white" aria-hidden="true"></span>
+                    <span>En ondes</span>
+                </p>
             </div>
 
 
             <!-- les btn du player -->
-            <div class="absolute flex items-center justify-center gap-1" style="left: 50%; transform: translateX(-50%);">
-                <!-- btn before -->
-                <button class="place-items-center rounded-full scale-50 hover:scale-55 hover:-rotate-12 transition-all duration-300 cursor-pointer" aria-label="Revenir en arrière">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/before.png'); ?>" alt="bouton précédent" class="object-contain md:size-12">
-                </button>
-
+            <div class="ml-auto flex shrink-0 items-center justify-center gap-1 min-[1600px]:ml-0 min-[1600px]:absolute min-[1600px]:left-1/2 min-[1600px]:-translate-x-1/2">
                 <!-- btn player -->
                 <button class="place-items-center rounded-full bg-yellow p-2 text-white scale-80 cursor-pointer btn-press hover:bg-violet transition-all duration-300 border-4 border-black" aria-label="Lire le podcast en direct">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/player.png'); ?>" alt="bouton lecture" class="object-contain scale-50 md:size-12">
-                </button>
-
-                <!-- btn next -->
-                <button class="place-items-center rounded-full scale-50 hover:scale-55 hover:rotate-12 transition-all duration-300 cursor-pointer" aria-label="Passer au podcast suivant">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/next.png'); ?>" alt="bouton suivant" class="object-contain md:size-12">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/player.png'); ?>" alt="bouton lecture" class="object-contain scale-50 size-8 md:size-12">
                 </button>
             </div>
 
 
             <!-- progress bar -->
-            <div class="flex min-w-0 items-center gap-2" style="grid-column: 3;">
+            <div class="hidden min-w-0 items-center gap-2 min-[1600px]:col-start-3 min-[1600px]:flex">
                 <div class="flex min-w-0 flex-1 items-center gap-2">
                     <p class="uppercase text-beige font-bold scale-50">00:00</p>
 
@@ -311,7 +301,7 @@
                 </div>
 
                 <!-- volume controler -->
-                <div class="flex min-w-0 flex-1 items-center gap-2 scale-60">
+                <div class="hidden min-w-0 flex-1 items-center gap-2 scale-60 min-[1600px]:flex">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="icone volume" class="object-contain scale-50 md:size-12">
                     <input type="range" min="0" max="100" value="50" class="min-w-0 w-full h-1 bg-beige rounded-lg appearance-none cursor-pointer dark:bg-purple volume-player-progress">
                 </div>
