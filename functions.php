@@ -255,10 +255,11 @@ function efc_enqueue_scripts()
         [],
         filemtime($disco_confettis_script),
         true
+    );
 
-        // Lecteur radio 
-        $lecteur_script = get_template_directory() . '/assets/scripts/lecteur-radio.js';
-        wp_enqueue_script(
+    // Lecteur radio (sur toutes les pages)
+    $lecteur_script = get_template_directory() . '/assets/scripts/lecteur-radio.js';
+    wp_enqueue_script(
         'efc-lecteur-radio',
         get_template_directory_uri() . '/assets/scripts/lecteur-radio.js',
         [],
@@ -266,11 +267,10 @@ function efc_enqueue_scripts()
         true
     );
     wp_localize_script('efc-lecteur-radio', 'efcLecteur', [
-        'flux'       => get_theme_mod('efc_lecteur_flux', ''),
-        'meta'       => get_theme_mod('efc_lecteur_meta', ''),
+        'flux'        => get_theme_mod('efc_lecteur_flux', 'https://demo.azuracast.com/listen/azuratest_radio/radio.mp3'),
+        'meta'        => get_theme_mod('efc_lecteur_meta', 'https://demo.azuracast.com/api/nowplaying/azuratest_radio'),
         'photoDefaut' => get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp',
     ]);
-    );
 
 
 
@@ -356,7 +356,7 @@ function efc_lecteur_customizer($wp_customize)
         'priority' => 30,
     ]);
 
-    $wp_customize->add_setting('efc_lecteur_flux', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_setting('efc_lecteur_flux', ['default' => 'https://demo.azuracast.com/listen/azuratest_radio/radio.mp3', 'sanitize_callback' => 'esc_url_raw']);
     $wp_customize->add_control('efc_lecteur_flux', [
         'label'       => 'URL du flux audio',
         'description' => 'Ex. : https://serveur.exemple/radio.mp3 (en https)',
@@ -364,7 +364,7 @@ function efc_lecteur_customizer($wp_customize)
         'type'        => 'url',
     ]);
 
-    $wp_customize->add_setting('efc_lecteur_meta', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_setting('efc_lecteur_meta', ['default' => 'https://demo.azuracast.com/api/nowplaying/azuratest_radio', 'sanitize_callback' => 'esc_url_raw']);
     $wp_customize->add_control('efc_lecteur_meta', [
         'label'       => 'URL des métadonnées (titre / artiste)',
         'description' => 'AzuraCast : /api/nowplaying/station — Icecast : /status-json.xsl',

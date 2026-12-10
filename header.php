@@ -120,28 +120,7 @@
                 const searchPanel = document.getElementById('site-search-panel');
                 const searchInput = document.getElementById('header-search-input');
                 const searchClose = document.getElementById('header-search-close');
-                // la ligne colorée suit la boule (progress + volume)
-                document.querySelectorAll('.live-player-progress, .volume-player-progress').forEach((input) => {
-                    const updateProgress = () => {
-                        const min = Number(input.min) || 0;
-                        const max = Number(input.max) || 100;
-                        const pct = ((input.value - min) / (max - min)) * 100;
-                        input.style.setProperty('--progress', pct + '%');
-                    };
-
-                    updateProgress();
-                    input.addEventListener('input', updateProgress);
-                });
-
-                // btn lecture / pause du lecteur
-                const playToggle = document.getElementById('live-player-toggle');
-                playToggle?.addEventListener('click', () => {
-                    const playing = playToggle.getAttribute('aria-pressed') !== 'true';
-                    playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-                    playToggle.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Lire le podcast en direct');
-                    playToggle.querySelector('.live-player-icon-play')?.classList.toggle('hidden', playing);
-                    playToggle.querySelector('.live-player-icon-pause')?.classList.toggle('hidden', !playing);
-                });
+                // (le lecteur radio est géré par assets/scripts/lecteur-radio.js)
 
                 if (!header) return;
 
@@ -301,9 +280,9 @@
             <!-- progression + volume -->
             <div class="flex min-w-0 flex-1 basis-0 items-center justify-end gap-4 max-[1024px]:hidden lg:gap-6">
                 <div class="hidden min-w-0 flex-1 items-center gap-3 lg:flex ml-20">
-                    <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">XXX</span>
-                    <input id="live-player-progress" type="range" min="0" max="100" value="0" aria-label="Progression" class="live-player-progress min-w-0 w-full cursor-pointer">
-                    <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">YYY</span>
+                    <span id="live-player-ecoule" class="shrink-0 font-title text-base font-bold tabular-nums text-beige">--:--</span>
+                    <input id="live-player-progress" type="range" min="0" max="100" value="0" tabindex="-1" aria-label="Progression de la chanson" class="live-player-progress min-w-0 w-full pointer-events-none">
+                    <span id="live-player-duree" class="shrink-0 font-title text-base font-bold tabular-nums text-beige">--:--</span>
                 </div>
 
                 <div class="hidden w-32 shrink-0 items-center gap-3 xl:flex">
