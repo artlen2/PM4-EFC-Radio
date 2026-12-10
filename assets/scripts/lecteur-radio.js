@@ -17,6 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.preload = 'none';
     let enLecture = false;
 
+    // garde l'état play/pause d'une page à l'autre
+    const CLE_ETAT = 'efc-lecture';
+    const sauverEtat = (playing) => localStorage.setItem(CLE_ETAT, playing ? 'play' : 'pause');
+    const etatSauve = localStorage.getItem(CLE_ETAT);
+
     // la ligne colorée suit la boule
     const peindre = (input) => {
         if (!input) return;
@@ -58,9 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (enLecture) {
             audio.muted = !audio.muted;
             majBouton(!audio.muted);
+            sauverEtat(!audio.muted);
             return;
         }
-        demarrer();
+        demarrer().then((ok) => { if (ok) sauverEtat(true); });
     });
 
     // play de base : si le navigateur bloque, on part au premier clic sur la page
@@ -71,11 +77,16 @@ document.addEventListener('DOMContentLoaded', () => {
         demarrer();
     };
 
-    demarrer().then((ok) => {
-        if (ok) return;
-        document.addEventListener('pointerdown', premierClic);
-        document.addEventListener('keydown', premierClic);
-    });
+    // si on avait mis pause, on ne relance pas en changeant de page
+    if (etatSauve === 'pause') {
+        majBouton(false);
+    } else {
+        demarrer().then((ok) => {
+            if (ok) return;
+            document.addEventListener('pointerdown', premierClic);
+            document.addEventListener('keydown', premierClic);
+        });
+    }
 
     audio.addEventListener('error', () => {
         enLecture = false;

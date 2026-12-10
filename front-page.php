@@ -337,48 +337,55 @@
             <!-- annonce -->
             <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
                 <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
-                <h3 class="text-3xl uppercase mb-3 text-black relative z-10">Avertissements en vigueur</h3>
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
-                <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/alert.png'); ?>" alt="#" class="deco-saut w-35 absolute -top-15 left-0">
+                <?php if ($meteo_date) : ?>
+                    <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html($meteo_date); ?></p>
+                <?php else : ?>
+                    <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html(wp_date('j F Y')); ?></p>
+                <?php endif; ?>
 
-                    <?php if ($meteo_date) : ?>
-                        <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html($meteo_date); ?></p>
-                    <?php else : ?>
-                        <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html(wp_date('j F Y')); ?></p>
-                    <?php endif; ?>
+                <?php if ($meteo_announcement) : ?>
+                    <h3 class="text-3xl uppercase mb-3 text-black relative z-10">Avertissements en vigueur</h3>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
+                    <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
 
-                    <?php if ($meteo_announcement) : ?>
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/alert.png'); ?>" alt="#" class="deco-saut w-35 absolute -top-15 left-0">
+
                         <p class="text-black text-[1.25rem]"><?php echo nl2br(esc_html($meteo_announcement)); ?></p>
                     <?php else : ?>
-                        <p class="text-black text-[1.25rem]">Aucun avertissement météo n'est actuellement en vigueur en Matanie.
-                            <br>
-                            <br>
-                            Planifiez vos déplacements en toute tranquillité et consultez ici les conditions météorologiques complètes en temps réel, les prévisions détaillées et l'état du réseau routier.
-                        </p>
-                    <?php endif; ?>
 
-                </div>
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
+                        <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[350px] -translate-y-10">
 
-            </div>
-            <!-- état des routes -->
-            <div class="relative z-10 h-[400px] lg:h-full">
-                <div class="carte-routes h-full">
-                    <div class="carte-routes__inner">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                        <!-- notre bouton Québec 511, placé par-dessus celui de Google Maps -->
-                        <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
-                            <p class="text-sm pl-2">Ouvrir Québec 511</p>
-                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                                <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
-                            </svg>
-                        </a>
+
+
+                            <p class="text-black text-[1.35rem] pt-5">Aucun avertissement météo n'est actuellement en vigueur en Matanie.
+                                <br>
+                                <br>
+                                Planifiez vos déplacements en toute tranquillité et consultez ici les conditions météorologiques complètes en temps réel, les prévisions détaillées et l'état du réseau routier.
+                            </p>
+                        <?php endif; ?>
+
+                        </div>
+
                     </div>
-                </div>
+                    <!-- état des routes -->
+                    <div class="relative z-10 h-[400px] lg:h-full">
+                        <div class="carte-routes h-full">
+                            <div class="carte-routes__inner">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d49965.67457830342!2d-67.56261623299348!3d48.83919038373369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sca!4v1795459922725!5m2!1sfr!2sca" width="100%" style="border:0; display:block; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                <!-- notre bouton Québec 511, placé par-dessus celui de Google Maps -->
+                                <a class="btn-quebec511" href="https://www.quebec511.info/fr/Carte/Default.aspx" target="_blank" rel="noopener noreferrer">
+                                    <p class="text-sm pl-2">Ouvrir Québec 511</p>
+                                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                        <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
 
+                    </div>
             </div>
-        </div>
 
     </section>
 
@@ -816,7 +823,13 @@
     </section>
 
     <!-- Espace publicitaire -->
-    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) min-h-[600px] pb-24! bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <!-- vague jaune en svg qui descend par-dessus la section (le clip-path buggait) -->
+    <svg class="hero-wave full-bleed relative z-20 -mt-px -mb-16 md:-mb-24 block h-16 w-full rotate-180 text-yellow md:h-24" viewBox="0 0 1440 100"
+        preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor"
+            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+    </svg>
+    <section id="home-upcoming" class="relative z-10 min-h-[600px] pt-28 md:pt-36 pb-24 bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex flex-row-reverse">
             <div class="w-[520px] max-w-full ml-auto mr-10 text-right">
                 <h2 class="titre-section-accueil text-orange text-6xl w-full text-right leading-14 uppercase mt-10 mb-12">Espace publicitaires</h2>
