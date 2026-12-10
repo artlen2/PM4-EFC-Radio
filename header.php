@@ -271,8 +271,6 @@
             </button>
         </div>
 
-        <div class="pointer-events-none absolute inset-x-0 -bottom-1 z-20 h-2 bg-yellow" aria-hidden="true"></div>
-
 
 
         <!-- lecteur en direct -->
@@ -281,13 +279,13 @@
             <!-- infos du podcast -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
                 <!-- img des podacst ici -->
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Ellipse10.png'); ?>" alt="" class="size-10 shrink-0 rounded-full object-cover md:size-14">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp'); ?>" alt="" class="size-10 shrink-0 rounded-[3px] object-cover md:size-14">
 
-                <p class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Podcast #58</p>
+                <p class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Nom d'émission</p>
 
                 <p class="hidden shrink-0 items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-white whitespace-nowrap sm:flex">
                     <span class="meteo-live-dot inline-block size-2 rounded-full bg-white" aria-hidden="true"></span>
-                    <span>En ondes</span>
+                    <span>En direct</span>
                 </p>
             </div>
 
@@ -304,10 +302,10 @@
             </button>
 
             <!-- progression + volume -->
-            <div class="flex min-w-0 flex-1 basis-0 items-center justify-end gap-4 lg:gap-6">
+            <div class="flex min-w-0 flex-1 basis-0 items-center justify-end gap-4 max-[1024px]:hidden lg:gap-6">
                 <div class="hidden min-w-0 flex-1 items-center gap-3 lg:flex ml-20">
                     <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">XXX</span>
-                    <input id="live-player-progress" type="range" min="0" max="100" value="58" aria-label="Progression" class="live-player-progress min-w-0 w-full cursor-pointer">
+                    <input id="live-player-progress" type="range" min="0" max="100" value="0" aria-label="Progression" class="live-player-progress min-w-0 w-full cursor-pointer">
                     <span class="shrink-0 font-title text-base font-bold tabular-nums text-beige">YYY</span>
                 </div>
 
@@ -315,7 +313,7 @@
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="" class="size-4">
 
-                    <input type="range" min="0" max="100" value="60" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
+                    <input type="range" min="0" max="100" value="100" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
                 </div>
             </div>
         </div>
