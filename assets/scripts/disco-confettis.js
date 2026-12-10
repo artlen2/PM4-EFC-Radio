@@ -3,9 +3,35 @@
 
 
 let animationSecousseDisco;
+const discoConfettiTriggers = document.querySelectorAll('.disco-confettis-trigger');
+const maxDiscoBursts = 5;
+const discoCooldownDuration = 8000;
+let discoBurstsRemaining = maxDiscoBursts;
+let discoCoolingDown = false;
 
-document.querySelectorAll('.disco-confettis-trigger').forEach((button) => {
+const startDiscoCooldown = () => {
+  discoCoolingDown = true;
+  discoConfettiTriggers.forEach((trigger) => {
+    trigger.setAttribute('aria-disabled', 'true');
+    trigger.classList.add('is-cooling-down');
+  });
+
+  window.setTimeout(() => {
+    discoBurstsRemaining = maxDiscoBursts;
+    discoCoolingDown = false;
+    discoConfettiTriggers.forEach((trigger) => {
+      trigger.removeAttribute('aria-disabled');
+      trigger.classList.remove('is-cooling-down');
+    });
+  }, discoCooldownDuration);
+};
+
+discoConfettiTriggers.forEach((button) => {
   button.addEventListener('click', () => {
+    if (discoCoolingDown) {
+      return;
+    }
+
     {
       animationSecousseDisco?.cancel();
       animationSecousseDisco = button.animate(
@@ -107,6 +133,11 @@ document.querySelectorAll('.disco-confettis-trigger').forEach((button) => {
         ],
         Math.random() > 0.75
       );
+    }
+
+    discoBurstsRemaining -= 1;
+    if (discoBurstsRemaining === 0) {
+      startDiscoCooldown();
     }
   });
 });
