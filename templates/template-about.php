@@ -808,7 +808,7 @@ $about_section_art = [
 
                 <h2 id="partenaires-title" class="about-partners__title font-title font-black uppercase">
 
-                    Partenaires
+                    NOS RÉSEAUX
 
                 </h2>
 
