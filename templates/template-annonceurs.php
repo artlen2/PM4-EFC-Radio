@@ -185,6 +185,7 @@ get_header(); ?>
                             alt="texture de point overlay"
                             class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 max-md:top-70  absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
 
+                        <!-- teste pour voir si ca fonctionne -->
 
 
                     </div>
