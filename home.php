@@ -18,21 +18,6 @@ $filters = [
     'sport'      => 'Sport',
 ];
 
-$category_colors = [
-    'communaute' => ['background' => '#702A86', 'foreground' => '#FEFDFD'],
-    'culturel'   => ['background' => '#EA6666', 'foreground' => '#0F0E0F'],
-    'politique'  => ['background' => '#7EACD3', 'foreground' => '#0F0E0F'],
-    'sport'      => ['background' => '#FFD04A', 'foreground' => '#0F0E0F'],
-];
-$category_color_style = static function (string $slug) use ($category_colors): string {
-    $colors = $category_colors[$slug] ?? ['background' => '#540D6E', 'foreground' => '#FEFDFD'];
-    return sprintf(
-        '--actualites-category-background: %s; --actualites-category-foreground: %s;',
-        $colors['background'],
-        $colors['foreground']
-    );
-};
-
 
 $blog_page_id = (int) get_option('page_for_posts');
 $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : home_url('/');
@@ -61,36 +46,28 @@ $news = $wp_query;
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
 </svg>
 
-<main class="actualites-page relative isolate overflow-x-clip bg-orange py-12 font-sans text-white">
-    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt=""
-            class="meteo-icon-float donation-float-delayed absolute top-36 left-[2%] w-16 opacity-70">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star.png')); ?>" alt=""
-            class="meteo-cloud-float absolute top-[34rem] right-[3%] w-20 opacity-75">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt=""
-            class="meteo-icon-float absolute top-[72rem] left-[3%] w-14 opacity-60">
-    </div>
+<main class="overflow-x-clip bg-orange py-12 font-sans text-black">
+    <div class="container mx-auto px-4">
 
-    <div class="relative z-10 container mx-auto px-4">
-
-        <h1 id="titre-section-accueil" class="programme-titre-spotlight actualites-title-spotlight mb-10 max-w-full text-left font-title text-5xl font-black leading-tight text-beige sm:mb-12 sm:text-6xl lg:text-7xl">
-            Venez voir les dernières actualités ici !
-        </h1>
+ <h1 id="titre-section-accueil" class="about-mission__title font-title font-black class="mb-8 text-left text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl m-15 text-black">
+            Venez voir les dernières actualités ici !  </h1>
 
       
         <nav class="mb-12 flex flex-wrap gap-3 px-6" aria-label="Filtrer les nouvelles">
             <a href="<?php echo esc_url($blog_url); ?>"
                 <?php echo $current === '' ? 'aria-current="page"' : ''; ?>
-                class="actualites-filter cursor-pointer rounded-full btn-press px-5 py-2 font-bold hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
-                style="--actualites-category-background: #fdbe00; --actualites-category-foreground: #0f0e0f;">
+                class="cursor-pointer rounded-full btn-press px-5 py-2 font-bold hover:bg-yellow
+                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
+                       <?php echo $current === '' ? 'bg-yellow' : 'bg-white'; ?>">
                 Tous
             </a>
 
             <?php foreach ($filters as $slug => $label) : ?>
                 <a href="<?php echo esc_url(add_query_arg('categorie', $slug, $blog_url)); ?>"
                     <?php echo $current === $slug ? 'aria-current="page"' : ''; ?>
-                    class="actualites-filter cursor-pointer rounded-full btn-press px-5 py-2 font-bold hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
-                    style="<?php echo esc_attr($category_color_style($slug)); ?>">
+                    class="cursor-pointer rounded-full btn-press px-5 py-2 font-bold hover:bg-yellow
+                           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
+                           <?php echo $current === $slug ? 'bg-yellow' : 'bg-white'; ?>">
                     <?php echo esc_html($label); ?>
                 </a>
             <?php endforeach; ?>
@@ -112,8 +89,7 @@ $news = $wp_query;
                                     class="mb-3 flex list-none flex-wrap gap-2 p-0"
                                     aria-label="Catégories">
                                     <?php foreach ($card_categories as $card_category) : ?>
-                                        <li class="actualites-category max-w-full rounded-full border px-3 py-1 text-xs font-bold leading-tight wrap-anywhere"
-                                            style="<?php echo esc_attr($category_color_style($card_category->slug)); ?>">
+                                        <li class="max-w-full rounded-full border border-purple bg-purple px-3 py-1 text-xs font-bold leading-tight text-white wrap-anywhere">
                                             <?php echo esc_html($card_category->name); ?>
                                         </li>
                                     <?php endforeach; ?>
@@ -173,7 +149,9 @@ $news = $wp_query;
             </div>
 
             <!-- Pagination (keeps the active filter in the links) -->
-            <nav class="actualites-pagination mt-12 flex flex-wrap justify-center gap-3 px-6"
+            <nav class="mt-12 flex flex-wrap justify-center gap-2 px-6
+                        [&_.page-numbers]:rounded-full [&_.page-numbers]:bg-white [&_.page-numbers]:px-4 [&_.page-numbers]:py-2 [&_.page-numbers]:font-bold
+                        [&_a.page-numbers:hover]:bg-yellow [&_.current]:bg-yellow"
                 aria-label="Pagination">
                 <?php
                 echo paginate_links([
