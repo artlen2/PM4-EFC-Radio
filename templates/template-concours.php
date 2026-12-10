@@ -1,6 +1,6 @@
 <?php
 /*
- * Single — Concours
+ * Template — Concours
  */
 get_header();
 
