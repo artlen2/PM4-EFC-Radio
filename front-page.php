@@ -473,7 +473,7 @@
             $cartes = array_slice($emissions_du_jour, $depart, 4);
         ?>
 
-            <div class="carrousel-emissions-accueil flex items-end gap-3 overflow-x-auto pb-4 mt-12"
+            <div class="carrousel-emissions-accueil flex items-end gap-3 overflow-x-auto px-4 pt-4 pb-4 mt-8"
                 role="region" aria-label="Émissions du jour" tabindex="0">
                 <?php foreach ($cartes as $carte) :
                     // vrai si c'est l'émission en cours
@@ -494,7 +494,7 @@
                 ?>
                     <!-- card (plus large si en cours) -->
                     <a href="<?php echo esc_url(get_permalink($carte['id'])); ?>"
-                        class="carte-emission-accueil shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?>">
+                        class="carte-emission-accueil group shrink-0 no-underline <?php echo $est_en_cours ? 'est-en-cours' : ''; ?>">
 
                         <!-- heure (violet si en cours) -->
                         <p class="archivo mb-2 text-3xl <?php echo $est_en_cours ? 'text-violet' : 'text-gray-400'; ?>">
@@ -505,7 +505,7 @@
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
-                                    class="carte-emission-accueil__image h-full shrink-0 object-cover">
+                                    class="carte-emission-accueil__image block h-full w-full object-cover">
                             <?php endif; ?>
 
                             <?php
@@ -813,6 +813,31 @@
                     <?php $carte_vie_locale('annonces', 'rotate-3'); ?>
                     <?php $carte_vie_locale('emplois', 'rotate-2 md:translate-x-6'); ?>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Espace publicitaire -->
+    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[600px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+        <div class="flex flex-row-reverse">
+            <div class="w-[520px] max-w-full ml-auto mr-10 text-right">
+                <h2 class="titre-section-accueil text-orange text-6xl w-full text-right leading-14 uppercase mt-10 mb-12">Espace publicitaires</h2>
+                <p class="mt-2 w-full text-[26px]  font-light leading-snug text-black">
+                    Merci à nos partenaires! Ces commerces et organismes d’ici font vivre votre radio communautaire. Vous aussi, faites rayonner votre entreprise sur nos ondes.
+                </p>
+
+                <!-- lien vers tarifs -->
+                <a class="mt-6 ml-auto flex items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold w-[250px]" href="<?php echo esc_url(efc_get_template_page_url('templates/template-annonceurs.php', '/annonceurs/')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-10 p-4 max-w-[600px] md:max-w-[800px] place-items-center">
+                <?php for ($i = 1; $i <= 8; $i++) :
+                    $logo = get_field($i === 1 ? 'logo' : 'logo' . $i);
+                    if (empty($logo['url'])) {
+                        continue;
+                    }
+                ?>
+                    <img class="max-h-28 object-contain transition-transform duration-300 ease-in-out hover:scale-105" src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt'] ?: $logo['title']); ?>">
+                <?php endfor; ?>
             </div>
         </div>
     </section>
