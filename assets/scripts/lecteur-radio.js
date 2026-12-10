@@ -1,5 +1,3 @@
-// Lecteur radio en direct : lecture, volume, titre / artiste / pochette, progression
-// Les URL viennent de Apparence > Personnaliser > Lecteur radio (window.efcLecteur, voir functions.php)
 document.addEventListener('DOMContentLoaded', () => {
     const cfg = window.efcLecteur || {};
     const $ = (id) => document.getElementById(id);
@@ -19,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.preload = 'none';
     let enLecture = false;
 
-    /* ---------- ligne colorée des sliders ---------- */
+    // la ligne colorée suit la boule
     const peindre = (input) => {
         if (!input) return;
         const min = Number(input.min) || 0;
@@ -27,50 +25,64 @@ document.addEventListener('DOMContentLoaded', () => {
         input.style.setProperty('--progress', ((input.value - min) / (max - min)) * 100 + '%');
     };
 
-    /* ---------- 1. Lecture / pause ---------- */
+    // btn play / pause
     const majBouton = (playing) => {
         toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        toggle.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Écouter la radio en direct');
+        toggle.setAttribute('aria-label', playing ? 'Couper le son' : 'Écouter la radio en direct');
         toggle.querySelector('.live-player-icon-play')?.classList.toggle('hidden', playing);
         toggle.querySelector('.live-player-icon-pause')?.classList.toggle('hidden', !playing);
     };
 
-    toggle.addEventListener('click', async () => {
+    const demarrer = async () => {
         if (!cfg.flux) {
-            console.warn('Lecteur : aucune URL de flux (Apparence > Personnaliser > Lecteur radio)');
-            return;
+            console.warn('Lecteur : pas d\'URL de flux');
+            return false;
         }
+        if (enLecture) return true;
 
-        if (enLecture) {
-            // On coupe vraiment le flux (sinon il continue de télécharger)
-            enLecture = false;
-            audio.pause();
-            audio.removeAttribute('src');
-            audio.load();
-            majBouton(false);
-            return;
-        }
-
-        // On recharge le flux à chaque play pour revenir au direct
         audio.src = cfg.flux;
+        audio.muted = false;
         try {
             await audio.play();
             enLecture = true;
             majBouton(true);
+            return true;
         } catch (err) {
-            console.error('Lecture impossible :', err);
             majBouton(false);
+            return false;
         }
+    };
+
+    toggle.addEventListener('click', () => {
+        // pause = mute, play = remet le son
+        if (enLecture) {
+            audio.muted = !audio.muted;
+            majBouton(!audio.muted);
+            return;
+        }
+        demarrer();
+    });
+
+    // play de base : si le navigateur bloque, on part au premier clic sur la page
+    const premierClic = (e) => {
+        if (toggle.contains(e.target)) return;
+        document.removeEventListener('pointerdown', premierClic);
+        document.removeEventListener('keydown', premierClic);
+        demarrer();
+    };
+
+    demarrer().then((ok) => {
+        if (ok) return;
+        document.addEventListener('pointerdown', premierClic);
+        document.addEventListener('keydown', premierClic);
     });
 
     audio.addEventListener('error', () => {
-        if (!enLecture) return; // erreur normale quand on vide la source en pause
-        console.error('Le flux a coupé ou est introuvable :', cfg.flux);
         enLecture = false;
         majBouton(false);
     });
 
-    /* ---------- 2. Volume (mémorisé entre les pages) ---------- */
+    // volume
     if (volume) {
         const sauve = localStorage.getItem('efc-volume');
         if (sauve !== null) volume.value = sauve;
@@ -84,12 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
         volume.addEventListener('input', appliquerVolume);
     }
 
-    /* ---------- 3. Titre / artiste / pochette ---------- */
-    // Transforme la réponse AzuraCast ou Icecast en { titre, artiste, photo, ecoule, duree }
+    // titre / artiste / photo (AzuraCast ou Icecast)
     const lireMeta = (data) => {
-        if (Array.isArray(data)) data = data[0]; // AzuraCast /api/nowplaying (toutes stations)
+        if (Array.isArray(data)) data = data[0];
 
-        if (data?.now_playing) { // AzuraCast
+        if (data?.now_playing) {
             const np = data.now_playing;
             return {
                 titre: np.song?.title,
@@ -100,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         }
 
-        if (data?.icestats) { // Icecast : "Artiste - Titre"
+        if (data?.icestats) {
             let source = data.icestats.source;
             if (Array.isArray(source)) source = source[0];
             const morceaux = (source?.title || '').split(' - ');
@@ -112,8 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return {};
     };
 
-    let debutChanson = null; // timestamp (ms) du début de la chanson
-    let dureeChanson = 0;    // secondes
+    let debutChanson = null;
+    let dureeChanson = 0;
 
     const majMeta = async () => {
         if (!cfg.meta) return;
@@ -137,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    /* ---------- 4. Progression de la chanson ---------- */
+    // progression
     const format = (s) => {
         s = Math.max(0, Math.floor(s));
         return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -147,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!progress) return;
 
         if (debutChanson === null || !dureeChanson) {
-            // Pas d'info de durée (ex. Icecast) : barre vide
             progress.value = 0;
             if (elEcoule) elEcoule.textContent = '--:--';
             if (elDuree) elDuree.textContent = '--:--';
@@ -157,7 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (elEcoule) elEcoule.textContent = format(ecoule);
             if (elDuree) elDuree.textContent = format(dureeChanson);
 
-            // Chanson finie : on va chercher la suivante tout de suite
             if (ecoule >= dureeChanson) {
                 debutChanson = null;
                 majMeta();
@@ -168,6 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tic();
     majMeta();
-    setInterval(majMeta, 15000); // nouvelle chanson ? on revérifie aux 15 s
-    setInterval(tic, 1000);      // la barre avance chaque seconde
+    setInterval(majMeta, 15000);
+    setInterval(tic, 1000);
 });

@@ -120,7 +120,6 @@
                 const searchPanel = document.getElementById('site-search-panel');
                 const searchInput = document.getElementById('header-search-input');
                 const searchClose = document.getElementById('header-search-close');
-                // (le lecteur radio est géré par assets/scripts/lecteur-radio.js)
 
                 if (!header) return;
 

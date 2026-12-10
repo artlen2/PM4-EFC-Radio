@@ -257,7 +257,7 @@ function efc_enqueue_scripts()
         true
     );
 
-    // Lecteur radio (sur toutes les pages)
+    // lecteur radio
     $lecteur_script = get_template_directory() . '/assets/scripts/lecteur-radio.js';
     wp_enqueue_script(
         'efc-lecteur-radio',
@@ -267,8 +267,8 @@ function efc_enqueue_scripts()
         true
     );
     wp_localize_script('efc-lecteur-radio', 'efcLecteur', [
-        'flux'        => get_theme_mod('efc_lecteur_flux', 'https://demo.azuracast.com/listen/azuratest_radio/radio.mp3'),
-        'meta'        => get_theme_mod('efc_lecteur_meta', 'https://demo.azuracast.com/api/nowplaying/azuratest_radio'),
+        'flux'        => get_theme_mod('efc_lecteur_flux') ?: 'https://demo.azuracast.com/listen/azuratest_radio/radio.mp3',
+        'meta'        => get_theme_mod('efc_lecteur_meta') ?: 'https://demo.azuracast.com/api/nowplaying/azuratest_radio',
         'photoDefaut' => get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp',
     ]);
 
@@ -346,9 +346,7 @@ function efc_enqueue_scripts()
 }
 add_action("wp_enqueue_scripts", "efc_enqueue_scripts");
 
-/*
- * Lecteur radio : réglages modifiables dans Apparence > Personnaliser
- */
+// lecteur radio : Apparence > Personnaliser
 function efc_lecteur_customizer($wp_customize)
 {
     $wp_customize->add_section('efc_lecteur', [
