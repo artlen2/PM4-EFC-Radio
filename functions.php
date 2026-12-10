@@ -65,7 +65,58 @@ if (function_exists('acf_add_local_field_group')) {
         'position' => 'normal',
         'style' => 'seamless',
     ]);
+
+    acf_add_local_field_group([
+        'key' => 'group_vitrine_newsletter',
+        'title' => 'Vitrine — infolettre',
+        'fields' => [
+            [
+                'key' => 'field_vitrine_newsletter_title',
+                'label' => 'Titre de l’infolettre',
+                'name' => 'vitrine_newsletter_title',
+                'type' => 'text',
+                'default_value' => 'Les nouvelles qui font vibrer la région',
+            ],
+            [
+                'key' => 'field_vitrine_newsletter_description',
+                'label' => 'Texte de l’infolettre',
+                'name' => 'vitrine_newsletter_description',
+                'type' => 'textarea',
+                'rows' => 3,
+                'default_value' => 'Recevez les nouvelles de la communauté, les rendez-vous à venir et les histoires de chez nous.',
+            ],
+        ],
+        'location' => [[[
+            'param' => 'post_type',
+            'operator' => '==',
+            'value' => 'vitrine',
+        ]]],
+        'position' => 'normal',
+        'style' => 'seamless',
+    ]);
 }
+
+// fonction pour le plugin mailpoet(en gros ca permet davoir une vrai infolettre mis faut configurer le plugin)
+add_action('admin_init', static function () {
+    register_setting('general', 'efc_mailpoet_form_id', [
+        'type'              => 'integer',
+        'sanitize_callback' => 'absint',
+        'default'           => 0,
+    ]);
+
+    add_settings_field(
+        'efc_mailpoet_form_id',
+        'Formulaire MailPoet',
+        static function () {
+            printf(
+                '<input name="efc_mailpoet_form_id" id="efc_mailpoet_form_id" type="number" min="0" step="1" value="%s" class="small-text">',
+                esc_attr((string) get_option('efc_mailpoet_form_id', 0))
+            );
+            echo '<p class="description">ID du formulaire MailPoet à afficher dans la section infolettre des fiches vitrine.</p>';
+        },
+        'general'
+    );
+});
 
 function efc_enqueue_scripts()
 {
@@ -153,13 +204,46 @@ function efc_enqueue_scripts()
         );
     }
 
-    if (is_front_page() || is_page_template('templates/template-identite.php') || is_page_template('templates/template-annonceurs.php') || is_page_template('templates/template-programmation.php') || is_page_template('templates/template-soutenir.php') || is_page('programmation') || is_page('soutenir') || is_singular('programme')) {
+    if (is_singular('vitrine')) {
+        $vitrine_vectors_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';
+        wp_enqueue_script(
+            'efc-vitrine-vectors',
+            get_template_directory_uri() . '/assets/scripts/soutenir-mascotte.js',
+            [],
+            filemtime($vitrine_vectors_script),
+            true
+        );
+    }
+
+    if (is_front_page() || is_home() || is_singular('vitrine') || is_page_template('templates/template-about.php') || is_page_template('templates/template-identite.php') || is_page_template('templates/template-annonceurs.php') || is_page_template('templates/template-programmation.php') || is_page_template('templates/template-soutenir.php') || is_page_template('templates/template-concours.php') || is_page('programmation') || is_page('soutenir') || is_singular('programme')) {
         $scroll_reveal_script = get_template_directory() . '/assets/scripts/scroll.js';
         wp_enqueue_script(
             'efc-scroll',
             get_template_directory_uri() . '/assets/scripts/scroll.js',
             [],
             filemtime($scroll_reveal_script),
+            true
+        );
+    }
+
+    // charge les animations de la page communauté
+
+    if (is_page_template('templates/template-concours.php')) {
+        $communaute_title_animation_script = get_template_directory() . '/assets/scripts/carousel-accueil.js';
+        wp_enqueue_script(
+            'efc-communaute-title-animation',
+            get_template_directory_uri() . '/assets/scripts/carousel-accueil.js',
+            [],
+            filemtime($communaute_title_animation_script),
+            true
+        );
+
+        $communaute_mascot_script = get_template_directory() . '/assets/scripts/mascotte-meteo.js';
+        wp_enqueue_script(
+            'efc-communaute-mascot',
+            get_template_directory_uri() . '/assets/scripts/mascotte-meteo.js',
+            [],
+            filemtime($communaute_mascot_script),
             true
         );
     }
@@ -218,6 +302,17 @@ function efc_enqueue_scripts()
             get_template_directory_uri() . '/assets/scripts/programme-personnage.js',
             [],
             filemtime($programme_interactions_script),
+            true
+        );
+    }
+
+    if (is_home()) {
+        $news_title_spotlight_script = get_template_directory() . '/assets/scripts/programme-title-spotlight.js';
+        wp_enqueue_script(
+            'efc-news-title-spotlight',
+            get_template_directory_uri() . '/assets/scripts/programme-title-spotlight.js',
+            [],
+            filemtime($news_title_spotlight_script),
             true
         );
     }

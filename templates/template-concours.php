@@ -93,7 +93,7 @@ if (!isset($vitrine_tabs[$active_vitrine])) {
 $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['benevolat'])) : '';
 ?>
 
-<main class="overflow-x-clip bg-[#f8f7f3] font-sans text-black">
+<main class="communaute-page overflow-x-clip bg-[#f8f7f3] font-sans text-black">
 
     <!-- ============================================================
          1. VITRINE LOCALE (Fond papier texturé — Masonry & Cartes unifiées)
@@ -195,7 +195,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
             <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <h2 class="mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-purple sm:text-5xl lg:text-6xl">
+                    <h2 class="communaute-reveal titre-section-accueil mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-purple sm:text-5xl lg:text-6xl">
                         Vitrine locale
                     </h2>
                     <p class="max-w-2xl text-base leading-relaxed text-black/80 sm:text-lg">
@@ -270,7 +270,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                 $v_sous_titre = $get_acf('vitrine_sous_titre', $v_post->ID);
                                 $v_contact    = $get_acf('vitrine_contact', $v_post->ID);
                             ?>
-                                <li class="min-w-0">
+                                <li class="communaute-reveal min-w-0">
                                     <article class="group overflow-hidden rounded-3xl border-2 border-black bg-white shadow-[0_5px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1">
                                         <?php if ($v_img_url) : ?>
                                             <a href="<?php echo esc_url($v_url); ?>" class="relative block aspect-[16/10] overflow-hidden border-b-2 border-black bg-beige">
@@ -398,8 +398,13 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     </aside>
                 <?php endif; ?>
 
-                <div class="min-w-0 flex-1">
-                    <h2 class="mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-white sm:text-5xl lg:text-6xl">
+                <div class="relative min-w-0 flex-1">
+                    <?php if ($star_orange) : ?>
+                        <img src="<?php echo esc_url($star_orange); ?>" alt=""
+                            class="meteo-icon-float donation-float-delayed pointer-events-none absolute -top-2 -left-48 z-0 hidden w-24 lg:block"
+                            aria-hidden="true">
+                    <?php endif; ?>
+                    <h2 class="communaute-reveal titre-section-accueil mb-3 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-white sm:text-5xl lg:text-6xl">
                         Radio Bingo
                     </h2>
                     <p class="mb-8 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg lg:mb-10">
@@ -416,10 +421,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                         Horaires
                                     </h3>
                                 </div>
-                                <div class="relative flex flex-col items-center px-6 py-10 text-center">
+                                <div class="communaute-reveal relative flex flex-col items-center px-6 py-10 text-center">
                                     <?php if ($star_beige) : ?>
                                         <img src="<?php echo esc_url($star_beige); ?>" alt=""
-                                            class="pointer-events-none absolute top-3 right-3 w-11 sm:w-12"
+                                            class="meteo-icon-float pointer-events-none absolute top-3 right-3 w-11 sm:w-12"
                                             aria-hidden="true">
                                     <?php endif; ?>
 
@@ -444,22 +449,22 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         </div>
 
                         <!-- Bulle blanche RÈGLEMENTS + Personnage3.png posée sur le bord supérieur -->
-                        <div class="relative mt-24 lg:col-span-7 lg:mt-16">
+                        <div class="communaute-reveal relative mt-24 lg:col-span-7 lg:mt-16">
                             <?php if ($ellipse_purp) : ?>
                                 <img src="<?php echo esc_url($ellipse_purp); ?>" alt=""
-                                    class="pointer-events-none absolute -top-24 right-4 z-0 w-32 sm:-top-28 sm:right-6 sm:w-36"
+                                    class="meteo-cloud-float pointer-events-none absolute -top-24 right-4 z-0 w-32 sm:-top-28 sm:right-6 sm:w-36"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_mascotte) : ?>
                                 <img src="<?php echo esc_url($star_mascotte); ?>" alt=""
-                                    class="pointer-events-none absolute -top-28 right-10 z-0 w-44 sm:-top-32 sm:right-14 sm:w-52"
+                                    class="meteo-icon-float pointer-events-none absolute -top-28 right-10 z-0 w-44 sm:-top-32 sm:right-14 sm:w-52"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_orange) : ?>
                                 <img src="<?php echo esc_url($star_orange); ?>" alt=""
-                                    class="pointer-events-none absolute -top-12 -right-8 z-0 hidden w-24 sm:block"
+                                    class="meteo-icon-float donation-float-delayed pointer-events-none absolute -top-12 -right-8 z-0 hidden w-24 sm:block"
                                     aria-hidden="true">
                             <?php endif; ?>
 
@@ -527,6 +532,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     ?>
 
     <section id="achat-cartes" class="relative overflow-hidden bg-orange text-white">
+        <?php if ($megaphone_url) : ?>
+            <img src="<?php echo esc_url($megaphone_url); ?>" alt=""
+                class="meteo-cloud-float pointer-events-none absolute -top-28 -left-16 z-20 w-64 sm:w-72 md:-top-32 md:-left-12 md:w-80 lg:-top-40 lg:w-[28rem]"
+                aria-hidden="true">
+        <?php endif; ?>
         <div class="relative container mx-auto px-10 py-14 md:py-20">
             <!-- Cercle décoratif derrière le titre -->
             <div class="pointer-events-none absolute top-6 left-[55%] hidden h-44 w-44 rounded-full bg-white/15 lg:block" aria-hidden="true"></div>
@@ -538,18 +548,12 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <div class="relative w-full max-w-xs">
                         <?php if ($star_yellow) : ?>
                             <img src="<?php echo esc_url($star_yellow); ?>" alt=""
-                                class="pointer-events-none absolute -bottom-10 -left-10 z-0 w-40"
-                                aria-hidden="true">
-                        <?php endif; ?>
-
-                        <?php if ($megaphone_url) : ?>
-                            <img src="<?php echo esc_url($megaphone_url); ?>" alt=""
-                                class="pointer-events-none absolute -top-12 -left-12 z-20 w-40 sm:w-48"
+                                class="meteo-icon-float donation-float-delayed pointer-events-none absolute -bottom-10 -left-10 z-0 w-40"
                                 aria-hidden="true">
                         <?php endif; ?>
 
                         <?php if ($studio_img_url) : ?>
-                            <figure class="relative z-10 m-0 aspect-square overflow-hidden rounded-3xl shadow-md">
+                            <figure class="communaute-reveal relative z-10 m-0 aspect-square overflow-hidden rounded-3xl shadow-md">
                                 <img src="<?php echo esc_url($studio_img_url); ?>"
                                     alt="Équipe en studio à la Radio Communautaire de La Matanie"
                                     class="h-full w-full object-cover"
@@ -561,10 +565,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                 <!-- Titre + Texte + Bouton Acheter -->
                 <div class="lg:col-span-5">
-                    <h2 class="mb-4 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-white sm:text-5xl">
+                    <h2 class="communaute-reveal titre-section-accueil mb-4 block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-white sm:text-5xl">
                         Vente de cartes en ligne
                     </h2>
-                    <p class="mb-8 max-w-xl text-base leading-relaxed text-white/95 sm:text-lg">
+                    <p class="communaute-reveal mb-8 max-w-xl text-base leading-relaxed text-white/95 sm:text-lg">
                         <?php echo esc_html($get_acf('bingo_achat_intro', false, 'Nous soutenir, c’est contribuer à la culture québécoise ! Procurez-vous vos cartes de Radio Bingo en ligne pour le prochain tirage.')); ?>
                     </p>
 
@@ -585,7 +589,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     <?php if ($cassette_url) : ?>
                         <img src="<?php echo esc_url($cassette_url); ?>"
                             alt="Mascotte cassette audio"
-                            class="w-48 max-w-full sm:w-60"
+                            class="deco-saut w-48 max-w-full sm:w-60"
                             loading="lazy">
                     <?php endif; ?>
                 </div>
@@ -668,11 +672,18 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 <!-- Mascotte Boombox retournée vers la droite -->
                 <div class="flex justify-center lg:col-span-4 lg:justify-start">
                     <?php if ($boombox_url) : ?>
-                        <img src="<?php echo esc_url($boombox_url); ?>"
-                            alt="Mascotte boombox de la radio"
-                            class="w-60 max-w-full drop-shadow-md sm:w-72 lg:w-84"
-                            style="transform: scaleX(-1);"
-                            loading="lazy">
+                        <button type="button" class="programme-hero__mascot mascotte-concours-accueil"
+                            style="width: clamp(15rem, 26vw, 21rem); flex-basis: clamp(15rem, 26vw, 21rem);"
+                            aria-label="Faire sauter la mascotte">
+                            <img src="<?php echo esc_url($boombox_url); ?>"
+                                alt=""
+                                class="programme-hero__mascot-image drop-shadow-md"
+                                aria-hidden="true"
+                                loading="lazy">
+                            <span class="programme-hero__note programme-hero__note--one" aria-hidden="true">♪</span>
+                            <span class="programme-hero__note programme-hero__note--two" aria-hidden="true">♫</span>
+                            <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
+                        </button>
                     <?php endif; ?>
                 </div>
 
@@ -682,7 +693,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
                             <path d="M24 6L6 2M22 18L2 18M24 30L6 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
                         </svg>
-                        <h2 class="block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
+                        <h2 class="communaute-reveal titre-section-accueil block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
                             Concours en cours
                         </h2>
                         <svg class="pointer-events-none absolute -top-1 -right-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
@@ -690,7 +701,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         </svg>
                     </div>
 
-                    <p class="mb-10 max-w-xl text-base leading-relaxed text-black/85 sm:text-lg">
+                    <p class="communaute-reveal mb-10 max-w-xl text-base leading-relaxed text-black/85 sm:text-lg">
                         <?php echo esc_html($get_acf('concours_intro', false, 'Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.')); ?>
                     </p>
 
@@ -707,7 +718,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     $offset = ($idx % 2 === 0) ? 'md:ml-12 md:mr-0' : 'md:ml-0 md:mr-12';
                                 }
                             ?>
-                                <article class="relative rounded-2xl bg-white p-4 shadow-md sm:p-5 <?php echo esc_attr($offset); ?>">
+                                <article class="communaute-reveal relative rounded-2xl bg-white p-4 shadow-md sm:p-5 <?php echo esc_attr($offset); ?>">
                                     <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                                         <?php if (has_post_thumbnail($c_post->ID)) : ?>
                                             <div class="h-44 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
@@ -752,7 +763,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                             <?php endforeach; ?>
                         </div>
                     <?php else : ?>
-                        <div class="max-w-xl rounded-2xl bg-white p-6 shadow-md sm:p-8">
+                        <div class="communaute-reveal max-w-xl rounded-2xl bg-white p-6 shadow-md sm:p-8">
                             <span class="mb-3 inline-block rounded-full bg-violet px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                                 Bientôt
                             </span>
@@ -793,10 +804,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         <span class="mb-4 inline-block rounded-full bg-purple px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
                             Implication
                         </span>
-                        <h2 class="mb-4 font-title text-3xl font-black uppercase leading-tight text-black sm:text-4xl">
+                        <h2 class="communaute-reveal titre-section-accueil mb-4 font-title text-3xl font-black uppercase leading-tight text-black sm:text-4xl">
                             Devenir bénévole
                         </h2>
-                        <p class="text-base leading-relaxed text-black/85">
+                        <p class="communaute-reveal text-base leading-relaxed text-black/85">
                             <?php echo esc_html($get_acf('benevolat_intro', false, 'Donnez un coup de main à l’animation, au Radio Bingo ou lors de nos événements locaux !')); ?>
                         </p>
                     </div>
@@ -808,7 +819,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     </ul>
                 </div>
 
-                <div class="p-8 lg:col-span-7 lg:p-10">
+                <div class="communaute-reveal p-8 lg:col-span-7 lg:p-10">
                     <?php if ($benevolat_status === 'succes') : ?>
                         <div role="status" data-benevolat-alert class="mb-6 rounded-2xl border-2 border-black bg-yellow p-4 text-sm font-bold text-black transition-opacity duration-500 sm:text-base">
                             Merci ! Votre candidature bénévole a bien été envoyée.

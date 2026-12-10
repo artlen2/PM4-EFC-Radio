@@ -64,9 +64,9 @@ $project_copy = [
             <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
         </button>
         <div class="programme-hero__content mx-auto max-w-6xl">
-            <h1 class="programme-heading font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
-                Programmation
-            </h1>
+     <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
+               Programmation
+           </h1>
             <p class="mt-4 max-w-2xl pr-18 text-base font-semibold leading-relaxed text-white/80 sm:text-lg md:pr-0 pb-5">
                 Découvrez nos émissions locales, nos chroniques culturelles et les rendez-vous musicaux qui font vibrer La Matanie tout au long de la semaine.
             </p>
