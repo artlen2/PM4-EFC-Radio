@@ -23,7 +23,7 @@
       </div>
 
       <!-- contact -->
-      <div class="flex flex-col gap-4 text-black">
+      <div class="flex flex-col gap-4 text-black ml-40">
         <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">Contact</h3>
         <p class="text-lg">Matane (Québec)</p>
         <p class="text-lg">418 000-0000</p>

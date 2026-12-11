@@ -14,7 +14,7 @@
     $meteo = function_exists('efc_get_meteo') ? efc_get_meteo() : null;
 
     ?>
-    <section id="section-meteo" class="section-meteo flow-root relative z-0 -mt-14 md:-mt-22 pt-14 md:pt-28" style="background: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>') right top / auto 100% no-repeat var(--color-beige);">
+    <section id="section-meteo" class="section-meteo flow-root relative z-0 -mt-14 md:-mt-22 pt-14 md:pt-28" style="--fond-meteo: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>'); --fond-meteo-mobile: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/ciel mobile.png'); ?>');">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 items-start px-4 py-12">
 
             <!-- titre et texte -->
@@ -336,12 +336,15 @@
             </div>
             <!-- annonce -->
             <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
+                <?php if($meteo_date) :?>
                 <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
-
-                <?php if ($meteo_date) : ?>
-                    <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html($meteo_date); ?></p>
                 <?php else : ?>
-                    <p class="font-bold archivo text-white text-right  text-2xl uppercase"><?php echo esc_html(wp_date('j F Y')); ?></p>
+                <h2 class="titre-section-accueil text-6xl uppercase mb-3 text-orange-light w-90 relative z-10 mt-3">État des routes</h2>
+                <?php endif; ?>
+                <?php if ($meteo_date) : ?>
+                    <p class="relative z-10 font-bold archivo text-white text-right text-2xl uppercase"><?php echo esc_html($meteo_date); ?></p>
+                <?php else : ?>
+                    <p class="relative z-10 font-bold archivo text-[#3d3b3b] text-left text-3xl uppercase"><?php echo esc_html(wp_date('j F Y')); ?></p>
                 <?php endif; ?>
 
                 <?php if ($meteo_announcement) : ?>
@@ -354,8 +357,8 @@
                         <p class="text-black text-[1.25rem]"><?php echo nl2br(esc_html($meteo_announcement)); ?></p>
                     <?php else : ?>
 
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
-                        <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[350px] -translate-y-10">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-0 w-175 absolute top-20 -right-10 ">
+                        <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[270px] translate-y-0">
 
 
 
@@ -397,10 +400,10 @@
     </div>
 
     <!-- programmation -->
-    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) h-[884px] md:h-[916px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) pb-28 md:pb-0 md:h-[916px] bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex">
-            <h2 class="titre-section-accueil text-violet text-6xl w-110 ml-auto text-right leading-14 uppercase mt-10">Prochaines émissions</h2>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="micro-emissions-flottant w-60 -mt-20 translate-y-13 scale-110">
+            <h2 class="titre-section-accueil text-violet text-5xl leading-12 md:text-6xl md:leading-14 w-auto md:w-110 ml-auto text-right uppercase mt-10">Prochaines émissions</h2>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/micro.png'); ?>" alt="micro" class="micro-emissions-flottant w-32 md:w-60 shrink-0 -mt-10 md:-mt-20 translate-y-13 scale-110">
         </div>
         <!-- 4 cartes d'émissions, celle en ondes est la 2e -->
         <?php
@@ -538,19 +541,19 @@
         <path fill="currentColor"
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
-    <section id="home-news" class="relative z-10 bg-violet bg-cover bg-center pb-16 md:pb-24">
+    <section id="home-news" class="relative z-10 overflow-x-clip bg-violet bg-cover bg-center pb-16 md:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-[28rem_1fr] gap-16 px-4 py-12 items-start">
             <!-- titre et texte -->
             <div class="-rotate-3 mt-3 ">
                 <div class="flex items-end gap-3 mb-12">
 
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone-orange.png'); ?>" alt="img-nouvelles" class="deco-saut deco-saut--transform w-110 absolute translate-y-75 -translate-x-60 rotate-2">
-                    <h2 class="titre-section-accueil text-white text-6xl w-110 text-right leading-14 uppercase relative left-25">Dernières nouvelles</h2>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone-orange.png'); ?>" alt="img-nouvelles" class="deco-saut deco-saut--transform w-48 md:w-110 absolute translate-y-40 -translate-x-10 md:translate-y-75 md:-translate-x-60 rotate-2">
+                    <h2 class="titre-section-accueil text-white text-5xl leading-12 md:text-6xl md:leading-14 w-full md:w-110 text-right uppercase relative md:left-25">Dernières nouvelles</h2>
                 </div>
-                <p class="text-[26px] font-light ml-10 text-white w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
+                <p class="text-xl md:text-[26px] font-light md:ml-10 text-white w-full md:w-[500px]">Restez branchés sur ce qui fait vibrer La Matanie :
                     actualités locales, vie communautaire, culture et sport.
                     Toute l'info de chez nous, racontée par votre radio.</p>
-                <div class="flex items-center gap-4 mt-12 ml-[35px] rotate-3">
+                <div class="flex items-center gap-4 mt-12 md:ml-[35px] rotate-3">
                     <!-- lien vers nouvelles -->
                     <a class="flex shrink-0 w-[250px] items-center justify-center min-h-16 bg-white rounded-full btn-press text-2xl font-bold" href="<?php echo esc_url(get_post_type_archive_link('post')); ?>" target="_blank" rel="noopener noreferrer">Voir plus</a>
 
@@ -623,13 +626,16 @@
             ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
         $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
         ?>
-        <!-- image de plage en fondu à gauche -->
+        <!-- image de plage en fondu à gauche (ordi) -->
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block">
+        <!-- image de plage en fond de toute la section (mobile) -->
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage mobile.png'); ?>" alt="" aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top lg:hidden">
 
         <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_34rem] gap-16 px-4 py-12 items-center">
             <!-- cartes des concours (colonne de gauche) -->
-            <div class="flex flex-col gap-6 w-[80%] min-w-0 max-w-[800px] justify-self-start">
+            <div class="order-2 lg:order-none flex flex-col gap-6 w-full lg:w-[80%] min-w-0 max-w-[800px] justify-self-start">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
                         <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="home-contest-card flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
@@ -654,20 +660,20 @@
             </div>
 
             <!-- titre, texte et bouton (colonne de droite) -->
-            <div class="relative flex flex-col items-end text-right text-black">
+            <div class="order-1 lg:order-none relative flex flex-col items-end text-right text-black">
                 <!-- radio et points -->
-                <div class="relative mr-24 h-[300px] w-[340px]">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 ">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="deco-saut deco-saut--transform absolute left-1/2 top-[35%] w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
+                <div class="relative mr-10 lg:mr-24 h-[200px] w-[220px] lg:h-[300px] lg:w-[340px]">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-135 object-contain translate-x-30 translate-15 meteo-sun-spin">
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true" class="deco-saut deco-saut--transform absolute left-1/2 top-[35%] w-[100px] lg:w-[140px] -translate-x-1/2 -translate-y-25 rotate-20">
                 </div>
                 <!-- titre + point d'exclamation -->
-                <div class="relative -mt-36 flex items-center gap-3 -translate-x-25">
-                    <h2 class="titre-section-accueil text-black text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="deco-saut w-[150px] rotate-6">
+                <div class="relative -mt-24 lg:-mt-36 flex items-center gap-3 lg:-translate-x-25">
+                    <h2 class="titre-section-accueil text-black text-5xl lg:text-6xl text-right leading-[0.95] uppercase whitespace-nowrap">Concours<br>&amp; Radio Bingo</h2>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/2fleches.png'); ?>" alt="" aria-hidden="true" class="deco-saut w-[80px] lg:w-[150px] rotate-6">
                 </div>
-                <p class="mt-6 w-full text-[26px] font-light leading-snug text-black z-10">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
+                <p class="mt-6 w-full text-xl lg:text-[26px] font-light leading-snug text-black z-10">Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.</p>
                 <!-- mascotte qui regarde le bouton -->
-                <div class="mt-2 flex w-full items-center justify-between pl-12">
+                <div class="mt-2 flex w-full items-center justify-between lg:pl-12">
                     <button type="button" class="programme-hero__mascot mascotte-concours-accueil" aria-label="Faire sauter la mascotte">
                         <img class="programme-hero__mascot-image translate-y-18 translate-x-20"
                             src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Personnage.png'); ?>"
@@ -676,7 +682,7 @@
                         <span class="programme-hero__note programme-hero__note--two" aria-hidden="true">♫</span>
                         <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
                     </button>
-                    <a class="flex shrink-0 w-[250px] items-center justify-center min-h-14 rounded-full bg-violet text-2xl font-bold text-white btn-press -mt-10" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
+                    <a class="flex shrink-0 w-[180px] lg:w-[250px] items-center justify-center min-h-14 rounded-full bg-violet text-xl lg:text-2xl font-bold text-white btn-press lg:-mt-10" href="<?php echo esc_url($url_concours); ?>">Voir plus</a>
                 </div>
             </div>
         </div>
@@ -809,7 +815,7 @@
                     </div>
                     <div class="relative">
                         <?php $carte_vie_locale('avis-deces', '-rotate-3 md:-translate-x-6'); ?>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/flowers 1.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -bottom-40 -right-28 z-20 hidden w-74 md:block">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/flowers 1.png'); ?>" alt="" aria-hidden="true" class="deco-saut absolute -bottom-43 -right-45 z-30 hidden w-74 md:block">
                     </div>
                 </div>
 
@@ -824,12 +830,12 @@
 
     <!-- Espace publicitaire -->
     <!-- vague jaune en svg qui descend par-dessus la section (le clip-path buggait) -->
-    <svg class="hero-wave full-bleed relative z-20 -mt-px -mb-16 md:-mb-24 block h-16 w-full rotate-180 text-yellow md:h-24" viewBox="0 0 1440 100"
+    <svg class="hero-wave full-bleed relative z-20 -mt-5 -mb-12 md:-mb-24 block h-16 w-full rotate-180 z-10 text-yellow md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
-    <section id="home-upcoming" class="relative z-10 min-h-[600px] pt-28 md:pt-36 pb-24 bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+    <section id="home-upcoming" class="relative z-10 min-h-[600px] pt-28 md:pt-36 pb-32 bg-[#fff] bg-cover bg-center" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex flex-row-reverse">
             <div class="w-[520px] max-w-full ml-auto mr-10 text-right">
                 <h2 class="titre-section-accueil text-orange text-6xl w-full text-right leading-14 uppercase mt-10 mb-12">Espace publicitaires</h2>
@@ -874,9 +880,9 @@
             <!-- photo -->
             <div class="soutenir-accueil-reveal relative mt-10 mb-16 lg:mt-0 lg:mb-0">
                 <!-- antenne -->
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/antenne.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-20 -left-6 z-20 w-32 md:-top-24 md:-left-14 md:w-40">
+                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/antenne.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-20 left-10 z-20 w-32 md:-top-24 md:w-40">
 
-                <img class="relative z-10 aspect-[4/3] w-full rounded-[1.5rem] object-cover grayscale" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/' . rawurlencode('photo-équipe1.png')); ?>" alt="L’équipe de la radio en studio">
+                <img class="relative z-10 aspect-[4/3] translate-x-28  w-[80%] rounded-[1.5rem] object-cover grayscale" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/photo-équipe1.png'); ?>" alt="L’équipe de la radio en studio">
 
                 <!-- merci -->
                 <span class="pointer-events-none absolute -bottom-10 right-2 z-20 -rotate-6 text-6xl italic text-white xl:-right-10 xl:text-7xl" style="font-family: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive;" aria-hidden="true">Merci !</span>

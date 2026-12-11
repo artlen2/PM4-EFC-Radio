@@ -131,6 +131,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 : { titre: morceaux[0] };
         }
 
+        // Radio Paradise (ou tout JSON simple avec title / artist / cover)
+        if (data?.title || data?.artist) {
+            return {
+                titre: data.title,
+                artiste: data.artist,
+                photo: data.cover_med || data.cover,
+            };
+        }
+
         return {};
     };
 

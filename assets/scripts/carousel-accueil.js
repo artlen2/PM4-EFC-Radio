@@ -87,6 +87,13 @@ document.querySelectorAll('.carrousel-emissions-accueil').forEach((carousel) => 
     });
   });
 
+  // tablette (carrousel qui défile) : on l'ouvre sur l'émission en cours, pas sur celle d'avant
+  // (sur mobile les cartes sont en colonne, donc rien à faire)
+  const enCours = carousel.querySelector('.est-en-cours');
+  if (enCours && carousel.scrollWidth > carousel.clientWidth) {
+    carousel.scrollLeft += enCours.getBoundingClientRect().left - carousel.getBoundingClientRect().left - 16;
+  }
+
   carousel.addEventListener('mouseleave', () => selectCard(null));
   carousel.addEventListener('focusout', (event) => {
     if (!carousel.contains(event.relatedTarget)) {

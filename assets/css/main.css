@@ -1336,10 +1336,10 @@ main.programme-single {
   text-transform: uppercase;
   cursor: pointer;
   transition:
-    transform 180ms ease,
-    background 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease;
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 300ms ease,
+    color 300ms ease,
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .programme-day:hover {
@@ -1491,10 +1491,11 @@ main.programme-single {
   rotate: -0.8deg;
   transition:
     opacity 180ms ease,
-    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    translate 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    rotate 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
   animation: programme-card-enter 500ms both;
 }
 
@@ -1599,15 +1600,17 @@ main.programme-single {
   font-weight: 900;
   text-decoration: none;
   transition:
-    background 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+    background 300ms ease,
+    color 300ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .programme-card__button:hover {
   background: var(--programme-yellow);
   color: var(--color-black);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 3px 4px 0 var(--color-black);
 }
 
 .programme-card__news {
@@ -1656,19 +1659,20 @@ main.programme-single {
 
 @media (hover: hover) and (pointer: fine) {
   .programme-card:hover {
-    transform: translateY(-4px) rotate(-0.35deg);
+    transform: translateY(-8px) scale(1.012);
     rotate: -1.2deg;
     box-shadow: 10px 13px 0 var(--color-purple);
   }
 
   .programme-card:hover .programme-card__news img {
-    transform: scale(1.035);
+    transform: scale(1.07);
     filter: saturate(1.08);
   }
 
   .programme-card--right:hover {
-    transform: translateY(-4px) rotate(0.35deg);
+    transform: translateY(-8px) scale(1.012);
     rotate: 1.2deg;
+    box-shadow: -10px 13px 0 var(--color-purple);
   }
 }
 
@@ -3118,14 +3122,22 @@ main.container > *:not(.w-screen, .full-bleed) {
     97.917% calc(var(--wave-h) * 0.875),
     98.958% calc(var(--wave-h) * 0.719),
     100% calc(var(--wave-h) * 0.5),
-    100% 100%,
-    0% 100%
+    100% calc(100% + var(--clip-bas, 0px)),
+    0% calc(100% + var(--clip-bas, 0px))
   );
 }
 @media (width >= 48rem) {
   .clip-waves2 {
     --wave-h: 2.4rem;
   } /* 40% de md:h-24 */
+}
+
+/* vie locale : les fleurs dépassent par-dessus la vague jaune du bas */
+#home-vie-locale {
+  --clip-bas: 30rem; /* le clip-path s'étire sous la section */
+  z-index: 30;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* footer qui remonte sous la vague juste avant lui (le fond texturé passe derrière la vague) */
@@ -3511,6 +3523,15 @@ body.admin-bar #site-header {
 /* ========== Météo dynamique ========== */
 .section-meteo {
   isolation: isolate;
+  /* images passées en variables par front-page.php */
+  background: var(--fond-meteo) right top / auto 100% no-repeat var(--color-beige);
+}
+
+/* mobile et tablette : le ciel couvre toute la largeur (météo + état des routes) */
+@media (max-width: 1023px) {
+  .section-meteo {
+    background: var(--fond-meteo-mobile) center top / cover no-repeat var(--color-beige);
+  }
 }
 
 #home-contests {
@@ -3847,6 +3868,46 @@ body.admin-bar #site-header {
   margin-inline: 0.75rem; /* espace pour le scale au survol */
 }
 
+/* mobile : les cartes une en dessous de l'autre, pleine largeur (rien ne dépasse) */
+@media (width < 48rem) {
+  .carrousel-emissions-accueil {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+    touch-action: auto;
+  }
+
+  .carrousel-emissions-accueil .carte-emission-accueil,
+  .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .carte-emission-accueil__visuel {
+    height: 160px;
+  }
+
+  /* pas de survol sur un téléphone : on garde un peu de grossissement seulement */
+  .carte-emission-accueil:hover .carte-emission-accueil__visuel,
+  .carte-emission-accueil:focus-visible .carte-emission-accueil__visuel {
+    scale: 1.02;
+  }
+
+  .carte-emission-accueil.est-en-cours .carte-emission-accueil__visuel {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .carte-emission-accueil.est-en-cours .carte-emission-accueil__image {
+    width: 100%;
+    height: 180px;
+  }
+
+  .carte-emission-accueil.est-en-cours .carte-emission-accueil__details {
+    flex: 1 1 auto;
+  }
+}
+
 @media (width >= 80rem) {
   /* les 4 cartes tiennent : pas besoin de scroll, donc rien n'est coupé au survol */
   .carrousel-emissions-accueil {
@@ -4026,6 +4087,18 @@ body.admin-bar #site-header {
 
 .programme-card.apparition-defilement {
   animation: none;
+  /* garde la transition fluide du survol (sinon .apparition-defilement l'écrase) */
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.programme-card.apparition-defilement.est-visible {
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms;
 }
 
 /* cards concours accueil : garde la transition du zoom au survol */

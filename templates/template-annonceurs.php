@@ -45,15 +45,15 @@ get_header(); ?>
             <!-- asset décoratif bouquet de fleur -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/flowers 1.png"
                 alt="asset bonhomme"
-                class="max-md:hidden w-60 absolute top-378 left-50 -rotate-12  z-20  deco-saut ">
+                class="max-md:hidden w-60 absolute top-377 left-50 -rotate-12  z-20  deco-saut ">
 
 
             <!-- asset décoratif personnage -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Personnage2.png"
                 alt="asset bonhomme"
-                class="max-md:hidden w-60 absolute top-280 left-290 donation-float z-20 ">
+                class="max-md:hidden w-60 absolute top-255 left-250 donation-float z-20 ">
 
-            <!-- asset décoratif etoile jaune -->
+            <!-- asset décoratif jaune -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star5.png"
                 alt="texture de point overlay"
                 class="max-md:hidden w-30 absolute top-350 right-50 -rotate-15 meteo-sun-spin z-20   ">
@@ -61,7 +61,7 @@ get_header(); ?>
             <!-- asset décoratif etoile blanche  -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star.png"
                 alt="texture de point overlay"
-                class="max-md:hidden w-30 absolute top-270 left-60 -rotate-15 meteo-sun-spin z-20 ">
+                class="max-md:hidden w-25 absolute top-285 left-65 -rotate-15 meteo-sun-spin z-20 ">
 
 
 
@@ -95,7 +95,7 @@ get_header(); ?>
                 ];
                 ?>
 
-                <div class="annonceurs-plan-table overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out">
+                <div class="annonceurs-plan-table overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:scale-102 transition-transform duration-300 ease-out">
                     <!-- En-tête vague -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
@@ -154,7 +154,7 @@ get_header(); ?>
 
 
         <!-- nous joindre -->
-        <section class="bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 md:px-8 py-8 md:py-24 overflow-hidden md:overflow-visible">
+        <section class="bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 md:px-8 py-8 md:py-13 overflow-hidden md:overflow-visible">
 
             <!-- asset décoratif soleil  -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/soleil.png"
@@ -171,27 +171,26 @@ get_header(); ?>
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                             alt="" aria-hidden="true"
-                            class="w-30 self-end z-20  md:w-38 md:absolute md:-top-10 md:right-56">
+                            class="w-34 self-end z-20  md:w-42 md:absolute md:-top-10 md:right-50 object-cover object-bottom h-[60%]">
 
-                        <h2 class="text-5xl top-0 md:text-6xl titre-section-accueil titre-section-accueil--meteo text-violet rotate-[-3deg]   ">On jase?</h2>
+                        <h2 class="text-5xl top-0 md:text-6xl lg:text-7xl titre-section-accueil titre-section-accueil--meteo text-violet rotate-[-3deg]   ">On jase?</h2>
 
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                             alt="main qui tient un téléphone"
-                            class="rotate-[30deg] w-32 mt-6  donation-float md:mt-0 md:w-50 md:ml-30 ">
+                            class="rotate-[30deg] w-32 mt-6  donation-float md:mt-0 md:w-50 lg:w-60 md:ml-30 ">
 
                         <!-- asset décoratif -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="texture de point overlay"
-                            class="rotate-[30deg]  w-100 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 max-md:top-70  absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
+                            class="rotate-[30deg]  w-100 lg:w-110 max-md:w-64 max-md:left-1/2 max-md:-translate-x-1/2 max-md:top-70  absolute top-20 mix-blend-overlay brightness-1000 scale-90   ">
 
-                        <!-- teste pour voir si ca fonctionne -->
 
 
                     </div>
 
                     <div class="ml-50 max-md:ml-0 relative z-10">
-                        <div class="bg-violet w-full hover:-rotate-2 hover:scale-102 transition-transform duration-300 ease-in-out   md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-72 [-webkit-mask-size:100%_70%] mask-size-[100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
+                        <div class="bg-violet w-full hover:scale-102 transition-transform duration-300 ease-out md:w-150 p-14 md:p-12 pb-16 md:pb-24 md:pr-[35%] min-h-72 [-webkit-mask-size:100%_70%] mask-size-[100%_70%] md:[-webkit-mask-size:100%_70%] md:[mask-size:100%_70%]"
                             style="-webkit-mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         mask-image: url('<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Union.png');
                         -webkit-mask-position: center; mask-position: center;

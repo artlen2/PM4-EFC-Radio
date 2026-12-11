@@ -267,8 +267,9 @@ function efc_enqueue_scripts()
         true
     );
     wp_localize_script('efc-lecteur-radio', 'efcLecteur', [
-        'flux'        => get_theme_mod('efc_lecteur_flux') ?: 'https://playerservices.streamtheworld.com/api/livestream-redirect/CJBRFM_SRC.mp3',
-        'meta'        => get_theme_mod('efc_lecteur_meta', ''),
+        'flux'        => get_theme_mod('efc_lecteur_flux') ?: EFC_FLUX_DEFAUT,
+        // on passe par notre route REST (le navigateur bloque souvent l'API de la radio : CORS)
+        'meta'        => efc_lecteur_meta_url() ? rest_url('efc/v1/en-ondes') : '',
         'photoDefaut' => get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp',
     ]);
 
@@ -346,6 +347,36 @@ function efc_enqueue_scripts()
 }
 add_action("wp_enqueue_scripts", "efc_enqueue_scripts");
 
+// lecteur radio : flux et métadonnées par défaut (Boxradio.nl, pop, sur AzuraCast : titre, artiste, pochette et progression)
+define('EFC_FLUX_DEFAUT', 'https://a1.asurahosting.com/listen/boxradio.nl/radio.mp3');
+define('EFC_META_DEFAUT', 'https://a1.asurahosting.com/api/nowplaying/boxradio.nl');
+
+function efc_lecteur_meta_url()
+{
+    return get_theme_mod('efc_lecteur_meta') ?: EFC_META_DEFAUT;
+}
+
+// route REST qui va chercher les métadonnées côté serveur (cache de 10 s)
+// doc : https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/
+add_action('rest_api_init', function () {
+    register_rest_route('efc/v1', '/en-ondes', [
+        'methods'             => 'GET',
+        'permission_callback' => '__return_true',
+        'callback'            => function () {
+            $data = get_transient('efc_en_ondes');
+            if ($data === false) {
+                $rep = wp_remote_get(efc_lecteur_meta_url(), ['timeout' => 5]);
+                if (is_wp_error($rep) || wp_remote_retrieve_response_code($rep) !== 200) {
+                    return new WP_Error('efc_meta', 'Métadonnées indisponibles', ['status' => 502]);
+                }
+                $data = json_decode(wp_remote_retrieve_body($rep), true);
+                set_transient('efc_en_ondes', $data, 10);
+            }
+            return rest_ensure_response($data);
+        },
+    ]);
+});
+
 // lecteur radio : Apparence > Personnaliser
 function efc_lecteur_customizer($wp_customize)
 {
@@ -354,7 +385,7 @@ function efc_lecteur_customizer($wp_customize)
         'priority' => 30,
     ]);
 
-    $wp_customize->add_setting('efc_lecteur_flux', ['default' => 'https://playerservices.streamtheworld.com/api/livestream-redirect/CJBRFM_SRC.mp3', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_setting('efc_lecteur_flux', ['default' => EFC_FLUX_DEFAUT, 'sanitize_callback' => 'esc_url_raw']);
     $wp_customize->add_control('efc_lecteur_flux', [
         'label'       => 'URL du flux audio',
         'description' => 'Ex. : https://serveur.exemple/radio.mp3 (en https)',
@@ -362,10 +393,10 @@ function efc_lecteur_customizer($wp_customize)
         'type'        => 'url',
     ]);
 
-    $wp_customize->add_setting('efc_lecteur_meta', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_setting('efc_lecteur_meta', ['default' => EFC_META_DEFAUT, 'sanitize_callback' => 'esc_url_raw']);
     $wp_customize->add_control('efc_lecteur_meta', [
-        'label'       => 'URL des métadonnées (titre / artiste)',
-        'description' => 'AzuraCast : /api/nowplaying/station — Icecast : /status-json.xsl',
+        'label'       => 'URL des métadonnées (titre / artiste / pochette)',
+        'description' => 'AzuraCast : /api/nowplaying/station — Icecast : /status-json.xsl — Radio Paradise : /api/now_playing?chan=0',
         'section'     => 'efc_lecteur',
         'type'        => 'url',
     ]);
