@@ -220,11 +220,12 @@
 
             <?php if (!is_front_page()) : ?>
                 <!-- Titre des autres pages -->
-                <div class="relative z-10 mt-2 px-6 md:absolute md:inset-x-0 md:bottom-[14%] lg:bottom-[18%] md:mt-0 md:pl-[20%] md:pr-8">
+                <div class="relative z-10 -mt-3 px-6 md:absolute md:inset-x-0 md:bottom-[calc(14%+20px)] lg:bottom-[calc(18%+20px)] md:mt-0 md:pl-[20%] md:pr-8">
                     <p class="inter max-w-[min(90vw,48rem)] break-words text-3xl -rotate-3 font-extrabold leading-tight text-violet sm:text-4xl md:text-6xl">
                         <?php
-                        if (is_singular('post')) {
-                            echo esc_html(wp_trim_words(get_the_title(), 5, '…'));
+                        if (is_singular() && !is_page()) {
+                            // Tous les single : titre limité pour ne pas déborder du hero
+                            echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_title()), 5, '…'));
                         } elseif (is_singular()) {
                             echo esc_html(get_the_title());
                         } elseif (is_home()) {
@@ -261,7 +262,7 @@
                 <div class="min-w-0">
                     <div class="flex min-w-0 items-center gap-2">
                         <p id="live-player-titre" class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Radio en direct</p>
-                        <span class="shrink-0 rounded-lg bg-yellow px-2 py-1 font-title text-xs font-black leading-none text-black md:px-2.5 md:py-1.5 md:text-base">88,5 FM</span>
+                        <span class="shrink-0 rounded-xl bg-yellow px-2 py-1 font-title text-xs font-black leading-none text-black md:px-2.5 md:py-1.5 md:text-base">88,5 FM</span>
                     </div>
                     <p id="live-player-artiste" class="truncate text-xs font-semibold text-beige md:text-sm"></p>
                 </div>

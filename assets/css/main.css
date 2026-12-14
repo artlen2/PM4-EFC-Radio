@@ -4086,6 +4086,24 @@ body.admin-bar #site-header {
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
 }
 
+/* page Communauté : certaines cibles ont des translate-* Tailwind (cartes concours),
+   donc on les garde et on fait monter l'élément avec top */
+.communaute-reveal.apparition-defilement {
+  position: relative;
+  top: 1.5rem;
+  translate: var(--tw-translate-x, 0) var(--tw-translate-y, 0);
+  transition:
+    opacity 650ms ease,
+    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 420ms ease-in-out;
+}
+
+.communaute-reveal.apparition-defilement.est-visible {
+  top: 0;
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
+}
+
 .programme-card.apparition-defilement {
   animation: none;
   /* garde la transition fluide du survol (sinon .apparition-defilement l'écrase) */
@@ -4817,6 +4835,12 @@ img.deco-saut--transform:hover {
   .apparition-defilement {
     opacity: 1;
     translate: none;
+    transition: none;
+  }
+
+  .communaute-reveal.apparition-defilement {
+    top: 0;
+    translate: var(--tw-translate-x, 0) var(--tw-translate-y, 0);
     transition: none;
   }
 }

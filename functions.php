@@ -323,6 +323,7 @@ function efc_enqueue_scripts()
         is_page_template('templates/template-soutenir.php') ||
         is_page_template('templates/template-programmation.php') ||
         is_page_template('templates/template-about.php') ||
+        is_page_template('templates/template-concours.php') ||
         is_page('programmation')
     ) {
         $soutenir_mascotte_script = get_template_directory() . '/assets/scripts/soutenir-mascotte.js';

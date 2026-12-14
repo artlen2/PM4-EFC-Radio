@@ -23,6 +23,7 @@ const revealTargets = document.querySelectorAll([
   '#home-vie-locale .carte-vie-locale-reveal',
   '#home-soutenir h2',
   '#home-soutenir .soutenir-accueil-reveal',
+  '.communaute-page .communaute-reveal',
 ].join(', '));
 
 if (!('IntersectionObserver' in window)) {

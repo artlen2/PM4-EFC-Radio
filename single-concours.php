@@ -46,69 +46,114 @@ $now_ts       = current_time('timestamp');
         $start_dt  = $parse_scf_datetime($start_raw);
         $end_dt    = $parse_scf_datetime($end_raw);
 
-        $is_upcoming = $start_dt && $now_ts < $start_dt->getTimestamp();
-        $is_ended    = $end_dt && $now_ts > $end_dt->getTimestamp();
+        $start_ts = $start_dt ? $start_dt->getTimestamp() : 0;
+        $end_ts   = $end_dt ? $end_dt->getTimestamp() : 0;
+
+        $is_upcoming = $start_ts && $now_ts < $start_ts;
+        $is_ended    = $end_ts && $now_ts > $end_ts;
+
+        if ($is_ended) {
+            $status_label = 'Terminé';
+            $status_class = 'bg-black text-white';
+            $status_note  = 'Ce concours est terminé. Merci à toutes les personnes qui ont participé !';
+        } elseif ($is_upcoming) {
+            $status_label = 'À venir';
+            $status_class = 'bg-violet text-white';
+            $status_note  = 'Débute dans ' . human_time_diff($now_ts, $start_ts);
+        } else {
+            $status_label = 'En cours';
+            $status_class = 'bg-orange text-white';
+            $status_note  = $end_ts ? 'Il reste ' . human_time_diff($now_ts, $end_ts) . ' pour participer' : 'Participez dès maintenant !';
+        }
+
+        $has_image = has_post_thumbnail();
     ?>
-        <article class="container mx-auto px-8 py-12 md:py-16">
+        <article class="container mx-auto max-w-5xl px-6 py-12 sm:px-10 md:py-16 lg:px-16">
 
             <a href="<?php echo esc_url($back_url); ?>"
-                class="btn-press mb-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-black hover:bg-yellow">
+                class="btn-press mb-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-black hover:bg-yellow">
                 ← Retour aux concours
             </a>
 
-            <div class="rounded-3xl border-[3px] border-black bg-white p-6 shadow-[0_8px_0_#0f0e0f] sm:p-10">
+            <div class="overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f]">
+                <div class="flex flex-col">
 
-                <div class="mb-4 flex flex-wrap items-center gap-3">
-                    <?php if ($is_ended) : ?>
-                        <span class="inline-block rounded-full bg-black/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-black">
-                            Terminé
-                        </span>
-                    <?php elseif ($is_upcoming) : ?>
-                        <span class="inline-block rounded-full bg-violet px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                            À venir
-                        </span>
-                    <?php else : ?>
-                        <span class="inline-block rounded-full bg-orange px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                            En cours
-                        </span>
+                    <?php if ($has_image) : ?>
+                        <figure class="relative m-0 aspect-[4/3] overflow-hidden border-b-[3px] border-black bg-yellow sm:aspect-[16/9] lg:aspect-[21/9]">
+                            <?php the_post_thumbnail('large', [
+                                'class'   => 'absolute inset-0 !h-full !w-full max-w-none object-cover object-[center_30%]',
+                                'loading' => 'eager',
+                            ]); ?>
+                            <span class="absolute top-5 left-5 rounded-full border-2 border-black px-4 py-1.5 font-title text-xs font-black uppercase tracking-wider <?php echo esc_attr($status_class); ?>">
+                                <?php echo esc_html($status_label); ?>
+                            </span>
+                        </figure>
                     <?php endif; ?>
 
-                    <?php if ($start_dt || $end_dt) : ?>
-                        <p class="text-xs font-semibold text-black/70 sm:text-sm">
-                            <?php if ($start_dt) : ?>
-                                Du <?php echo esc_html(wp_date('j F Y · H\hi', $start_dt->getTimestamp())); ?>
-                            <?php endif; ?>
-                            <?php if ($end_dt) : ?>
-                                <?php echo $start_dt ? 'au ' : 'Jusqu’au '; ?>
-                                <strong class="text-purple"><?php echo esc_html(wp_date('j F Y · H\hi', $end_dt->getTimestamp())); ?></strong>
-                            <?php endif; ?>
-                        </p>
-                    <?php endif; ?>
-                </div>
+                    <div class="flex min-w-0 flex-col gap-10 p-8 sm:p-12 lg:p-16">
+                        <header>
+                            <div class="mb-5 flex flex-wrap items-center gap-3">
+                                <span class="font-title text-xs font-black uppercase tracking-widest text-purple">
+                                    Concours · EFC Radio
+                                </span>
+                                <?php if (!$has_image) : ?>
+                                    <span class="rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider <?php echo esc_attr($status_class); ?>">
+                                        <?php echo esc_html($status_label); ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
 
-                <h1 class="mb-6 font-title text-3xl font-black uppercase leading-tight text-orange sm:text-5xl">
-                    <?php the_title(); ?>
-                </h1>
+                            <h1 class="break-words font-title text-3xl font-black uppercase leading-[1.08] tracking-wide text-orange sm:text-4xl xl:text-[2.75rem]">
+                                <?php the_title(); ?>
+                            </h1>
 
-                <?php if (has_post_thumbnail()) : ?>
-                    <figure class="mb-8 overflow-hidden rounded-2xl border-2 border-black/10">
-                        <?php the_post_thumbnail('large', [
-                            'class'   => 'max-h-[480px] w-full object-cover',
-                            'loading' => 'eager',
-                        ]); ?>
-                    </figure>
-                <?php endif; ?>
+                            <p class="mt-4 text-sm font-bold text-black/70 sm:text-base">
+                                <?php echo esc_html($status_note); ?>
+                            </p>
+                        </header>
 
-                <?php if (get_the_content()) : ?>
-                    <div class="content space-y-4 text-base leading-relaxed text-black/85 sm:text-lg">
-                        <?php the_content(); ?>
+                        <?php if ($start_dt || $end_dt) : ?>
+                            <dl class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <?php if ($start_dt) : ?>
+                                    <div class="rounded-2xl border-2 border-black bg-beige px-5 py-4">
+                                        <dt class="text-xs font-bold uppercase tracking-wider text-black/55">Début</dt>
+                                        <dd class="mt-1 font-title text-base font-black text-black sm:text-lg">
+                                            <?php echo esc_html(wp_date('j F Y', $start_ts)); ?>
+                                            <span class="block text-sm font-bold text-black/60"><?php echo esc_html(wp_date('H\hi', $start_ts)); ?></span>
+                                        </dd>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if ($end_dt) : ?>
+                                    <div class="rounded-2xl border-2 border-black bg-yellow px-5 py-4<?php echo $start_dt ? '' : ' sm:col-span-2'; ?>">
+                                        <dt class="text-xs font-bold uppercase tracking-wider text-black/55">Fin</dt>
+                                        <dd class="mt-1 font-title text-base font-black text-purple sm:text-lg">
+                                            <?php echo esc_html(wp_date('j F Y', $end_ts)); ?>
+                                            <span class="block text-sm font-bold text-black/60"><?php echo esc_html(wp_date('H\hi', $end_ts)); ?></span>
+                                        </dd>
+                                    </div>
+                                <?php endif; ?>
+                            </dl>
+                        <?php endif; ?>
+
+                        <?php if (get_the_content()) : ?>
+                            <div class="content min-w-0 space-y-6 border-t-2 border-black/10 pt-10 text-base leading-[1.75] text-black/85 sm:text-lg">
+                                <?php the_content(); ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
-                <?php endif; ?>
 
+                </div>
             </div>
 
         </article>
     <?php endwhile; ?>
 </main>
+
+<!-- Vague inférieure beige -->
+<svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 bg-transparent text-beige md:h-24"
+    viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor"
+        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+</svg>
 
 <?php get_footer(); ?>
