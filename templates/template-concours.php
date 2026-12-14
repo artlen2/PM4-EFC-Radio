@@ -651,10 +651,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         </svg>
 
         <?php if ($concours_bg_url) : ?>
-            <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 lg:block" aria-hidden="true">
+            <div class="pointer-events-none absolute top-20 -bottom-20 right-0 hidden w-1/2 lg:block opacity-35" aria-hidden="true">
                 <img src="<?php echo esc_url($concours_bg_url); ?>" alt=""
                     class="h-full w-full object-cover opacity-90"
-                    style="-webkit-mask-image: linear-gradient(to right, #000 28%, transparent 95%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 28%, transparent 95%), linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%); mask-composite: intersect;">
+                    style="-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 85%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 85%); mask-composite: intersect;">
             </div>
         <?php endif; ?>
 
@@ -666,7 +666,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" />
         </svg>
 
-        <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
+        <div class="relative z-10 container mx-auto px-10 pt-12 pb-6 md:pt-16 md:pb-8">
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
                 <!-- Mascotte Boombox retournée vers la droite -->
@@ -689,27 +689,28 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                 <!-- Titre + Éclats violets + Intro + Cartes -->
                 <div class="lg:col-span-8">
-                    <!-- mêmes traits que le titre « Vie Locale » de l'accueil -->
-                    <div class="mb-4 inline-flex max-w-full items-center gap-3">
-                        <!-- lignes gauche -->
-                        <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 text-violet sm:w-14 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
-                            <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
-                        </svg>
-                        <h2 class="communaute-reveal titre-section-accueil min-w-0 wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
-                            Concours en cours
-                        </h2>
-                        <!-- lignes droite -->
-                        <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 -scale-x-100 text-violet sm:w-14 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
-                            <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
-                        </svg>
-                    </div>
-
-                    <p class="communaute-reveal mb-10 max-w-xl text-base leading-relaxed text-black/85 sm:text-lg">
+                    <div class="-translate-x-1/2 transform">
+                        <!-- mêmes traits que le titre « Vie Locale » de l'accueil -->
+                        <div class="mb-2 inline-flex max-w-full items-center gap-3">
+                            <!-- lignes gauche -->
+                            <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 text-violet sm:w-14 sm:-translate-y-4 rotate-3" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                                <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+                            </svg>
+                            <h2 class="communaute-reveal titre-section-accueil min-w-0 wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
+                                Concours en cours
+                            </h2>
+                            <!-- lignes droite -->
+                            <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 -scale-x-100 text-violet sm:w-14 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                                <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    
+                    <p class="communaute-reveal mb-10 max-w-xl  text-base leading-snug text-black/85 sm:text-lg md:text-2xl">
                         <?php echo esc_html($get_acf('concours_intro', false, 'Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.')); ?>
                     </p>
-
+                </div>
                     <?php if ($concours_count > 0) : ?>
-                        <div class="flex flex-col gap-12 pb-6">
+                        <div class="flex flex-col gap-6 -mb-40">
                             <?php foreach ($concours_actifs as $idx => $item) :
                                 $c_post    = $item['post'];
                                 $end_dt    = $item['end_dt'];
@@ -721,10 +722,10 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     $offset = ($idx % 2 === 0) ? 'md:ml-12 md:mr-0' : 'md:ml-0 md:mr-12';
                                 }
                             ?>
-                                <article class="communaute-reveal relative rounded-2xl bg-white p-4 shadow-md sm:p-5 <?php echo esc_attr($offset); ?>">
-                                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                                <article class="communaute-reveal relative rounded-2xl scale-85 bg-white p-4  sm:p-5 -translate-y-40 translate-x-20 <?php echo esc_attr($offset); ?>">
+                                    <div class="flex flex-col sm:flex-row sm:items-center">
                                         <?php if (has_post_thumbnail($c_post->ID)) : ?>
-                                            <div class="h-44 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
+                                            <div class="min-h-40 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
                                                 <?php echo get_the_post_thumbnail($c_post->ID, 'medium', [
                                                     'class'   => 'h-full w-full object-cover',
                                                     'loading' => 'lazy',
@@ -732,7 +733,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                             </div>
                                         <?php endif; ?>
 
-                                        <div class="min-w-0 flex-1 pb-2 sm:pb-0">
+                                        <div class="min-w-0 flex-1 pb-2 sm:pb-0 ml-6" >
                                             <div class="mb-1.5 flex flex-wrap items-center gap-2">
                                                 <span class="inline-block rounded-full bg-orange px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
                                                     En cours
@@ -758,7 +759,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                                     <div class="mt-3 flex justify-end sm:-mb-8 sm:mr-2 sm:mt-1">
                                         <a href="<?php echo esc_url(get_permalink($c_post->ID)); ?>"
-                                            class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
+                                            class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white scale-135 translate-x-20">
                                             Voir plus
                                         </a>
                                     </div>
