@@ -4844,3 +4844,24 @@ img.deco-saut--transform:hover {
     transition: none;
   }
 }
+
+/* Soutenir : le footer (papier) remonte sur la section orange et son haut est découpé en vague,
+   pour que la texture papier soit continue (pas de bande blanche entre la vague et le footer) */
+.soutenir-page ~ footer {
+  --footer-wave-h: 2.5rem;
+  position: relative;
+  z-index: 20;
+  margin-top: calc(var(--footer-wave-h) * -1);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z'/%3E%3C/svg%3E") top / 100% var(--footer-wave-h) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--footer-wave-h) - 1px) / 100% 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z'/%3E%3C/svg%3E") top / 100% var(--footer-wave-h) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--footer-wave-h) - 1px) / 100% 100% no-repeat;
+}
+
+@media (min-width: 40rem) {
+  .soutenir-page ~ footer {
+    --footer-wave-h: 3.5rem;
+  }
+}

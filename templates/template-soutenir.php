@@ -37,20 +37,21 @@ while (have_posts()) : the_post();
 ?>
 
     <main class="soutenir-page overflow-x-clip bg-violet font-sans text-black">
-        <svg class="hero-wave -mb-px -mt-px block h-16 w-full rotate-180 bg-white text-yellow md:h-24"
-            viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor"
-                d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
-        </svg>
-
         <!-- Section 1 : Devenir membre -->
-        <section class="relative isolate overflow-hidden bg-white" aria-labelledby="member-title">
+        <section class="relative isolate overflow-hidden bg-white pb-12 md:pb-16" aria-labelledby="member-title">
             <img src="<?php echo esc_url($asset . 'overlay-texturepapier.png'); ?>" alt="" aria-hidden="true"
                 class="pointer-events-none absolute inset-0 size-full object-cover opacity-40">
 
+            <!-- Vague jaune posée sur le papier (fond transparent : la texture continue dessous) -->
+            <svg class="hero-wave relative z-[2] -mt-px block h-16 w-full rotate-180 bg-transparent text-yellow md:h-24"
+                viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="currentColor"
+                    d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
+            </svg>
+
             <!-- étoile -->
             <button type="button" data-soutenir-star
-                class="soutenir-attraper soutenir-star soutenir-draggable soutenir-star-float absolute right-2 top-6 z-20 w-24 border-0 bg-transparent p-2 sm:right-[clamp(2rem,10vw,8rem)] md:top-10 md:w-[clamp(6rem,12vw,10rem)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
+                class="soutenir-attraper soutenir-star soutenir-draggable soutenir-star-float absolute right-2 top-22 z-20 w-24 border-0 bg-transparent p-2 sm:right-[clamp(2rem,10vw,8rem)] md:top-34 md:w-[clamp(6rem,12vw,10rem)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
                 aria-label="Déplacer l’étoile ou cliquer pour faire apparaître des petites étoiles">
                 <img src="<?php echo esc_url($asset . 'Star2.png'); ?>" alt="" aria-hidden="true" class="block w-full">
             </button>
@@ -68,7 +69,7 @@ while (have_posts()) : the_post();
                     </div>
 
                     <div class="mt-6 max-w-2xl">
-                        <p class="text-lg leading-relaxed md:text-xl"><?php echo nl2br(esc_html($member_text)); ?></p>
+                        <p class="text-lg leading-snug md:text-2xl"><?php echo nl2br(esc_html($member_text)); ?></p>
                         <a href="<?php echo esc_url($member_url); ?>"
                             <?php echo strpos((string) $member_url, 'http') === 0 ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
                             class="btn-press mt-6 inline-flex rounded-full bg-yellow px-8 py-3 text-lg font-bold text-black no-underline">
@@ -86,6 +87,11 @@ while (have_posts()) : the_post();
                     </button>
                 </div>
             </div>
+
+            <!-- Vague papier -> violet (fond transparent : la texture continue jusqu'à la vague) -->
+            <svg class="pointer-events-none absolute inset-x-0 -bottom-px z-[3] block h-12 w-full text-violet md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="currentColor" d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
+            </svg>
         </section>
 
         <?php
@@ -97,9 +103,6 @@ while (have_posts()) : the_post();
         $partner_button = efc_soutenir_field('partner_button', 'En savoir plus');
         $partner_url = efc_soutenir_field('partner_url', ($partner_page ? get_permalink($partner_page) : home_url('/annonceurs/')) . '#plan-visibilite');
         ?>
-        <svg class="-mb-px block h-12 w-full bg-white text-violet md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="currentColor" d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
-        </svg>
 
         <!-- Section 2 : Devenir partenaire -->
         <section class="relative isolate overflow-hidden bg-violet px-5 py-16 sm:px-8 sm:py-20 md:min-h-[38rem] md:py-20" aria-labelledby="partner-cta-title">
@@ -120,7 +123,7 @@ while (have_posts()) : the_post();
                 <article class="soutenir-reveal btn-press relative max-w-xl -rotate-1 rounded-3xl border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:-rotate-2 sm:p-8">
                     <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-black"><?php echo esc_html($community_badge); ?></span>
                     <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
-                    <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
+                    <p class="mt-3 text-base font-semibold leading-snug text-black/75 sm:text-lg md:text-2xl">
                         <?php echo esc_html($community_text); ?>
                     </p>
                 </article>
@@ -135,7 +138,7 @@ while (have_posts()) : the_post();
                         <h2 id="partner-cta-title" class="font-title text-3xl font-black uppercase leading-tight text-orange sm:text-4xl">
                             <?php echo esc_html($partner_title); ?>
                         </h2>
-                        <p class="mt-4 max-w-[17rem] font-semibold leading-relaxed text-orange sm:max-w-sm sm:text-lg">
+                        <p class="mt-4 max-w-[17rem] font-semibold leading-snug text-orange sm:max-w-sm sm:text-lg md:max-w-md md:text-2xl">
                             <?php echo esc_html($partner_text); ?>
                         </p>
                         <a href="<?php echo esc_url($partner_url); ?>"
@@ -183,7 +186,7 @@ while (have_posts()) : the_post();
                     <h2 id="donate-title" class="relative z-10 mt-4 max-w-xl font-title text-4xl font-black uppercase leading-none text-white drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">
                         <?php echo esc_html($donate_title); ?>
                     </h2>
-                    <p class="relative z-10 mt-4 max-w-lg text-base font-semibold leading-relaxed text-black/80 sm:text-lg lg:pb-80">
+                    <p class="relative z-10 mt-4 max-w-lg text-base font-semibold leading-snug text-black/80 sm:text-lg md:text-2xl lg:pb-80">
                         <?php echo esc_html($donate_text); ?>
                     </p>
 
@@ -227,9 +230,6 @@ while (have_posts()) : the_post();
             <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
                 class="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-auto w-[min(46vw,44rem)] max-w-none lg:block xl:w-[min(58vw,46rem)]">
 
-            <svg class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full text-white sm:h-14" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-                <path fill="currentColor" d="M0 55 Q60 0 120 55 T240 55 T360 55 T480 55 T600 55 T720 55 T840 55 T960 55 T1080 55 T1200 55 T1320 55 T1440 55 V100 H0 Z" />
-            </svg>
         </section>
 
     </main>
