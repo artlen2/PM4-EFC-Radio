@@ -1,6 +1,6 @@
 <footer class="pt-24 pb-26 md:pt-36 md:pb-10 px-4  bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
   <!-- card footer container -->
-  <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-[24px] md:rounded-[40px] p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black footer-card mb- md:mb-16">
+  <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-3xl md:rounded-4xl p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black footer-card mb- md:mb-16">
 
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12 md:grid-cols-2 ">
 
@@ -39,7 +39,7 @@
 
         <!-- btn faire un don -->
         <a href="<?php echo esc_url(function_exists('efc_get_template_page_url') ? efc_get_template_page_url('templates/template-soutenir.php', '/soutenir/') : home_url('/soutenir/')); ?>"
-          class="bg-white text-black font-bold no-underline text-center p-4 w-full md:w-50  rounded-[30px] btn-press">
+          class="bg-white text-black font-bold no-underline text-center p-4 w-full md:w-50  rounded-full btn-press">
           Faire un don
         </a>
       </div>

@@ -89,7 +89,7 @@
                     $sun_pct = max(0, min(1, ($now_meteo - $lever_ts) / ($coucher_ts - $lever_ts)));
                 }
             ?>
-                <div id="meteo-widget" class="meteo-widget relative min-w-0 bg-white rounded-[3rem] p-5 lg:p-6">
+                <div id="meteo-widget" class="meteo-widget relative min-w-0 bg-white rounded-4xl p-5 lg:p-6">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/soleil.png'); ?>" alt="" class="meteo-sun-spin pointer-events-none absolute -top-16 right-28 w-40 hidden md:block">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/nuage.png'); ?>" alt="" class="meteo-cloud-float pointer-events-none absolute -top-14 -right-12 w-64 hidden md:block">
@@ -98,7 +98,7 @@
 
                     <div class="flex flex-col gap-4">
 
-                        <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-8 xl:gap-10 bg-blue text-white rounded-[2rem] p-5 lg:p-6">
+                        <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-8 xl:gap-10 bg-blue text-white rounded-3xl p-5 lg:p-6">
                             <!-- maintenant -->
                             <div class="flex flex-col justify-between gap-2">
                                 <div>
@@ -119,7 +119,7 @@
                                 <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Prochaines heures</h4>
                                 <ul class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                                     <?php foreach ($meteo['prochaines'] as $i => $heure) : ?>
-                                        <li class="meteo-hour-card flex flex-col items-center gap-1 rounded-2xl py-3 px-3 text-black <?php echo $i === 0 ? 'bg-beige ring-2 ring-orange' : 'bg-white'; ?>"
+                                        <li class="meteo-hour-card flex flex-col items-center gap-1 rounded-xl py-3 px-3 text-black <?php echo $i === 0 ? 'bg-beige ring-2 ring-orange' : 'bg-white'; ?>"
                                             style="--meteo-delay: <?php echo (int) ($i * 55); ?>ms;">
                                             <p class="flex items-center gap-1 text-xs font-bold text-black/65 whitespace-nowrap">
                                                 <?php if ($i === 0) : ?>
@@ -145,7 +145,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
                             <!-- vent -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#EFF0F4] rounded-[2rem] p-5">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#EFF0F4] rounded-2xl p-5">
                                 <div>
                                     <div class="mb-2 flex items-center justify-between">
                                         <h4 class="text-sm text-yellow font-title font-black uppercase tracking-wide">Vent</h4>
@@ -166,7 +166,7 @@
                             </div>
 
                             <!-- humidité -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#3d3b3b] text-white rounded-[2rem] p-5">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#3d3b3b] text-white rounded-2xl p-5">
                                 <div>
                                     <h4 class="text-sm text-blue font-title font-black uppercase tracking-wide mb-2">Humidité</h4>
                                     <p class="flex items-baseline gap-2 text-white">
@@ -185,7 +185,7 @@
 
                             <!-- marée -->
                             <?php if ($meteo['maree']) : ?>
-                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-44 bg-blue text-white rounded-[2rem] p-5">
+                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-44 bg-blue text-white rounded-2xl p-5">
                                     <div class="relative">
                                         <h4 class="text-sm text-beige font-title font-black uppercase tracking-wide mb-2">Marée</h4>
                                         <!-- montante / descendante -->
@@ -218,7 +218,7 @@
 
                             <!-- soleil et voir plus -->
                             <div class="flex flex-col gap-4">
-                                <div class="meteo-tile flex flex-col gap-2 bg-yellow rounded-[2rem] p-5">
+                                <div class="meteo-tile flex flex-col gap-2 bg-yellow rounded-2xl p-5">
                                     <div class="flex items-start justify-between gap-2">
                                         <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Soleil</h4>
 
@@ -335,7 +335,7 @@
                 <div class="vecteur-route vecteur-route--orange-pale soutenir-attraper donation-float absolute vecteur-route--libre top-[-3rem]" style="--pos: 43%; --taille: 2.75rem;"></div>
             </div>
             <!-- annonce -->
-            <div class="relative z-10 min-w-0 bg-white rounded-[3rem] p-6 lg:p-8 overflow-hidden">
+            <div class="relative z-10 min-w-0 bg-white rounded-4xl p-6 lg:p-8 overflow-hidden">
                 <?php if($meteo_date) :?>
                 <h2 class="titre-section-accueil text-5xl uppercase mb-3 text-orange-light w-70 relative z-10 mt-3">État des routes</h2>
                 <?php else : ?>
@@ -350,7 +350,7 @@
                 <?php if ($meteo_announcement) : ?>
                     <h3 class="text-3xl uppercase mb-3 text-black relative z-10">Avertissements en vigueur</h3>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-5 w-150 absolute top-15 -right-10 ">
-                    <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
+                    <div class="relative bg-yellow rounded-3xl p-6 flex flex-col gap-4 z-20 mt-15 h-[300px]">
 
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/alert.png'); ?>" alt="#" class="deco-saut w-35 absolute -top-15 left-0">
 
@@ -358,7 +358,7 @@
                     <?php else : ?>
 
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/highway.png'); ?>" alt="#" class="deco-saut z-0 w-175 absolute top-20 -right-10 ">
-                        <div class="relative bg-yellow rounded-[2rem] p-6 flex flex-col gap-4 z-20 mt-15 h-[270px] translate-y-0">
+                        <div class="relative bg-yellow rounded-3xl p-6 flex flex-col gap-4 z-20 mt-15 h-[270px] translate-y-0">
 
 
 
@@ -508,7 +508,7 @@
                             <?php echo esc_html($heure); ?>
                         </p>
 
-                        <div class="carte-emission-accueil__visuel overflow-hidden rounded-[1.5rem] <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
+                        <div class="carte-emission-accueil__visuel overflow-hidden rounded-2xl <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
@@ -579,7 +579,7 @@
                         $categories = get_the_category($nouvelle->ID);
                     ?>
                         <a href="<?php echo esc_url($lien); ?>" class="home-news-card min-w-0 no-underline group">
-                            <div class="bg-white rounded-[2rem] overflow-hidden flex flex-col btn-press h-[450px]">
+                            <div class="bg-white rounded-3xl overflow-hidden flex flex-col btn-press h-[450px]">
                                 <!-- image -->
                                 <div class="h-[250px] overflow-hidden bg-gray-200">
                                     <?php if ($image) : ?>
@@ -638,8 +638,8 @@
             <div class="order-2 lg:order-none flex flex-col gap-6 w-full lg:w-[80%] min-w-0 max-w-[800px] justify-self-start">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
-                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="home-contest-card flex w-full items-center gap-4 rounded-[2rem] bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
-                            <div class="h-[150px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-3xl">
+                        <a href="<?php echo esc_url(get_permalink($concours)); ?>" class="home-contest-card flex w-full items-center gap-4 rounded-3xl bg-white p-3 no-underline transition-transform duration-300 hover:scale-103">
+                            <div class="h-[150px] w-[130px] shrink-0 overflow-hidden bg-gray-200 rounded-l-2xl">
                                 <?php if (has_post_thumbnail($concours)) : ?>
                                     <?php echo get_the_post_thumbnail($concours, 'thumbnail', ['class' => 'h-full w-full object-cover']); ?>
                                 <?php endif; ?>
@@ -652,7 +652,7 @@
                         </a>
                     <?php endforeach; ?>
                 <?php else : ?>
-                    <div class="rounded-[1.25rem] bg-white/90 p-5">
+                    <div class="rounded-2xl bg-white/90 p-5">
                         <h3 class="archivo text-sm uppercase text-black">Aucun concours en cours</h3>
                         <p class="text-[26px] text-black/80">Restez à l'écoute pour nos prochains concours !</p>
                     </div>
@@ -743,7 +743,7 @@
         $image  = $carte['image'] ?? $vie_locale_image($posts);
         $date   = !empty($posts) ? get_the_date('j M. Y', $posts[0]) : '';
     ?>
-        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale carte-vie-locale-reveal group relative z-10 flex <?php echo esc_attr($classes); ?> min-h-[300px] overflow-hidden rounded-[1.5rem] btn-press bg-white no-underline">
+        <a href="<?php echo esc_url($url_vitrine($slug)); ?>" class="carte-vie-locale carte-vie-locale-reveal group relative z-10 flex <?php echo esc_attr($classes); ?> min-h-[300px] overflow-hidden rounded-3xl btn-press bg-white no-underline">
             <div class="flex flex-1 flex-col gap-3 p-6">
                 <?php if ($date) : ?>
                     <p class="text-sm text-black/70"><?php echo esc_html($date); ?></p>
@@ -788,7 +788,7 @@
                 <div class="flex flex-col gap-12">
 
                     <!-- anniversaires -->
-                    <div class="carte-vie-locale-reveal relative z-10 -rotate-3 rounded-[2rem] bg-white p-8 md:p-12 btn-press">
+                    <div class="carte-vie-locale-reveal relative z-10 -rotate-3 rounded-3xl bg-white p-8 md:p-12 btn-press">
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none meteo-sun-spin absolute -top-40 -right-40 z-20 hidden w-90 md:block">
                         <h3 class="font-title text-5xl md:text-6xl font-black uppercase leading-none text-purple">Anniversaires</h3>
                         <p class="mt-3 text-2xl leading-tight text-black/80">Bonne fête à nos auditeurs et auditrices de La Matanie !</p>
@@ -882,7 +882,7 @@
                 <!-- antenne -->
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/antenne.png'); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute -top-20 left-10 z-20 w-32 md:-top-24 md:w-40">
 
-                <img class="relative z-10 aspect-[4/3] translate-x-28  w-[80%] rounded-[1.5rem] object-cover grayscale" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/photo-équipe1.png'); ?>" alt="L’équipe de la radio en studio">
+                <img class="relative z-10 aspect-[4/3] translate-x-28  w-[80%] rounded-3xl object-cover grayscale" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/photo-équipe1.png'); ?>" alt="L’équipe de la radio en studio">
 
                 <!-- merci -->
                 <span class="pointer-events-none absolute -bottom-10 right-2 z-20 -rotate-6 text-6xl italic text-white xl:-right-10 xl:text-7xl" style="font-family: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive;" aria-hidden="true">Merci !</span>

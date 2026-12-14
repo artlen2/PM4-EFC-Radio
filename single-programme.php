@@ -123,7 +123,7 @@ while (have_posts()) :
                         <figure class="relative mx-auto w-full max-w-2xl p-0">
 
 
-                            <div class="relative z-10 overflow-hidden rounded-[1.75rem] border-4 border-violet bg-white/5">
+                            <div class="relative z-10 overflow-hidden rounded-3xl border-4 border-violet bg-white/5">
                                 <?php if ($image_id) : ?>
                                     <?php echo wp_get_attachment_image($image_id, 'large', false, [
                                         'alt' => $image_alt,

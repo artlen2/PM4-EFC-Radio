@@ -215,7 +215,7 @@ $project_copy = [
                 </p>
             </div>
 
-            <div class="btn-press relative z-10 rounded-[1.75rem] bg-white p-6 text-black sm:p-8">
+            <div class="btn-press relative z-10 rounded-3xl bg-white p-6 text-black sm:p-8">
                 <span class="inline-flex rounded-full bg-purple px-4 py-1 text-xs font-black uppercase tracking-wider text-white">
                     Projet d'émission
                 </span>

@@ -256,10 +256,13 @@
 
             <!-- infos -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
-                <img id="live-player-photo" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp'); ?>" alt="" class="size-10 shrink-0 rounded-[3px] object-cover md:size-14">
+                <img id="live-player-photo" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp'); ?>" alt="" class="size-10 shrink-0 rounded-md object-cover md:size-14">
 
                 <div class="min-w-0">
-                    <p id="live-player-titre" class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Radio en direct</p>
+                    <div class="flex min-w-0 items-center gap-2">
+                        <p id="live-player-titre" class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Radio en direct</p>
+                        <span class="shrink-0 rounded-lg bg-yellow px-1.5 py-0.5 font-title text-[0.65rem] font-black leading-none text-black md:px-2 md:text-xs">88,5 FM</span>
+                    </div>
                     <p id="live-player-artiste" class="truncate text-xs font-semibold text-beige md:text-sm"></p>
                 </div>
             </div>

@@ -56,7 +56,7 @@ $now_ts       = current_time('timestamp');
                 ← Retour aux concours
             </a>
 
-            <div class="rounded-[2rem] border-[3px] border-black bg-white p-6 shadow-[0_8px_0_#0f0e0f] sm:p-10">
+            <div class="rounded-3xl border-[3px] border-black bg-white p-6 shadow-[0_8px_0_#0f0e0f] sm:p-10">
 
                 <div class="mb-4 flex flex-wrap items-center gap-3">
                     <?php if ($is_ended) : ?>

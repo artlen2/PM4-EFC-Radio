@@ -95,7 +95,7 @@ get_header(); ?>
                 ];
                 ?>
 
-                <div class="annonceurs-plan-table overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:scale-102 transition-transform duration-300 ease-out">
+                <div class="annonceurs-plan-table overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] hover:scale-102 transition-transform duration-300 ease-out">
                     <!-- En-tête vague -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
@@ -204,7 +204,7 @@ get_header(); ?>
                             <ul class="w-full md:w-100">
                                 <?php if ($courriel) : ?>
                                     <li class="mb-8">
-                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-[30px] inline-block max-md:max-w-full max-md:break-words"
+                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-full inline-block max-md:max-w-full max-md:break-words"
                                             href="mailto:<?php echo esc_attr($courriel); ?>">
                                             <?php echo esc_html($courriel); ?>
                                         </a>
@@ -213,7 +213,7 @@ get_header(); ?>
 
                                 <?php if ($telephone) : ?>
                                     <li class="mb-6">
-                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-[30px] inline-block"
+                                        <a class="bg-orange text-black font-bold btn-press no-underline text-center p-3 px-5 rounded-full inline-block"
                                             href="tel:<?php echo esc_attr(preg_replace('/[^+\d]/', '', (string) $telephone)); ?>">
                                             <?php echo esc_html($telephone); ?>
                                         </a>

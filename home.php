@@ -102,7 +102,7 @@ $news = $wp_query;
             <div class="grid grid-cols-1 gap-10 px-6 lg:grid-cols-2">
                 <?php while ($news->have_posts()) : $news->the_post(); ?>
 
-                    <article class="news-card group relative grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-[2.5rem] border-[3px] border-purple bg-white <?php echo has_post_thumbnail() ? 'sm:grid-cols-2' : ''; ?>">
+                    <article class="news-card group relative grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-4xl border-[3px] border-purple bg-white <?php echo has_post_thumbnail() ? 'sm:grid-cols-2' : ''; ?>">
                         
                         <div class="flex min-w-0 flex-col p-6 sm:p-7 xl:p-8">
                             <?php $card_categories = get_the_category(); ?>
@@ -156,7 +156,7 @@ $news = $wp_query;
                         <!-- Image: below the text on mobile, right side on wider screens -->
                         <?php if (has_post_thumbnail()) : ?>
                             <figure class="relative m-0 min-h-64 min-w-0 p-2 sm:min-h-80 sm:pl-0">
-                                <div class="relative h-full min-h-64 overflow-hidden rounded-[1.75rem] sm:min-h-80">
+                                <div class="relative h-full min-h-64 overflow-hidden rounded-3xl sm:min-h-80">
                                     <?php
                                     the_post_thumbnail('large', [
                                         'class' => 'news-card__image absolute inset-0 block h-full w-full object-cover object-center',

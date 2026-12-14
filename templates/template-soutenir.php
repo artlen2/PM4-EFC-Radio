@@ -114,7 +114,7 @@ while (have_posts()) : the_post();
                 class="soutenir-attraper soutenir-draggable donation-float absolute bottom-4 right-[8%] w-28 sm:right-[12%] sm:w-36">
 
             <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
-                <article class="soutenir-reveal btn-press relative max-w-xl -rotate-2 rounded-[1.75rem] border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
+                <article class="soutenir-reveal btn-press relative max-w-xl -rotate-2 rounded-3xl border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
                     <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white"><?php echo esc_html($community_badge); ?></span>
                     <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
                     <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
@@ -186,7 +186,7 @@ while (have_posts()) : the_post();
                 <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
                     <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
                         class="soutenir-attraper soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
-                    <div class="soutenir-reveal btn-press relative rounded-[1.75rem] bg-white/95 p-5 sm:rounded-[2rem] sm:p-7 md:p-8">
+                    <div class="soutenir-reveal btn-press relative rounded-3xl bg-white/95 p-5 sm:rounded-3xl sm:p-7 md:p-8">
                         <?php if ($donate_form_shortcode !== '') : ?>
                             <div class="mb-5">
                                 <span class="inline-flex rounded-full bg-purple px-6 py-2 text-sm font-black uppercase text-white shadow-sm sm:px-7 sm:py-2.5 sm:text-base">

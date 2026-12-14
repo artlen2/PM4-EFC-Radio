@@ -214,7 +214,7 @@ if (!function_exists('radio_member_card')) {
 
                     data-open="<?php echo esc_attr($uid); ?>"
 
-                    class="absolute -bottom-2 right-0 translate-x-2 cursor-pointer rounded-lg border-2 border-black
+                    class="absolute -bottom-2 right-0 translate-x-2 cursor-pointer rounded-xl border-2 border-black
 
                            bg-yellow px-3 py-1 font-bold text-white shadow-[2px_2px_0_0_#0F0E0F]
 

@@ -268,7 +268,7 @@ $post_type_badges = [
     <div class="container mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16">
 
         <!-- Barre de recherche sur la page -->
-        <section class="mb-10 rounded-[2rem] border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] sm:p-7" aria-label="Nouvelle recherche">
+        <section class="mb-10 rounded-3xl border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] sm:p-7" aria-label="Nouvelle recherche">
             <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
                 class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label for="page-search-input" class="sr-only">Rechercher sur le site</label>
@@ -315,7 +315,7 @@ $post_type_badges = [
 
                 <!-- 1. Sections du site (Météo, Routes, Bingo, etc.) -->
                 <?php foreach ($section_results as $sec) : ?>
-                    <article class="group flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:p-6">
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:p-6">
                         <div class="mb-2.5 flex items-center justify-between gap-2">
                             <span class="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider <?php echo esc_attr($sec['class']); ?>">
                                 <?php echo esc_html($sec['badge']); ?>
@@ -344,7 +344,7 @@ $post_type_badges = [
 
                 <!-- 2. Animateurs & Équipe -->
                 <?php foreach ($people_results as $person) : ?>
-                    <article class="group flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
                         <?php if ($person['photo']) : ?>
                             <a href="<?php echo esc_url($person['url']); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0">
                                 <img src="<?php echo esc_url($person['photo']); ?>"
@@ -425,7 +425,7 @@ $post_type_badges = [
                     }
                     $excerpt = $excerpt_raw ? wp_trim_words(wp_strip_all_tags(strip_shortcodes((string) $excerpt_raw)), 20, '…') : '';
                 ?>
-                    <article class="group flex flex-col overflow-hidden rounded-[2rem] border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
                         <?php if ($thumb_url) : ?>
                             <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0 lg:w-44">
                                 <img src="<?php echo esc_url($thumb_url); ?>"
@@ -469,7 +469,7 @@ $post_type_badges = [
 
         <?php elseif ($has_query) : ?>
 
-            <div class="rounded-[2rem] border-[3px] border-black bg-white p-8 text-center shadow-[0_6px_0_#0f0e0f] sm:p-12">
+            <div class="rounded-3xl border-[3px] border-black bg-white p-8 text-center shadow-[0_6px_0_#0f0e0f] sm:p-12">
                 <h2 class="font-title text-2xl font-black uppercase text-orange sm:text-3xl">
                     Aucun résultat pour « <?php echo esc_html($query_text); ?> »
                 </h2>

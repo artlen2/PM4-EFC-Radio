@@ -179,7 +179,7 @@ $blog_url = $blog_page_id
                         <?php if ($older_post) : ?>
                             <a
                                 href="<?php echo esc_url(get_permalink($older_post)); ?>"
-                                class="news-nav-card news-nav-card--previous btn-press group flex h-full flex-col justify-between rounded-2xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
+                                class="news-nav-card news-nav-card--previous btn-press group flex h-full flex-col justify-between rounded-3xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
                                 <span class="news-nav-card__direction inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
                                     <span aria-hidden="true" class="news-nav-card__arrow transition-transform group-hover:-translate-x-1">&larr;</span>
                                     Article précédent
@@ -196,7 +196,7 @@ $blog_url = $blog_page_id
                         <?php if ($newer_post) : ?>
                             <a
                                 href="<?php echo esc_url(get_permalink($newer_post)); ?>"
-                                class="news-nav-card news-nav-card--next btn-press group flex h-full flex-col justify-between rounded-2xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
+                                class="news-nav-card news-nav-card--next btn-press group flex h-full flex-col justify-between rounded-3xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
                                 <span class="news-nav-card__direction inline-flex items-center justify-end gap-2 text-xs font-extrabold uppercase tracking-wider">
                                     Article suivant
                                     <span aria-hidden="true" class="news-nav-card__arrow transition-transform group-hover:translate-x-1">→</span>

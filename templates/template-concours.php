@@ -468,7 +468,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     aria-hidden="true">
                             <?php endif; ?>
 
-                            <div class="relative z-10 rounded-[2rem] bg-white p-6 text-black shadow-lg sm:p-8">
+                            <div class="relative z-10 rounded-3xl bg-white p-6 text-black shadow-lg sm:p-8">
                                 <span class="mb-3 inline-block rounded-full bg-orange px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                                     En cours
                                 </span>
@@ -797,7 +797,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         <?php echo $paper_tex_url ? 'style="background-image: url(' . esc_url($paper_tex_url) . '); background-size: cover;"' : ''; ?>>
 
         <div class="relative z-10 container mx-auto px-10 py-12 md:py-16">
-            <div class="grid grid-cols-1 overflow-hidden rounded-[2.5rem] border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] lg:grid-cols-12">
+            <div class="grid grid-cols-1 overflow-hidden rounded-4xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] lg:grid-cols-12">
 
                 <div class="flex flex-col justify-between bg-yellow p-8 text-black lg:col-span-5 lg:p-10">
                     <div>

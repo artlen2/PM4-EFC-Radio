@@ -73,25 +73,25 @@ get_header(); ?>
                     <?php endif; ?>
 
                     <!-- card logos -->
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-[30px] border-4 border-b-12 border-yellow bg-white p-4 shadow-md rotate-2 sm:p-6">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-3xl border-4 border-b-12 border-yellow bg-white p-4 shadow-md rotate-2 sm:p-6">
 
                         <?php if ($image_logo) : ?>
                             <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="h-auto w-48 max-w-full transition-transform duration-300 hover:scale-105">
                         <?php endif; ?>
 
                         <?php if ($logos) : ?>
-                            <a href="<?php echo esc_url($logos); ?>" download class="inline-block max-w-full rounded-[20px] bg-orange px-4 py-2 text-center font-bold text-beige no-underline transition duration-300 hover:bg-violet hover:text-beige btn-press">Télécharger les logos</a>
+                            <a href="<?php echo esc_url($logos); ?>" download class="inline-block max-w-full rounded-full bg-orange px-4 py-2 text-center font-bold text-beige no-underline transition duration-300 hover:bg-violet hover:text-beige btn-press">Télécharger les logos</a>
                         <?php endif; ?>
                     </article>
 
 
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-[30px] border-4 border-b-12 border-yellow bg-white p-4 shadow-md -rotate-2 sm:p-6">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-3xl border-4 border-b-12 border-yellow bg-white p-4 shadow-md -rotate-2 sm:p-6">
 
                         <?php if ($image_asset) : ?>
                             <img src="<?php echo esc_url($image_asset); ?>" alt="Asset graphique" class="h-auto w-48 max-w-full transition-transform duration-300 hover:scale-105">
                         <?php endif; ?>
                         <?php if ($assets_graphiques) : ?>
-                            <a href="<?php echo esc_url($assets_graphiques); ?>" download class="inline-block max-w-full rounded-[20px] bg-orange px-4 py-2 text-center font-bold text-beige no-underline transition duration-300 hover:bg-violet hover:text-beige btn-press">Télécharger les assets graphiques</a>
+                            <a href="<?php echo esc_url($assets_graphiques); ?>" download class="inline-block max-w-full rounded-full bg-orange px-4 py-2 text-center font-bold text-beige no-underline transition duration-300 hover:bg-violet hover:text-beige btn-press">Télécharger les assets graphiques</a>
                         <?php endif; ?>
 
                     </article>
@@ -99,7 +99,7 @@ get_header(); ?>
                     <!-- palette de couleurs -->
 
 
-                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-[30px] border-4 border-b-12 border-yellow bg-white p-4 shadow-md  rotate-2 sm:p-6">
+                    <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-3xl border-4 border-b-12 border-yellow bg-white p-4 shadow-md  rotate-2 sm:p-6">
 
 
                         <div class="identite-palette-items max-w-full flex-wrap scale-75 my-10 md:scale-100 xl:scale-125 2xl:scale-150" aria-label="Couleurs de la charte">
