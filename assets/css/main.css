@@ -3357,6 +3357,8 @@ body.admin-bar #site-header {
 
   #site-nav-menu.is-mobile-open > .site-nav-inner {
     padding: 0.75rem 0.5rem 1rem;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
   }
 }
 
