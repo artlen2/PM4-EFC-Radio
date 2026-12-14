@@ -261,7 +261,7 @@
                 <div class="min-w-0">
                     <div class="flex min-w-0 items-center gap-2">
                         <p id="live-player-titre" class="truncate font-title text-sm font-black uppercase text-white md:text-xl">Radio en direct</p>
-                        <span class="shrink-0 rounded-lg bg-yellow px-1.5 py-0.5 font-title text-[0.65rem] font-black leading-none text-black md:px-2 md:text-xs">88,5 FM</span>
+                        <span class="shrink-0 rounded-lg bg-yellow px-2 py-1 font-title text-xs font-black leading-none text-black md:px-2.5 md:py-1.5 md:text-base">88,5 FM</span>
                     </div>
                     <p id="live-player-artiste" class="truncate text-xs font-semibold text-beige md:text-sm"></p>
                 </div>

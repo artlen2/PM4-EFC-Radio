@@ -689,15 +689,18 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                 <!-- Titre + Éclats violets + Intro + Cartes -->
                 <div class="lg:col-span-8">
-                    <div class="relative mb-4 inline-block">
-                        <svg class="pointer-events-none absolute -top-1 -left-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
-                            <path d="M24 6L6 2M22 18L2 18M24 30L6 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- mêmes traits que le titre « Vie Locale » de l'accueil -->
+                    <div class="mb-4 inline-flex max-w-full items-center gap-3">
+                        <!-- lignes gauche -->
+                        <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 text-violet sm:w-14 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                            <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
                         </svg>
-                        <h2 class="communaute-reveal titre-section-accueil block max-w-full wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
+                        <h2 class="communaute-reveal titre-section-accueil min-w-0 wrap-break-word font-title text-4xl font-black uppercase leading-tight text-orange sm:text-5xl xl:text-6xl">
                             Concours en cours
                         </h2>
-                        <svg class="pointer-events-none absolute -top-1 -right-8 hidden h-9 w-6 text-violet sm:block" viewBox="0 0 28 40" fill="none" aria-hidden="true">
-                            <path d="M4 6L22 2M6 18L26 18M4 30L22 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- lignes droite -->
+                        <svg class="pointer-events-none w-10 shrink-0 -translate-y-3 -scale-x-100 text-violet sm:w-14 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                            <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
                         </svg>
                     </div>
 

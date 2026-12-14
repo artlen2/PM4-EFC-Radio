@@ -107,6 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
         volume.addEventListener('input', appliquerVolume);
     }
 
+    // coupe un texte trop long avec « … » (le titre complet reste dans l'infobulle)
+    const raccourcir = (texte, max) =>
+        texte.length > max ? texte.slice(0, max - 1).trimEnd() + '…' : texte;
+
     // titre / artiste / photo (AzuraCast ou Icecast)
     const lireMeta = (data) => {
         if (Array.isArray(data)) data = data[0];
@@ -152,8 +156,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const rep = await fetch(cfg.meta, { cache: 'no-store' });
             const meta = lireMeta(await rep.json());
 
-            if (elTitre) elTitre.textContent = meta.titre || 'Radio en direct';
-            if (elArtiste) elArtiste.textContent = meta.artiste || '';
+            if (elTitre) {
+                elTitre.textContent = raccourcir(meta.titre || 'Radio en direct', 32);
+                elTitre.title = meta.titre || '';
+            }
+            if (elArtiste) elArtiste.textContent = raccourcir(meta.artiste || '', 40);
             if (elPhoto) {
                 const photo = meta.photo || cfg.photoDefaut;
                 if (photo && elPhoto.src !== photo) elPhoto.src = photo;
