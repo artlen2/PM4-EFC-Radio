@@ -11,7 +11,7 @@
     <?php wp_body_open(); ?>
 
     <!-- Accueil / Hero -->
-    <div class="relative">
+    <div class="relative overflow-x-clip">
 
         <header id="site-header" class="text-beige">
             <!-- Fond unique + vagues animées du bas (couvre tout le header, menu mobile et recherche) -->
@@ -204,7 +204,7 @@
         </script>
 
         <!-- hero -->
-        <section class="relative overflow-hidden pt-16 <?php echo is_front_page() ? 'pb-8' : 'pb-12'; ?> md:h-svh md:p-0">
+        <section class="relative overflow-hidden pt-16 <?php echo is_front_page() ? 'pb-8' : 'pb-12'; ?> md:h-[min(82vw,100svh)] lg:h-svh md:p-0">
             <!-- bg -->
             <img class="absolute inset-0 size-full object-cover" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/background.png'); ?>" alt="">
 
@@ -220,7 +220,7 @@
 
             <?php if (!is_front_page()) : ?>
                 <!-- Titre des autres pages -->
-                <div class="relative z-10 mt-2 px-6 md:absolute md:inset-x-0 md:bottom-[22%] md:mt-0 md:pl-[20%] md:pr-8">
+                <div class="relative z-10 mt-2 px-6 md:absolute md:inset-x-0 md:bottom-[14%] lg:bottom-[18%] md:mt-0 md:pl-[20%] md:pr-8">
                     <p class="inter max-w-[min(90vw,48rem)] break-words text-3xl -rotate-3 font-extrabold leading-tight text-violet sm:text-4xl md:text-6xl">
                         <?php
                         if (is_singular('post')) {
@@ -252,7 +252,7 @@
 
 
         <!-- lecteur en direct -->
-        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
+        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-2.5 sm:gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-3 sm:px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
 
             <!-- infos -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
@@ -280,8 +280,8 @@
             </button>
 
             <!-- progression + volume -->
-            <div class="flex min-w-0 flex-1 basis-0 items-center justify-end gap-4 max-[1024px]:hidden lg:gap-6">
-                <div class="hidden min-w-0 flex-1 items-center gap-3 lg:flex ml-20">
+            <div class="hidden min-w-0 flex-1 basis-0 items-center justify-end gap-4 lg:flex lg:gap-6">
+                <div class="hidden min-w-0 flex-1 items-center gap-3 lg:flex lg:ml-6 xl:ml-14">
                     <span id="live-player-ecoule" class="shrink-0 font-title text-base font-bold tabular-nums text-beige">--:--</span>
                     <input id="live-player-progress" type="range" min="0" max="100" value="0" tabindex="-1" aria-label="Progression de la chanson" class="live-player-progress min-w-0 w-full pointer-events-none">
                     <span id="live-player-duree" class="shrink-0 font-title text-base font-bold tabular-nums text-beige">--:--</span>

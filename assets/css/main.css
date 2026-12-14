@@ -4812,3 +4812,11 @@ img.deco-saut--transform:hover {
     max-width: min(1440px, calc((100vw - 2rem) / 1.2));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition-defilement {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
