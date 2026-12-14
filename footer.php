@@ -1,11 +1,11 @@
-<footer class="pt-24 pb-26 md:pt-36 md:pb-10 px-4  bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+<footer class="pt-24 pb-28 md:pt-36 md:pb-32 px-4 bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
   <!-- card footer container -->
-  <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-3xl md:rounded-4xl p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black footer-card mb- md:mb-16">
+  <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-3xl md:rounded-4xl p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black footer-card">
 
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12 md:grid-cols-2 ">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
 
       <!-- logo + description + réseaux sociaux -->
-      <div class="flex flex-col gap-4 text-left">
+      <div class="flex flex-col gap-4 text-left sm:col-span-2 lg:col-span-1">
         <img class="w-48 md:w-64 h-auto" src="https://projet4.timmatane.ca/2026/efc/eq1/wp-content/uploads/2026/11/Logo-horizontal-pop-lilas-scaled.png" alt="logo mauve">
 
         <p class="text-lg text-black mt-4">
@@ -23,7 +23,7 @@
       </div>
 
       <!-- contact -->
-      <div class="flex flex-col gap-4 text-black ml-40">
+      <div class="flex flex-col gap-4 text-black lg:justify-self-center">
         <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">Contact</h3>
         <p class="text-lg">Matane (Québec)</p>
         <p class="text-lg">418 000-0000</p>
@@ -43,11 +43,10 @@
           Faire un don
         </a>
       </div>
-
     </div>
 
     <!-- copyright -->
-    <div class="mt-10 pt-6 border-t-2 border-black opacity-40 flex flex-col sm:flex-row sm:justify-between gap-2">
+    <div class="mt-10 pt-6 border-t-2 border-black/40 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
       <p class="text-sm text-black ">
         <?php bloginfo('name'); ?>, tous droits réservés &copy; <?php echo esc_html(date('Y')); ?>
       </p>
@@ -58,7 +57,6 @@
         politique de confidentialité
       </a>
     </div>
-
   </div>
 </footer>
 <?php wp_footer(); ?>

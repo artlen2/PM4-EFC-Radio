@@ -71,7 +71,7 @@ while (have_posts()) : the_post();
                         <p class="text-lg leading-relaxed md:text-xl"><?php echo nl2br(esc_html($member_text)); ?></p>
                         <a href="<?php echo esc_url($member_url); ?>"
                             <?php echo strpos((string) $member_url, 'http') === 0 ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
-                            class="btn-press mt-6 inline-flex rounded-full bg-yellow px-8 py-3 text-lg font-bold text-white no-underline">
+                            class="btn-press mt-6 inline-flex rounded-full bg-yellow px-8 py-3 text-lg font-bold text-black no-underline">
                             <?php echo esc_html($member_button); ?>
                         </a>
                     </div>
@@ -115,7 +115,7 @@ while (have_posts()) : the_post();
 
             <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
                 <article class="soutenir-reveal btn-press relative max-w-xl -rotate-2 rounded-3xl border-2 border-black bg-white p-6 shadow-[0_8px_0_#540d6e] sm:p-8">
-                    <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white"><?php echo esc_html($community_badge); ?></span>
+                    <span class="inline-flex -rotate-2 rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-black "><?php echo esc_html($community_badge); ?></span>
                     <h2 class="mt-5 font-title text-2xl font-black uppercase leading-tight sm:text-3xl"><?php echo esc_html($community_title); ?></h2>
                     <p class="mt-3 text-base font-semibold leading-relaxed text-black/75 sm:text-lg">
                         <?php echo esc_html($community_text); ?>
@@ -135,7 +135,7 @@ while (have_posts()) : the_post();
                             <?php echo esc_html($partner_text); ?>
                         </p>
                         <a href="<?php echo esc_url($partner_url); ?>"
-                            class="btn-press mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-yellow px-6 py-3 font-title text-lg font-black text-white no-underline">
+                            class="btn-press mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-yellow px-6 py-3 font-title text-lg font-black text-black no-underline">
                             <?php echo esc_html($partner_button); ?>
                         </a>
                     </div>
@@ -143,7 +143,7 @@ while (have_posts()) : the_post();
             </div>
         </section>
 
-        <section class="donation-scene relative isolate left-1/2 z-10 w-screen -translate-x-1/2 overflow-hidden bg-orange px-5 py-16 text-black sm:px-8 md:py-20" aria-labelledby="donate-title">
+        <section class="donation-scene relative isolate z-10 w-full overflow-hidden bg-orange px-5 py-16 text-black sm:px-8 md:py-20" aria-labelledby="donate-title">
             <svg class="pointer-events-none absolute inset-0 z-0 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <pattern id="donation-grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -160,13 +160,13 @@ while (have_posts()) : the_post();
             <div class="donation-spark donation-spark-one" aria-hidden="true"></div>
             <div class="donation-spark donation-spark-two" aria-hidden="true"></div>
             <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true"
-                class="soutenir-attraper soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
-            <svg class="soutenir-attraper soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
+                class="soutenir-attraper hidden md:block soutenir-draggable donation-float absolute left-[4%] top-16 z-0 w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40">
+            <svg class="soutenir-attraper hidden md:block soutenir-draggable donation-float absolute left-[1%] top-36 z-0 w-14 sm:left-[2%] sm:top-40 sm:w-20"
                 viewBox="0 0 100 100" aria-hidden="true">
                 <path fill="#ffd43b" d="M50 0 59 35 88 12 68 42 100 50 68 58 88 88 58 68 50 100 42 68 12 88 32 58 0 50 32 42 12 12 42 35Z" />
             </svg>
             <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
-                class="soutenir-attraper soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
+                class="soutenir-attraper hidden md:block soutenir-draggable donation-float donation-float-delayed absolute right-[4%] top-24 z-0 w-16 sm:right-[8%] sm:w-20">
 
             <div class="relative mx-auto grid w-full max-w-7xl items-center gap-10 pt-5 sm:gap-12 lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.92fr)] lg:gap-16">
                 <div class="soutenir-reveal relative flex flex-col items-start lg:min-h-[42rem]">
@@ -185,7 +185,7 @@ while (have_posts()) : the_post();
 
                 <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
                     <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
-                        class="soutenir-attraper soutenir-draggable absolute -right-2 -top-7 z-20 w-16 -rotate-6 sm:-right-4 sm:w-20">
+                        class="soutenir-attraper soutenir-draggable absolute right-2 -top-7 z-20 w-14 -rotate-6 sm:-right-4 sm:w-20">
                     <div class="soutenir-reveal btn-press relative rounded-3xl bg-white/95 p-5 sm:rounded-3xl sm:p-7 md:p-8">
                         <?php if ($donate_form_shortcode !== '') : ?>
                             <div class="mb-5">
@@ -199,7 +199,7 @@ while (have_posts()) : the_post();
                                 <?php echo do_shortcode($donate_form_shortcode); ?>
                             </div>
                         <?php else : ?>
-                            <span class="inline-flex rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-white">
+                            <span class="inline-flex rounded-full bg-yellow px-4 py-1 text-xs font-black uppercase text-black">
                                 <?php echo esc_html($donate_fallback_badge); ?>
                             </span>
                             <h3 class="mt-4 font-title text-2xl font-black uppercase sm:text-3xl"><?php echo esc_html($donate_fallback_title); ?></h3>
