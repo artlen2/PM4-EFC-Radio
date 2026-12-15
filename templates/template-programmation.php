@@ -226,7 +226,7 @@ $project_copy = [
                     Présentez-nous votre concept d'émission ou de chronique en quelques minutes via notre formulaire en ligne.
                 </p>
 
-                <div class="mt-5 rounded-2xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
+                <div class="mt-5 rounded-3xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
                     Seuls les membres pourront réaliser un projet d'émission.
                     <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="inline-block whitespace-nowrap underline hover:text-orange">
                         Devenir membre →

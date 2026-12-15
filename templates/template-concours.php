@@ -428,7 +428,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                         <!-- Carte Calendrier HORAIRES + micro.png + Star.png -->
                         <div class="relative lg:col-span-5">
-                            <div class="overflow-hidden rounded-2xl border-[3px] border-black bg-yellow shadow-[0_6px_0_#0f0e0f]">
+                            <div class="overflow-hidden rounded-3xl border-[3px] border-black bg-yellow shadow-[0_6px_0_#0f0e0f]">
                                 <div class="border-b-[3px] border-black bg-white py-3 text-center">
                                     <h3 class="font-title text-xl font-black uppercase tracking-wide text-black">
                                         Horaires
@@ -753,7 +753,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     $offset = ($idx % 2 === 0) ? 'md:ml-12 md:mr-0' : 'md:ml-0 md:mr-12';
                                 }
                             ?>
-                                <article class="communaute-reveal relative rounded-2xl scale-85 bg-white p-4  sm:p-5 -translate-y-40 translate-x-20 <?php echo esc_attr($offset); ?>">
+                                <article class="communaute-reveal relative rounded-3xl scale-85 bg-white p-4  sm:p-5 -translate-y-40 translate-x-20 <?php echo esc_attr($offset); ?>">
                                     <div class="flex flex-col sm:flex-row sm:items-center">
                                         <?php if (has_post_thumbnail($c_post->ID)) : ?>
                                             <div class="min-h-40 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
@@ -812,7 +812,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                             <?php endforeach; ?>
                         </div>
                     <?php else : ?>
-                        <div class="communaute-reveal max-w-xl rounded-2xl bg-white p-6 shadow-md sm:p-8">
+                        <div class="communaute-reveal max-w-xl rounded-3xl bg-white p-6 shadow-md sm:p-8">
                             <span class="mb-3 inline-block rounded-full bg-violet px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                                 Bientôt
                             </span>
@@ -887,11 +887,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                 <div class="communaute-reveal p-8 lg:col-span-7 lg:p-10">
                     <?php if ($benevolat_status === 'succes') : ?>
-                        <div role="status" data-benevolat-alert class="mb-6 rounded-2xl border-2 border-black bg-yellow p-4 text-sm font-bold text-black transition-opacity duration-500 sm:text-base">
+                        <div role="status" data-benevolat-alert class="mb-6 rounded-3xl border-2 border-black bg-yellow p-4 text-sm font-bold text-black transition-opacity duration-500 sm:text-base">
                             Merci ! Votre candidature bénévole a bien été envoyée.
                         </div>
                     <?php elseif ($benevolat_status === 'erreur') : ?>
-                        <div role="alert" data-benevolat-alert class="mb-6 rounded-2xl border-2 border-black bg-orange p-4 text-sm font-bold text-white transition-opacity duration-500 sm:text-base">
+                        <div role="alert" data-benevolat-alert class="mb-6 rounded-3xl border-2 border-black bg-orange p-4 text-sm font-bold text-white transition-opacity duration-500 sm:text-base">
                             Une erreur est survenue. Veuillez vérifier les champs obligatoires.
                         </div>
                     <?php endif; ?>
@@ -974,7 +974,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
 </main>
 
-<!-- Vague Bénévolat (beige) -> Footer (papier) : chevauche le haut du footer pour cacher le raccord de texture -->
+
 <svg class="relative z-10 -mt-px -mb-16 block h-16 w-full rotate-180 bg-transparent text-[#3d3b3b] md:-mb-24 md:h-24"
     viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"

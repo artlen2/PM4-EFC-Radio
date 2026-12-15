@@ -145,7 +145,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
                             <!-- vent -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#EFF0F4] rounded-2xl p-5">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#EFF0F4] rounded-3xl p-5">
                                 <div>
                                     <div class="mb-2 flex items-center justify-between">
                                         <h4 class="text-sm text-yellow font-title font-black uppercase tracking-wide">Vent</h4>
@@ -166,7 +166,7 @@
                             </div>
 
                             <!-- humidité -->
-                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#3d3b3b] text-white rounded-2xl p-5">
+                            <div class="meteo-tile flex flex-col gap-4 min-h-44 bg-[#3d3b3b] text-white rounded-3xl p-5">
                                 <div>
                                     <h4 class="text-sm text-blue font-title font-black uppercase tracking-wide mb-2">Humidité</h4>
                                     <p class="flex items-baseline gap-2 text-white">
@@ -185,7 +185,7 @@
 
                             <!-- marée -->
                             <?php if ($meteo['maree']) : ?>
-                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-44 bg-blue text-white rounded-2xl p-5">
+                                <div class="meteo-tile relative overflow-hidden flex flex-col gap-4 min-w-0 min-h-44 bg-blue text-white rounded-3xl p-5">
                                     <div class="relative">
                                         <h4 class="text-sm text-beige font-title font-black uppercase tracking-wide mb-2">Marée</h4>
                                         <!-- montante / descendante -->
@@ -218,7 +218,7 @@
 
                             <!-- soleil et voir plus -->
                             <div class="flex flex-col gap-4">
-                                <div class="meteo-tile flex flex-col gap-2 bg-yellow rounded-2xl p-5">
+                                <div class="meteo-tile flex flex-col gap-2 bg-yellow rounded-3xl p-5">
                                     <div class="flex items-start justify-between gap-2">
                                         <h4 class="text-sm text-white font-title font-black uppercase tracking-wide">Soleil</h4>
 
@@ -508,7 +508,7 @@
                             <?php echo esc_html($heure); ?>
                         </p>
 
-                        <div class="carte-emission-accueil__visuel overflow-hidden rounded-2xl <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
+                        <div class="carte-emission-accueil__visuel overflow-hidden rounded-3xl <?php echo $est_en_cours ? 'bg-black' : 'bg-gray-200'; ?>">
                             <!-- image -->
                             <?php if ($image) : ?>
                                 <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($carte['titre']); ?>"
@@ -652,7 +652,7 @@
                         </a>
                     <?php endforeach; ?>
                 <?php else : ?>
-                    <div class="rounded-2xl bg-white/90 p-5">
+                    <div class="rounded-3xl bg-white/90 p-5">
                         <h3 class="archivo text-sm uppercase text-black">Aucun concours en cours</h3>
                         <p class="text-[26px] text-black/80">Restez à l'écoute pour nos prochains concours !</p>
                     </div>

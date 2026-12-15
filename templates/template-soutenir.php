@@ -218,7 +218,7 @@ while (have_posts()) : the_post();
                             <p class="mt-3 text-sm font-semibold leading-relaxed text-black/70 sm:text-base">
                                 <?php echo esc_html($donate_fallback_text); ?>
                             </p>
-                            <div class="mt-6 flex items-center gap-3 rounded-2xl bg-beige p-4 text-sm font-bold text-black/75">
+                            <div class="mt-6 flex items-center gap-3 rounded-3xl bg-beige p-4 text-sm font-bold text-black/75">
                                 <span><?php echo esc_html($payment_security_text); ?></span>
                             </div>
                         <?php endif; ?>
