@@ -170,7 +170,18 @@ function efc_enqueue_scripts()
             filemtime($identite_title_animation_script),
             true
         );
+
+        $identite_script = get_template_directory() . '/assets/scripts/page-identite.js';
+        wp_enqueue_script(
+            'efc-identite',
+            get_template_directory_uri() . '/assets/scripts/page-identite.js',
+            [],
+            filemtime($identite_script),
+            true
+        );
     }
+
+
 
     if (is_page_template('templates/template-annonceurs.php')) {
         $annonceurs_title_animation_script = get_template_directory() . '/assets/scripts/carousel-accueil.js';

@@ -102,7 +102,9 @@ get_header();
                             <button type="button" class="identite-palette-item" style="--color: #fdbe00" data-color="#fdbe00" data-name="Jaune" aria-label="Copier le jaune, #fdbe00"></button>
                             <button type="button" class="identite-palette-item" style="--color: #fef2ca" data-color="#fef2ca" data-name="Beige" aria-label="Copier le beige, #fef2ca"></button>
                         </div>
-                        <p class="identite-palette-status min-h-5 w-full max-w-full break-words text-center text-sm font-semibold text-black/75" aria-live="polite"></p>
+                        <p class="identite-palette-status min-h-5 w-full max-w-full break-words text-center text-sm font-bold text-purple" aria-live="polite">
+                            Cliquez sur une couleur pour copier son code #
+                        </p>
                     </article>
                 </div>
             </div>
