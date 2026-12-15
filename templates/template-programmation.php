@@ -64,9 +64,9 @@ $project_copy = [
             <span class="programme-hero__note programme-hero__note--three" aria-hidden="true">♪</span>
         </button>
         <div class="programme-hero__content mx-auto max-w-6xl">
-     <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
-               Programmation
-           </h1>
+            <h1 class="programme-heading programme-titre-spotlight font-title text-[clamp(1.85rem,7.8vw,5rem)] font-black uppercase leading-none text-violet">
+                Programmation
+            </h1>
             <p class="mt-4 max-w-2xl pr-18 text-base font-semibold leading-relaxed text-white/80 sm:text-lg md:pr-0 pb-5">
                 Découvrez nos émissions locales, nos chroniques culturelles et les rendez-vous musicaux qui font vibrer La Matanie tout au long de la semaine.
             </p>
@@ -80,7 +80,7 @@ $project_copy = [
     </svg>
 
     <section class="relative z-10 px-4 pt-8 pb-20 sm:px-6 md:pt-10 md:pb-28 lg:px-8" aria-label="Grille de programmation">
-        <div class="programme-floating-art pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+        <div class="programme-floating-art pointer-events-none absolute inset-0 z-0 hidden lg:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Ellipse9.png')); ?>" alt=""
                 class="soutenir-attraper soutenir-draggable donation-float pointer-events-auto absolute left-[1%] top-12 z-0 w-40 sm:w-56 md:w-64">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt=""
@@ -192,7 +192,7 @@ $project_copy = [
     ?>
 
     <section id="depot-projet" class="relative isolate overflow-hidden bg-violet px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="depot-projet-title">
-        <div class="programme-project-art pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+        <div class="programme-project-art pointer-events-none absolute inset-0 z-0 hidden lg:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/megaphone.png')); ?>" alt="" data-programme-megaphone
                 class="programme-project-megaphone">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star5.png')); ?>" alt=""
@@ -228,7 +228,7 @@ $project_copy = [
 
                 <div class="mt-5 rounded-2xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
                     Seuls les membres pourront réaliser un projet d'émission.
-                    <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="ml-1 underline hover:text-orange">
+                    <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="inline-block whitespace-nowrap underline hover:text-orange">
                         Devenir membre →
                     </a>
                 </div>
