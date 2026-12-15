@@ -23,11 +23,43 @@
       </div>
 
       <!-- contact -->
+      <?php
+      // Infos « Nous joindre » tirées de la page À propos (champ ACF), une ligne = un paragraphe
+      $footer_contact_lines = [];
+      $footer_about_pages = get_pages([
+        'meta_key'    => '_wp_page_template',
+        'meta_value'  => 'templates/template-about.php',
+        'number'      => 1,
+        'post_status' => 'publish',
+      ]);
+      if (!empty($footer_about_pages) && function_exists('get_field')) {
+        $footer_contact_texte = (string) get_field('nous_joindre_texte', $footer_about_pages[0]->ID);
+        $footer_contact_texte = preg_replace('~<br\s*/?>|</p>~i', "\n", $footer_contact_texte);
+        $footer_contact_texte = html_entity_decode(wp_strip_all_tags($footer_contact_texte), ENT_QUOTES, 'UTF-8');
+        foreach (preg_split('~\R~', $footer_contact_texte) as $line) {
+          $line = trim($line);
+          if ($line !== '') {
+            $footer_contact_lines[] = $line;
+          }
+        }
+      }
+      if (empty($footer_contact_lines)) {
+        $footer_contact_lines = ['Matane (Québec)', '418 000-0000', 'courriel@radiolamatanie.ca'];
+      }
+      ?>
       <div class="flex flex-col gap-4 text-black lg:justify-self-center">
-        <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">Contact</h3>
-        <p class="text-lg">Matane (Québec)</p>
-        <p class="text-lg">418 000-0000</p>
-        <p class="text-lg break-words">courriel@radiolamatanie.ca</p>
+        <h3 class="mb-0 text-orange text-[1.5rem] font-bold archivo">Nous joindre</h3>
+        <?php foreach ($footer_contact_lines as $line) : ?>
+          <p class="text-lg break-words">
+            <?php if (is_email($line)) : ?>
+              <a href="mailto:<?php echo esc_attr($line); ?>" class="text-black no-underline hover:text-orange ease-in-out duration-200"><?php echo esc_html($line); ?></a>
+            <?php elseif (preg_match('~^\+?[\d\s().-]{10,}$~', $line)) : ?>
+              <a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', $line)); ?>" class="text-black no-underline hover:text-orange ease-in-out duration-200"><?php echo esc_html($line); ?></a>
+            <?php else : ?>
+              <?php echo esc_html($line); ?>
+            <?php endif; ?>
+          </p>
+        <?php endforeach; ?>
       </div>
 
       <!-- en ondes -->
