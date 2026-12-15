@@ -424,17 +424,17 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         <?php echo esc_html($get_acf('bingo_intro', false, 'Une partie hebdomadaire en direct sur nos ondes. Vérifiez l’horaire et les règlements avant le tirage !')); ?>
                     </p>
 
-                    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+                    <div class="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
 
                         <!-- Carte Calendrier HORAIRES + micro.png + Star.png -->
-                        <div class="relative lg:col-span-5">
-                            <div class="overflow-hidden rounded-3xl border-[3px] border-black bg-yellow shadow-[0_6px_0_#0f0e0f]">
+                        <div class="relative flex lg:col-span-5">
+                            <div class="flex w-full flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-yellow shadow-[0_6px_0_#0f0e0f]">
                                 <div class="border-b-[3px] border-black bg-white py-3 text-center">
                                     <h3 class="font-title text-xl font-black uppercase tracking-wide text-black">
                                         Horaires
                                     </h3>
                                 </div>
-                                <div class="communaute-reveal relative flex flex-col items-center px-6 py-10 text-center">
+                                <div class="communaute-reveal relative flex flex-1 flex-col items-center justify-center px-6 py-10 text-center">
                                     <?php if ($star_beige) : ?>
                                         <img src="<?php echo esc_url($star_beige); ?>" alt=""
                                             class="meteo-icon-float pointer-events-none absolute top-3 right-3 w-11 sm:w-12"
@@ -462,27 +462,27 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                         </div>
 
                         <!-- Bulle blanche RÈGLEMENTS + Personnage3.png posée sur le bord supérieur -->
-                        <div class="communaute-reveal relative mt-24 lg:col-span-7 lg:mt-16">
+                        <div class="communaute-reveal relative mt-32 flex lg:col-span-7 lg:mt-0">
                             <?php if ($ellipse_purp) : ?>
                                 <img src="<?php echo esc_url($ellipse_purp); ?>" alt=""
-                                    class="meteo-cloud-float pointer-events-none absolute -top-24 right-4 z-0 w-32 sm:-top-28 sm:right-6 sm:w-36"
+                                    class="meteo-cloud-float pointer-events-none absolute -top-36 right-4 z-0 w-48 sm:-top-42 sm:right-6 sm:w-54"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_mascotte) : ?>
                                 <img src="<?php echo esc_url($star_mascotte); ?>" alt=""
-                                    class="meteo-icon-float pointer-events-none absolute -top-28 right-10 z-0 w-44 sm:-top-32 sm:right-14 sm:w-52"
+                                    class="meteo-icon-float pointer-events-none absolute -top-42 right-10 z-0 w-66 sm:-top-48 sm:right-14 sm:w-78"
                                     aria-hidden="true">
                             <?php endif; ?>
 
                             <?php if ($star_orange) : ?>
                                 <img src="<?php echo esc_url($star_orange); ?>" alt=""
-                                    class="meteo-icon-float donation-float-delayed pointer-events-none absolute -top-12 -right-8 z-0 hidden w-24 sm:block"
+                                    class="meteo-icon-float donation-float-delayed pointer-events-none absolute -top-18 -right-12 z-0 hidden w-36 sm:block"
                                     aria-hidden="true">
                             <?php endif; ?>
 
-                            <div class="relative z-10 rounded-3xl bg-white p-6 text-black shadow-lg sm:p-8">
-                                <span class="mb-3 inline-block rounded-full bg-orange px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                            <div class="relative z-10 flex w-full flex-col rounded-3xl bg-white p-6 text-black shadow-lg sm:p-8">
+                                <span class="mb-3 inline-block self-start rounded-full bg-orange px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                                     En cours
                                 </span>
                                 <h3 class="mb-3 font-title text-2xl font-black uppercase text-black sm:text-3xl">
@@ -502,10 +502,12 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                 <?php endif; ?>
 
                                 <?php if ($pdf_url) : ?>
-                                    <a href="<?php echo esc_url($pdf_url); ?>" target="_blank" rel="noopener noreferrer"
-                                        class="btn-press mt-6 inline-flex items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
-                                        Télécharger le règlement (PDF) ↗
-                                    </a>
+                                    <div class="mt-auto flex justify-end pt-6">
+                                        <a href="<?php echo esc_url($pdf_url); ?>" target="_blank" rel="noopener noreferrer"
+                                            class="btn-press inline-flex items-center rounded-full bg-yellow px-5 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white">
+                                            Télécharger le règlement (PDF) ↗
+                                        </a>
+                                    </div>
                                 <?php endif; ?>
 
                                 <!-- Pointe de bulle blanche -->
@@ -598,7 +600,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                 </div>
 
                 <!-- Mascotte Cassette (Personnage2.png) -->
-                <div class="flex scale-130 justify-center lg:col-span-3 lg:justify-end tr">
+                <div class="flex scale-145 justify-center lg:col-span-3 lg:justify-end tr">
                     <?php if ($cassette_url) : ?>
                         <img src="<?php echo esc_url($cassette_url); ?>"
                             alt="Mascotte cassette audio"
@@ -633,11 +635,11 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         $start_ts = $start_dt ? $start_dt->getTimestamp() : null;
         $end_ts   = $end_dt ? $end_dt->getTimestamp() : null;
 
-        // 0 = en cours, 1 = à venir, 2 = terminé (tous les concours sont affichés)
+        // 0 = en cours, 1 = à venir (les concours terminés sont cachés)
         if ($start_ts && $now_ts < $start_ts) {
             $status = 1;
         } elseif ($end_ts && $now_ts > $end_ts) {
-            $status = 2;
+            continue; // concours terminé : caché
         } else {
             $status = 0;
         }
@@ -652,7 +654,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
         ];
     }
 
-    // En cours (fin la plus proche) → à venir (début le plus proche) → terminés (plus récents d'abord)
+    // En cours (fin la plus proche) → à venir (début le plus proche)
     usort($concours_actifs, static function ($a, $b) {
         if ($a['status'] !== $b['status']) {
             return $a['status'] <=> $b['status'];
@@ -669,7 +671,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     $concours_count = count($concours_actifs);
     ?>
 
-    <section id="concours" class="relative -mt-px overflow-hidden bg-beige pt-16 pb-12 md:pt-24 md:pb-16">
+    <section id="concours" class="relative z-30 -mt-px overflow-x-clip bg-beige pt-16 pb-12 md:pt-24 md:pb-16">
 
         <!-- Vague supérieure Orange -> Beige posée PAR-DESSUS le haut de la section -->
         <svg class="pointer-events-none z-20 block h-12 w-full rotate-180 text-orange md:h-20"
@@ -699,7 +701,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
                 <!-- Mascotte Boombox retournée vers la droite -->
-                <div class="flex justify-center translate-y-25 scale-105 lg:translate-x-24 lg:translate-y-48 lg:scale-115 lg:col-span-4 lg:justify-start">
+                <div class="flex justify-center translate-y-25 lg:translate-x-24 lg:translate-y-48 lg:col-span-4 lg:justify-start mt-20 z-20">
                     <?php if ($boombox_url) : ?>
                         <button type="button" class="programme-hero__mascot mascotte-concours-accueil"
                             style="width: clamp(15rem, 26vw, 21rem); flex-basis: clamp(15rem, 26vw, 21rem);"
@@ -812,7 +814,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                             <?php endforeach; ?>
                         </div>
                     <?php else : ?>
-                        <div class="communaute-reveal max-w-xl rounded-3xl bg-white p-6 shadow-md sm:p-8">
+                        <div class="communaute-reveal max-w-xl rounded-3xl bg-white p-6 sm:p-8 translate-x-95">
                             <span class="mb-3 inline-block rounded-full bg-violet px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                                 Bientôt
                             </span>
@@ -832,8 +834,8 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
 
 
-    <!-- Vague Concours (beige) -> Bénévolat (gris) -->
-    <svg class="-mt-px -mb-px block h-12 w-full bg-[#3d3b3b] text-beige md:h-20"
+    <!-- Vague Concours (beige) -> Bénévolat (noir) -->
+    <svg class="-mt-px -mb-px block h-12 w-full bg-black text-beige md:h-20"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 0 H1440 V58 Q1380 100 1320 58 T1200 58 T1080 58 T960 58 T840 58 T720 58 T600 58 T480 58 T360 58 T240 58 T120 58 T0 58 Z" />
@@ -842,7 +844,12 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
     <!-- ============================================================
          5. FORMULAIRE BÉNÉVOLAT
          ============================================================ -->
-    <section id="benevolat" class="relative isolate -mt-px bg-[#3d3b3b]">
+    <section id="benevolat" class="relative isolate -mt-px overflow-hidden bg-black">
+        <!-- halos colorés, comme le haut de la page Programmation -->
+        <div class="programme-hero__glows" style="inset: 0;" aria-hidden="true">
+            <span class="programme-hero__glow programme-hero__glow--orange" style="top: 5rem;"></span>
+            <span class="programme-hero__glow programme-hero__glow--violet" style="top: 4rem; left: auto; right: -12%;"></span>
+        </div>
 
         <!-- petites formes qu'on peut attraper (comme dans la météo) -->
         <div class="pointer-events-none absolute inset-0 z-20 hidden overflow-visible md:block" aria-hidden="true">
@@ -861,9 +868,9 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star3.png')); ?>" alt="" class="soutenir-attraper donation-float pointer-events-auto absolute donation-float-delayed bottom-[2%] left-[30%] w-9">
             <div class="vecteur-route--orange-pale soutenir-attraper donation-float pointer-events-auto absolute bottom-[3%] right-[28%] w-7"></div>
         </div>
-
+        <!-- border-[3px] border-black shadow-[0_8px_0_#0f0e0f] --> 
         <div class="pointer-events-none relative z-30 container mx-auto px-10 pt-12 pb-4 md:pt-16 md:pb-6">
-            <div class="pointer-events-auto grid grid-cols-1 overflow-hidden rounded-4xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] lg:grid-cols-12">
+            <div class="pointer-events-auto grid grid-cols-1 overflow-hidden rounded-4xl  bg-white  lg:grid-cols-12">
 
                 <div class="flex flex-col justify-between bg-yellow p-8 text-black lg:col-span-5 lg:p-10">
                     <div>
@@ -960,7 +967,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                             <div class="sm:col-span-2">
                                 <button type="submit"
-                                    class="btn-press cursor-pointer rounded-full bg-purple px-8 py-3.5 text-sm font-bold leading-none text-white hover:bg-orange">
+                                    class="btn-press cursor-pointer rounded-full bg-orange px-8 py-3.5 text-sm font-bold leading-none text-white hover:bg-purple">
                                     Envoyer ma candidature →
                                 </button>
                             </div>
@@ -975,7 +982,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 </main>
 
 
-<svg class="relative z-10 -mt-px -mb-16 block h-16 w-full rotate-180 bg-transparent text-[#3d3b3b] md:-mb-24 md:h-24"
+<svg class="relative z-10 -mt-px -mb-16 block h-16 w-full rotate-180 bg-transparent text-black md:-mb-24 md:h-24"
     viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
         d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />

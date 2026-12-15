@@ -253,7 +253,7 @@
 
 
         <!-- lecteur en direct -->
-        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 items-center gap-2.5 sm:gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-3 sm:px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
+        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 lg:max-w-435 items-center gap-2.5 sm:gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-3 sm:px-4 py-2 md:px-10 lg:gap-8 lg:py-3 ">
 
             <!-- infos -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
