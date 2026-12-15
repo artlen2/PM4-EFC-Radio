@@ -115,7 +115,7 @@ $now_ts       = current_time('timestamp');
                         <?php if ($start_dt || $end_dt) : ?>
                             <dl class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                 <?php if ($start_dt) : ?>
-                                    <div class="rounded-2xl border-2 border-black bg-beige px-5 py-4">
+                                    <div class="rounded-3xl border-2 border-black bg-beige px-5 py-4">
                                         <dt class="text-xs font-bold uppercase tracking-wider text-black/55">Début</dt>
                                         <dd class="mt-1 font-title text-base font-black text-black sm:text-lg">
                                             <?php echo esc_html(wp_date('j F Y', $start_ts)); ?>
@@ -124,7 +124,7 @@ $now_ts       = current_time('timestamp');
                                     </div>
                                 <?php endif; ?>
                                 <?php if ($end_dt) : ?>
-                                    <div class="rounded-2xl border-2 border-black bg-yellow px-5 py-4<?php echo $start_dt ? '' : ' sm:col-span-2'; ?>">
+                                    <div class="rounded-3xl border-2 border-black bg-yellow px-5 py-4<?php echo $start_dt ? '' : ' sm:col-span-2'; ?>">
                                         <dt class="text-xs font-bold uppercase tracking-wider text-black/55">Fin</dt>
                                         <dd class="mt-1 font-title text-base font-black text-purple sm:text-lg">
                                             <?php echo esc_html(wp_date('j F Y', $end_ts)); ?>
