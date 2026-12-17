@@ -3,7 +3,7 @@
 <div class="relative isolate overflow-hidden bg-black text-white">
 
     <!-- Fond texture + halos violets/oranges plus larges -->
-    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <div class="pointer-events-none absolute inset-0 z-0 [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" aria-hidden="true">
         <img src="<?php echo esc_url(efc_theme_asset('assets/objets/vecteur.png')); ?>" alt=""
             class="size-full object-cover opacity-5">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,rgba(167,104,244,0.38)_0%,rgba(84,13,110,0.32)_45%,transparent_80%)]"></div>
