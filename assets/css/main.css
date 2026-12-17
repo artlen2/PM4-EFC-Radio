@@ -698,6 +698,27 @@ Version: 1.0
   }
 }
 
+/* Animateurs + Employés : la carte au centre est beaucoup plus grosse
+   (plus d'espace autour pour qu'elle ne touche pas ses voisines ni soit coupée en haut/bas) */
+#animateurs-track,
+#equipe-track {
+  --card-gap: 5rem;
+  padding-block: 5rem 6rem;
+}
+
+#animateurs-track .radio-card[data-active="true"],
+#equipe-track .radio-card[data-active="true"] {
+  scale: 1.35;
+}
+
+@media (min-width: 1024px) {
+  #animateurs-track,
+  #equipe-track {
+    --card-gap: 9rem;
+    padding-block: 6.5rem 7.5rem;
+  }
+}
+
 /* petit zoom qui s'ajoute à la taille actuelle (0.8 ou 1) au lieu de la remplacer */
 .radio-card:hover {
   transform: scale(1.03);
@@ -798,7 +819,7 @@ Version: 1.0
 
 .about-team-section--right .radio-icon {
   height: clamp(9rem, 21vw, 23rem);
-  margin-right: clamp(-3.5rem, -3vw, -0.5rem);
+  margin-right: clamp(-8rem, -7vw, -2rem);
 }
 
 .radio-icon:hover {
