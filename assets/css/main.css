@@ -190,9 +190,7 @@ Version: 1.0
   width: var(--card-w, 18rem);
   flex: none;
   transform-origin: center;
-  transition:
-    scale 420ms ease-in-out,
-    transform 250ms ease-out;
+  transition: scale 420ms ease-in-out;
 }
 
 /* Mobile : boule disco en bas à droite du titre empilé */
@@ -603,8 +601,8 @@ Version: 1.0
 
 /* ==========  À propos ========== */
 .radio-track {
-  --card-w: 13rem;
-  --card-gap: 3rem;
+  --card-w: 18rem;
+  --card-gap: 6rem;
   gap: var(--card-gap);
   padding-inline: calc(50% - var(--card-w) / 2);
   -webkit-mask-image: linear-gradient(
@@ -652,23 +650,14 @@ Version: 1.0
   animation-delay: -2.4s;
 }
 
-/* ligne pointillée violette qui relie animateurs et employés (vecteur5) */
-/* largeur = moitié de la page, le haut part juste au-dessus des cercles des animateurs */
-.about-team-line {
+.about-team-section__vector {
   position: absolute;
   z-index: 0;
-  top: 4.5rem;
-  left: 0;
-  width: 50%;
-  max-width: none;
-  height: auto;
+  inset: 0;
+  background-color: rgba(255, 252, 244, 0.308);
+  -webkit-mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
+  mask: url("./assets/objets/vecteur.png") center / cover no-repeat;
   pointer-events: none;
-}
-
-@media (min-width: 1024px) {
-  .about-team-line {
-    top: 5rem;
-  }
 }
 
 .about-team-section__bubble {
@@ -698,9 +687,8 @@ Version: 1.0
   }
 }
 
-/* petit zoom qui s'ajoute à la taille actuelle (0.8 ou 1) au lieu de la remplacer */
 .radio-card:hover {
-  transform: scale(1.03);
+  scale: 1.02;
 }
 .radio-icon {
   height: clamp(6rem, 14vw, 16rem);
@@ -953,63 +941,7 @@ Version: 1.0
 }
 
 .radio-dialog {
-  width: min(92vw, 48rem);
-  height: fit-content; /* s'adapte au texte, plafonné par max-h 85dvh */
-  scrollbar-width: none;
-}
-
-.radio-dialog::-webkit-scrollbar {
-  display: none;
-}
-
-/* la bulle déco ne doit pas agrandir le pop-up (sinon scroll inutile) */
-.radio-dialog__inner {
-  overflow: clip;
-}
-
-/* bloque le scroll de la page quand un pop-up est ouvert */
-html:has(.radio-dialog[open]) {
-  overflow: hidden;
-}
-
-.radio-dialog[open] {
-  animation: radio-dialog-pop 280ms cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-.radio-dialog__bubble {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.radio-dialog__bubble--one {
-  top: -3rem;
-  left: -3rem;
-  width: 10rem;
-  aspect-ratio: 1;
-  background: rgb(167 104 244 / 18%);
-}
-
-.radio-dialog__bubble--two {
-  right: -2rem;
-  bottom: -2rem;
-  width: 7rem;
-  aspect-ratio: 1;
-  background: rgb(253 190 0 / 22%);
-}
-
-@keyframes radio-dialog-pop {
-  from {
-    opacity: 0;
-    transform: translateY(1rem) scale(0.96);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .radio-dialog[open] {
-    animation: none;
-  }
+  width: min(92vw, 44rem);
 }
 
 .radio-track.is-jumping .radio-card {
@@ -1119,12 +1051,12 @@ main.programme-single {
   }
 
   .radio-track {
-    --card-w: 16rem;
-    --card-gap: 6rem;
+    --card-w: 22rem;
+    --card-gap: 9rem;
   }
 
   .radio-card-head {
-    height: 4rem;
+    height: 10rem;
   }
 }
 
@@ -3879,19 +3811,6 @@ body.admin-bar #site-header {
   }
 }
 
-/* desktop : le titre garde sa largeur, la mascotte se place à côté (comme en mobile) */
-@media (min-width: 768px) {
-  .about-mission__heading {
-    width: max-content;
-    max-width: min(calc(100vw - 5rem), 60rem);
-  }
-
-  .about-mission__title {
-    flex: 0 1 auto;
-    min-width: auto;
-  }
-}
-
 .about-mission__mascot {
   position: relative;
   flex: none;
@@ -5079,5 +4998,18 @@ img.deco-saut--transform:hover {
 @media (min-width: 40rem) {
   .soutenir-page ~ footer {
     --footer-wave-h: 3.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .annonceurs-union-card {
+    -webkit-mask-image: url("./assets/objets/Union.png");
+    mask-image: url("./assets/objets/Union.png");
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 70%;
+    mask-size: 100% 70%;
   }
 }
