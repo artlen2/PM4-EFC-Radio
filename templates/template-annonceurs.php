@@ -157,20 +157,21 @@ get_header(); ?>
         </svg>
 
         <!-- Section : Nous joindre (équipe des ventes) -->
-        <section class="relative overflow-hidden bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-12 md:px-8 md:py-16">
-            <div class="annonceurs-contact container relative mx-auto flex max-w-6xl flex-col items-center gap-10 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
+        <section class="relative overflow-hidden bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
+            <div class="annonceurs-contact container relative mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
                 <!-- Colonne gauche : Titre + téléphone -->
                 <div class="relative flex w-full flex-col items-center text-center md:w-1/2 md:items-start md:text-left">
                     <h2 class="titre-section-accueil relative z-10 w-auto rotate-[-3deg] text-center font-title text-5xl text-violet md:text-left md:text-6xl lg:text-7xl">
                         On jase?
                     </h2>
-                    <div class="relative mt-4 flex items-center justify-center md:mt-2 md:pl-10 lg:pl-20">
+                    <div class="relative mt-2 flex w-full items-center justify-center py-6 md:mt-2 md:w-auto md:py-0 md:pl-10 lg:pl-20">
+                        <!-- Halo de points (max-w-none pour ne pas être bridé à la largeur du téléphone sur mobile) -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="" aria-hidden="true"
-                            class="pointer-events-none absolute left-1/2 top-1/2 w-72 -translate-x-1/2 -translate-y-1/2 rotate-[30deg] brightness-1000 mix-blend-overlay sm:w-full lg:w-105">
+                            class="pointer-events-none absolute left-1/2 top-1/2 w-80 max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[30deg] brightness-1000 mix-blend-overlay sm:w-96 lg:w-105">
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                             alt="Main qui tient un téléphone"
-                            class="donation-float relative z-10 w-36 rotate-[30deg] sm:w-44 md:w-52 lg:w-60">
+                            class="donation-float relative z-10 w-44 rotate-[30deg] sm:w-48 md:w-52 lg:w-60">
                     </div>
                 </div>
 
@@ -186,7 +187,7 @@ get_header(); ?>
                         class="pointer-events-none hidden xl:block meteo-sun-spin absolute -bottom-10 right-20 z-20 w-56">
 
                     <div class="annonceurs-union-card w-full rounded-3xl border-[3px] border-black bg-violet p-6 shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out md:min-h-72 md:rounded-none md:border-0 md:p-12 md:pb-24 md:pr-[32%] md:shadow-none md:hover:scale-102 lg:p-14 lg:pb-24 lg:pr-[35%]">
-                        <h2 class="mb-6 font-title text-3xl text-beige sm:text-4xl md:mt-20 md:mb-8 md:text-4xl lg:text-5xl">
+                        <h2 class="mb-6 font-title text-3xl text-beige sm:text-4xl md:mt-20 md:mb-8 md:text-4xl lg:text-[2.6rem]">
                             Équipe des ventes :
                         </h2>
                         <ul class="flex flex-col items-start gap-4 md:gap-6">
