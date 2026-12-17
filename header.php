@@ -219,13 +219,13 @@
             </div>
 
             <?php if (!is_front_page()) : ?>
+                <?php $is_single_entry = is_singular() && !is_page(); ?>
                 <!-- Titre des autres pages -->
-                <div class="relative z-10 -mt-3 px-6 md:absolute md:inset-x-0 md:bottom-[calc(14%+20px)] lg:bottom-[calc(18%+20px)] md:mt-0 md:pl-[20%] md:pr-8">
-                    <p class="inter max-w-[min(90vw,48rem)] break-words text-3xl -rotate-3 font-extrabold leading-tight text-violet sm:text-4xl md:text-6xl">
+                <div class="relative z-10 -mt-3 px-6 md:absolute md:inset-x-0 <?php echo $is_single_entry ? 'md:bottom-[12%] lg:bottom-[14%]' : 'md:bottom-[calc(14%+20px)] lg:bottom-[calc(18%+20px)]'; ?> md:mt-0 md:pl-[20%] md:pr-8">
+                    <p class="inter max-w-[min(90vw,48rem)] break-words -rotate-3 font-extrabold leading-tight text-violet <?php echo $is_single_entry ? 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl md:text-6xl'; ?>">
                         <?php
-                        if (is_singular() && !is_page()) {
-                            // Tous les single : titre limité pour ne pas déborder du hero
-                            echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_title()), 5, '…'));
+                        if ($is_single_entry) {
+                            echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_title()), 3, '…'));
                         } elseif (is_singular()) {
                             echo esc_html(get_the_title());
                         } elseif (is_home()) {
@@ -250,10 +250,8 @@
             </button>
         </div>
 
-
-
         <!-- lecteur en direct -->
-        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 lg:max-w-435 items-center gap-2.5 sm:gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-3 sm:px-4 py-2 md:px-10 lg:gap-8 lg:py-3 ">
+        <div class="fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 flex w-[calc(100%-1.5rem)] max-w-420 lg:max-w-435 items-center gap-2.5 sm:gap-4 rounded-full border-4 border-b-8 border-black bg-purple px-3 sm:px-4 py-2 md:px-10 lg:gap-8 lg:py-3">
 
             <!-- infos -->
             <div class="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:gap-5">
@@ -289,9 +287,7 @@
                 </div>
 
                 <div class="hidden w-32 shrink-0 items-center gap-3 xl:flex">
-
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/volume.png'); ?>" alt="" class="size-4">
-
                     <input type="range" min="0" max="100" value="100" id="live-player-volume" aria-label="Volume" class="volume-player-progress min-w-0 w-full cursor-pointer">
                 </div>
             </div>

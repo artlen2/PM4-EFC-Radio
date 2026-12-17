@@ -47,7 +47,7 @@ $blog_url = $blog_page_id
     </div>
     <div class="news-single__content-wrap mx-auto max-w-6xl px-4 sm:px-6">
 
-       
+
         <nav class="news-return" aria-label="Retour aux actualités">
             <a
                 href="<?php echo esc_url($blog_url); ?>"
@@ -77,52 +77,52 @@ $blog_url = $blog_page_id
 
                 <div class="news-story__intro-scene">
                     <section class="news-story__hero <?php echo has_post_thumbnail() ? 'news-story__hero--image' : ''; ?>">
-                    <?php if (has_post_thumbnail()) : ?>
-                        <?php
-                        the_post_thumbnail('full', [
-                            'class'         => 'news-story__hero-image',
-                            'loading'       => 'eager',
-                            'fetchpriority' => 'high',
-                            'sizes'         => '(min-width: 1152px) 1152px, 100vw',
-                        ]);
-                        ?>
-                    <?php endif; ?>
+                        <?php if (has_post_thumbnail()) : ?>
+                            <?php
+                            the_post_thumbnail('full', [
+                                'class'         => 'news-story__hero-image',
+                                'loading'       => 'eager',
+                                'fetchpriority' => 'high',
+                                'sizes'         => '(min-width: 1152px) 1152px, 100vw',
+                            ]);
+                            ?>
+                        <?php endif; ?>
 
-                    <div class="news-story__hero-content">
-                        <header class="news-story__header">
-                            <div class="news-story__meta">
-                                <?php $categories = get_the_category(); ?>
+                        <div class="news-story__hero-content">
+                            <header class="news-story__header">
+                                <div class="news-story__meta">
+                                    <?php $categories = get_the_category(); ?>
 
-                                <?php if ($categories) : ?>
-                                    <ul class="news-story__categories" aria-label="Catégories">
-                                        <?php foreach ($categories as $category) : ?>
-                                            <li class="news-story__category">
-                                                <?php echo esc_html($category->name); ?>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
+                                    <?php if ($categories) : ?>
+                                        <ul class="news-story__categories" aria-label="Catégories">
+                                            <?php foreach ($categories as $category) : ?>
+                                                <li class="news-story__category">
+                                                    <?php echo esc_html($category->name); ?>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    <?php endif; ?>
+
+                                    <p class="news-story__date">
+                                        <time datetime="<?php echo esc_attr(get_the_date('c')); ?>">
+                                            <?php echo esc_html(get_the_date('j F Y')); ?>
+                                            <span aria-hidden="true"> · </span>
+                                            <?php echo esc_html(get_the_time('H \h i')); ?>
+                                        </time>
+                                    </p>
+                                </div>
+
+                                <h1 id="news-article-title" class="news-story__headline">
+                                    <?php the_title(); ?>
+                                </h1>
+
+                                <?php if (has_excerpt()) : ?>
+                                    <p class="news-story__intro">
+                                        <?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?>
+                                    </p>
                                 <?php endif; ?>
-
-                                <p class="news-story__date">
-                                    <time datetime="<?php echo esc_attr(get_the_date('c')); ?>">
-                                        <?php echo esc_html(get_the_date('j F Y')); ?>
-                                        <span aria-hidden="true"> · </span>
-                                        <?php echo esc_html(get_the_time('H \h i')); ?>
-                                    </time>
-                                </p>
-                            </div>
-
-                            <h1 id="news-article-title" class="news-story__headline">
-                                <?php the_title(); ?>
-                            </h1>
-
-                            <?php if (has_excerpt()) : ?>
-                                <p class="news-story__intro">
-                                    <?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?>
-                                </p>
-                            <?php endif; ?>
-                        </header>
-                    </div>
+                            </header>
+                        </div>
                     </section>
 
                     <?php if (has_post_thumbnail() && get_the_post_thumbnail_caption()) : ?>
@@ -139,7 +139,7 @@ $blog_url = $blog_page_id
                     </div>
                 </div>
 
-               
+
                 <div class="news-story__body">
                     <div class="news-story__tools">
                         <button
@@ -164,7 +164,7 @@ $blog_url = $blog_page_id
 
             </article>
 
-        
+
             <?php
             $older_post = get_previous_post();
             $newer_post = get_next_post();
@@ -175,8 +175,8 @@ $blog_url = $blog_page_id
                     class="mt-12 grid gap-6 sm:grid-cols-2"
                     aria-label="Autres actualités">
 
-                    <div>
-                        <?php if ($older_post) : ?>
+                    <?php if ($older_post) : ?>
+                        <div>
                             <a
                                 href="<?php echo esc_url(get_permalink($older_post)); ?>"
                                 class="news-nav-card news-nav-card--previous btn-press group flex h-full flex-col justify-between rounded-3xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -189,15 +189,15 @@ $blog_url = $blog_page_id
                                 </span>
                                 <span class="news-nav-card__hint mt-4 text-xs font-bold uppercase tracking-wider">Lire l’article</span>
                             </a>
-                        <?php endif; ?>
-                    </div>
+                        </div>
+                    <?php endif; ?>
 
-                    <div>
-                        <?php if ($newer_post) : ?>
+                    <?php if ($newer_post) : ?>
+                        <div class="<?php echo !$older_post ? 'sm:col-start-2' : ''; ?>">
                             <a
                                 href="<?php echo esc_url(get_permalink($newer_post)); ?>"
                                 class="news-nav-card news-nav-card--next btn-press group flex h-full flex-col justify-between rounded-3xl p-6 no-underline focus-visible:outline-2 focus-visible:outline-offset-4">
-                                <span class="news-nav-card__direction inline-flex items-center justify-end gap-2 text-xs font-extrabold uppercase tracking-wider">
+                                <span class="news-nav-card__direction inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider sm:justify-end">
                                     Article suivant
                                     <span aria-hidden="true" class="news-nav-card__arrow transition-transform group-hover:translate-x-1">→</span>
                                 </span>
@@ -206,8 +206,8 @@ $blog_url = $blog_page_id
                                 </span>
                                 <span class="news-nav-card__hint mt-4 text-xs font-bold uppercase tracking-wider">Lire l’article</span>
                             </a>
-                        <?php endif; ?>
-                    </div>
+                        </div>
+                    <?php endif; ?>
 
                 </nav>
             <?php endif; ?>
