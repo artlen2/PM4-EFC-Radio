@@ -70,7 +70,7 @@ if (!function_exists('radio_member_card')) {
         $radius = $member['shape'] === 'round' ? 'rounded-full' : 'rounded-3xl';
 ?>
 
-        <li class="radio-card group shrink-0 snap-center scale-80 opacity-50 transition duration-300 data-[active=true]:scale-100 data-[active=true]:opacity-100" data-card>
+        <li class="radio-card group shrink-0 snap-center scale-75 opacity-50 transition duration-300 data-[active=true]:scale-115 data-[active=true]:opacity-100" data-card>
 
             <div class="radio-card-head flex flex-col justify-end">
                 <h4 class="font-title text-lg font-black uppercase leading-tight text-black/60 transition-colors group-data-[active=true]:text-black sm:text-xl wrap-anywhere">
@@ -84,8 +84,7 @@ if (!function_exists('radio_member_card')) {
             </div>
 
             <div class="relative mt-2">
-                <div class="aspect-square overflow-hidden border-[3px] border-purple bg-white shadow-[0_4px_0_var(--color-purple)]
-                            group-data-[active=true]:border-purple <?php echo $radius; ?>">
+                <div class="radio-card__photo aspect-square overflow-hidden bg-white <?php echo $radius; ?>">
                     <?php if ($img && $img['url']) : ?>
                         <img src="<?php echo esc_url($img['url']); ?>"
                             alt="<?php echo esc_attr($img['alt']); ?>"
@@ -102,7 +101,7 @@ if (!function_exists('radio_member_card')) {
                 <button type="button"
                     data-open="<?php echo esc_attr($uid); ?>"
                     class="absolute -bottom-2 right-0 translate-x-2 cursor-pointer rounded-xl border-2 border-black
-                           bg-yellow px-3 py-1 text-sm font-bold text-white shadow-[2px_2px_0_0_#0F0E0F]
+                           bg-yellow px-4 py-1.5 text-base font-bold text-white shadow-[2px_2px_0_0_#0F0E0F]
                            transition hover:bg-orange hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
                     aria-label="<?php echo esc_attr(sprintf('Voir plus sur %s', $member['name'])); ?>">
                     Voir plus
@@ -123,9 +122,9 @@ if (!function_exists('radio_member_dialog')) {
         <!-- détail des cards pop up-->
         <dialog id="<?php echo esc_attr($uid); ?>"
             class="radio-dialog m-auto max-h-[85dvh] overflow-x-hidden overflow-y-auto overscroll-contain
-                   rounded-3xl border-[3px] border-purple bg-beige p-0 text-black shadow-[0_6px_0_var(--color-purple)] backdrop:bg-black/60"
+                   rounded-3xl border-[3px] border-black bg-beige p-0 text-black shadow-[0_6px_0_#0F0E0F] backdrop:bg-black/60"
             aria-labelledby="<?php echo esc_attr($uid); ?>-title">
-            <div class="radio-dialog__inner relative isolate flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:gap-8 sm:p-10">
+            <div class="radio-dialog__inner relative isolate">
 
                 <span class="radio-dialog__bubble radio-dialog__bubble--two" aria-hidden="true"></span>
 
@@ -136,28 +135,32 @@ if (!function_exists('radio_member_dialog')) {
                     ✕
                 </button>
 
-                <?php if ($img && $img['url']) : ?>
-                    <img src="<?php echo esc_url($img['url']); ?>"
-                        alt="<?php echo esc_attr($img['alt']); ?>"
-                        class="mx-auto aspect-square w-40 shrink-0 border-[3px] border-purple object-cover shadow-[0_4px_0_var(--color-purple)] sm:mx-0 sm:w-52 <?php echo $radius; ?>">
-                <?php endif; ?>
+                <!-- en-tête violet : photo + nom + rôle -->
+                <header class="radio-dialog__header flex flex-col items-center gap-5 bg-violet px-6 pt-10 pb-7 text-center sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:pt-8 sm:text-left">
+                    <?php if ($img && $img['url']) : ?>
+                        <img src="<?php echo esc_url($img['url']); ?>"
+                            alt="<?php echo esc_attr($img['alt']); ?>"
+                            class="aspect-square w-36 shrink-0 border-[3px] border-black bg-white object-cover shadow-[-5px_6px_0_#0F0E0F] sm:w-44 <?php echo $radius; ?>">
+                    <?php endif; ?>
 
-                <div class="min-w-0 flex-1 text-center sm:pt-2 sm:text-left">
-                    <h3 id="<?php echo esc_attr($uid); ?>-title"
-                        class="pr-0 font-title text-2xl font-black uppercase leading-tight text-purple wrap-anywhere sm:pr-10 sm:text-4xl">
-                        <?php echo esc_html($member['name']); ?>
-                    </h3>
-                    <?php if ($member['role']) : ?>
-                        <p class="mt-3 inline-block rounded-full border-2 border-black bg-yellow px-4 py-1 text-sm font-bold text-white shadow-[0_3px_0_#0F0E0F]">
-                            <?php echo esc_html($member['role']); ?>
-                        </p>
-                    <?php endif; ?>
-                    <?php if ($member['text']) : ?>
-                        <div class="mt-5 max-w-prose space-y-3 text-left leading-relaxed wrap-anywhere">
-                            <?php echo wp_kses_post(wpautop($member['text'])); ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
+                    <div class="min-w-0 flex-1 sm:pr-10">
+                        <h3 id="<?php echo esc_attr($uid); ?>-title"
+                            class="font-title text-3xl font-black uppercase leading-none text-white wrap-anywhere sm:text-5xl">
+                            <?php echo esc_html($member['name']); ?>
+                        </h3>
+                        <?php if ($member['role']) : ?>
+                            <p class="mt-4 inline-block rounded-full border-2 border-black bg-yellow px-4 py-1.5 font-bold text-black shadow-[0_3px_0_#0F0E0F]">
+                                <?php echo esc_html($member['role']); ?>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                </header>
+
+                <?php if ($member['text']) : ?>
+                    <div class="radio-dialog__bio border-t-[3px] border-black px-6 py-7 text-base leading-relaxed wrap-anywhere sm:px-10 sm:py-9 sm:text-lg">
+                        <?php echo wp_kses_post(wpautop($member['text'])); ?>
+                    </div>
+                <?php endif; ?>
             </div>
         </dialog>
     <?php
@@ -171,12 +174,13 @@ if (!function_exists('radio_carousel')) {
             return;
         }
     ?>
-        <section class="about-team-section relative isolate py-10" aria-labelledby="<?php echo esc_attr($id); ?>">
+        <section class="about-team-section about-team-section--<?php echo esc_attr($align); ?> relative isolate py-10 md:py-14" aria-labelledby="<?php echo esc_attr($id); ?>">
             <span class="about-team-section__bubble about-team-section__bubble--middle" aria-hidden="true"></span>
 
-            <div class="container relative z-10 mx-auto mb-8 flex items-center gap-4 px-10<?php echo $align === 'right' ? ' flex-row-reverse justify-start' : ''; ?>">
+
+            <div class="about-reveal container relative z-10 mx-auto mb-10 flex items-center gap-4 px-10<?php echo $align === 'right' ? ' flex-row-reverse justify-start' : ''; ?>">
                 <h2 id="<?php echo esc_attr($id); ?>"
-                    class="font-title font-black uppercase text-yellow">
+                    class="titre-section-accueil font-title text-4xl font-black uppercase text-yellow sm:text-5xl lg:text-6xl">
                     <?php echo esc_html($title); ?>
                 </h2>
                 <?php
@@ -190,7 +194,7 @@ if (!function_exists('radio_carousel')) {
 
             </div>
 
-            <div class="relative">
+            <div class="about-reveal relative">
                 <?php $line_rel = $line ? radio_find_asset($line) : null; ?>
                 <?php if ($line_rel) : ?>
                     <!-- ligne pointillée : moitié de la page, départ juste au-dessus des cercles -->
@@ -198,7 +202,7 @@ if (!function_exists('radio_carousel')) {
                         alt="" aria-hidden="true" class="about-team-line">
                 <?php endif; ?>
                 <ul id="<?php echo esc_attr($id); ?>-track" data-track
-                    class="radio-track relative z-1 flex snap-x snap-mandatory overflow-x-auto pb-8 pt-6
+                    class="radio-track relative z-1 flex snap-x snap-mandatory overflow-x-auto pb-12 pt-10
                            list-none m-0 scrollbar-none [&::-webkit-scrollbar]:hidden">
                     <?php foreach ($members as $member) {
                         radio_member_card($member);
@@ -206,7 +210,7 @@ if (!function_exists('radio_carousel')) {
                 </ul>
             </div>
 
-            <div class="container mx-auto mt-2 flex justify-center gap-3 px-10">
+            <div class="about-reveal container mx-auto mt-2 flex justify-center gap-3 px-10">
                 <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>-track"
                     class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
                            hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
@@ -299,7 +303,7 @@ $about_section_art = [
 
 ?>
 
-<main class="overflow-x-clip bg-beige pb-12 font-sans text-black">
+<main class="about-page overflow-x-clip bg-beige pb-12 font-sans text-black">
     <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-violet" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
@@ -339,7 +343,7 @@ $about_section_art = [
         <?php endforeach; ?>
         <div class="container relative z-10 mx-auto px-6 py-14 sm:px-10 md:py-20">
             <div class="about-mission__copy">
-                <div class="about-mission__heading mb-5 flex items-center gap-3 sm:gap-6">
+                <div class="about-reveal about-mission__heading mb-5 flex items-center gap-3 sm:gap-6">
                     <h1 id="mission-title" class="titre-section-accueil about-mission__title font-title font-black uppercase">
                         <?php echo esc_html($mission_title ?: get_the_title()); ?>
                     </h1>
@@ -355,7 +359,7 @@ $about_section_art = [
                 </div>
 
                 <?php if ($mission_text) : ?>
-                    <div class="about-mission__text leading-relaxed">
+                    <div class="about-reveal about-mission__text leading-relaxed">
                         <?php echo wp_kses_post(wpautop($mission_text)); ?>
                     </div>
                 <?php endif; ?>
@@ -377,7 +381,7 @@ $about_section_art = [
     <div class="container mx-auto px-4">
 
         <?php if (!empty($all_partners)) : ?>
-            <section class="about-partners my-16" aria-labelledby="partenaires-title">
+            <section class="about-reveal about-partners my-20 min-[1580px]:-translate-x-20" aria-labelledby="partenaires-title">
                 <div class="about-section-art about-section-art--partners" aria-hidden="true">
                     <?php foreach ($about_section_art['partners'] as $art) :
                         $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
@@ -386,7 +390,7 @@ $about_section_art = [
                         }
                     ?>
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
-                            alt="" class="donation-float <?php echo esc_attr($art['class']); ?>">
+                            alt="" class="soutenir-attraper donation-float <?php echo esc_attr($art['class']); ?>">
                     <?php endforeach; ?>
                 </div>
                 <h2 id="partenaires-title" class="about-partners__title font-title font-black uppercase">
@@ -427,7 +431,7 @@ $about_section_art = [
         <?php endif; ?>
 
         <?php if ($nous_joindre_title || $nous_joindre_texte) : ?>
-            <section class="about-contact my-16" aria-labelledby="contact-title">
+            <section class="about-reveal about-contact my-20 min-[1580px]:translate-x-80" aria-labelledby="contact-title">
                 <div class="about-section-art about-section-art--contact" aria-hidden="true">
                     <?php foreach ($about_section_art['contact'] as $art) :
                         $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
@@ -436,7 +440,7 @@ $about_section_art = [
                         }
                     ?>
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
-                            alt="" class="donation-float <?php echo esc_attr($art['class']); ?>">
+                            alt="" class="soutenir-attraper donation-float <?php echo esc_attr($art['class']); ?>">
                     <?php endforeach; ?>
                 </div>
                 <h2 id="contact-title" class="about-contact__title font-title font-black uppercase">

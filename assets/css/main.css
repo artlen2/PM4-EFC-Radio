@@ -702,14 +702,103 @@ Version: 1.0
 .radio-card:hover {
   transform: scale(1.03);
 }
+/* photo des cartes : même look que les cartes de la programmation
+   (bordure + ombre décalée noires, légère rotation, pas de changement de couleur au survol) */
+.radio-card__photo {
+  border: 3px solid var(--color-black);
+  box-shadow: -5px 6px 0 var(--color-black);
+  rotate: -0.8deg;
+  transition:
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radio-card:nth-child(even) .radio-card__photo {
+  rotate: 0.8deg;
+  box-shadow: -5px 6px 0 var(--color-black);
+}
+
+.radio-card__photo img {
+  transition:
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 550ms ease;
+}
+
+.radio-card:hover .radio-card__photo {
+  transform: translateY(-6px);
+  rotate: -1.2deg;
+  box-shadow: -6px 8px 0 var(--color-black);
+}
+
+.radio-card:nth-child(even):hover .radio-card__photo {
+  rotate: 1.2deg;
+  box-shadow: -6px 8px 0 var(--color-black);
+}
+
+.radio-card:hover .radio-card__photo img {
+  transform: scale(1.07);
+  filter: saturate(1.08);
+}
+
+/* Réseaux / Nous joindre ont un translate-x Tailwind (à partir de 1580px) : l'apparition
+   au défilement les fait monter avec top pour garder ce décalage */
+.about-partners.apparition-defilement,
+.about-contact.apparition-defilement {
+  top: 1.5rem;
+  translate: var(--tw-translate-x, 0) var(--tw-translate-y, 0);
+  transition:
+    opacity 650ms ease,
+    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.about-partners.apparition-defilement.est-visible,
+.about-contact.apparition-defilement.est-visible {
+  top: 0;
+  translate: var(--tw-translate-x, 0) var(--tw-translate-y, 0);
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
+}
+
+/* cartes Réseaux : garde la transition du survol en plus de l'apparition */
+.about-partner-card.apparition-defilement {
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.about-partner-card.apparition-defilement.est-visible {
+  transition-delay:
+    var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
+}
+
+/* vecteurs des sections Réseaux / Nous joindre : attrapables aussi */
+.about-section-art > img.soutenir-attraper {
+  pointer-events: auto;
+}
+
 .radio-icon {
-  height: clamp(6rem, 14vw, 16rem);
+  height: clamp(8rem, 18vw, 20rem);
   width: auto;
   flex: none;
-  margin-block: -2rem;
+  margin-block: -2.5rem;
   pointer-events: auto;
   transform-origin: center;
   transition: transform 420ms ease-in-out;
+}
+
+/* l'image colle au titre (les PNG ont du vide autour) */
+.about-team-section--left .radio-icon {
+  margin-left: clamp(-6.5rem, -6vw, -1.5rem);
+}
+
+.about-team-section--right .radio-icon {
+  height: clamp(9rem, 21vw, 23rem);
+  margin-right: clamp(-3.5rem, -3vw, -0.5rem);
 }
 
 .radio-icon:hover {
@@ -960,6 +1049,15 @@ Version: 1.0
 
 .radio-dialog::-webkit-scrollbar {
   display: none;
+}
+
+.radio-dialog__bio > * + * {
+  margin-top: 1rem;
+}
+
+/* premier paragraphe un peu mis en avant */
+.radio-dialog__bio > p:first-child {
+  font-weight: 600;
 }
 
 /* la bulle déco ne doit pas agrandir le pop-up (sinon scroll inutile) */
@@ -1872,7 +1970,8 @@ main.programme-single {
     top: auto;
     right: 7rem;
     bottom: 3rem;
-    width: 10rem;
+    width: 15rem;
+    translate: none;
   }
 
   .about-mission__star--one {
@@ -3805,8 +3904,9 @@ body.admin-bar #site-header {
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: clamp(12rem, 27vw, 26rem);
-  width: clamp(9rem, 19vw, 18rem);
+  translate: 0 -35%;
+  right: clamp(9rem, 22vw, 22rem);
+  width: clamp(14rem, 30vw, 28rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background-image: radial-gradient(
@@ -4668,7 +4768,7 @@ img.deco-saut--transform:hover {
   padding: 0.7rem 1.5rem;
   border: 2px solid var(--color-black);
   border-radius: var(--radius-xl);
-  background: var(--color-purple);
+  background: var(--color-orange);
   box-shadow: 0 4px 0 var(--color-black);
   color: var(--color-white);
   font-weight: 900;
@@ -4681,7 +4781,7 @@ img.deco-saut--transform:hover {
 
 .about-card-button:hover {
   transform: translateY(-2px);
-  background: #e27822;
+  background: var(--color-purple);
 }
 
 .about-card-button:active {
@@ -5059,7 +5159,9 @@ img.deco-saut--transform:hover {
     transition: none;
   }
 
-  .communaute-reveal.apparition-defilement {
+  .communaute-reveal.apparition-defilement,
+  .about-partners.apparition-defilement,
+  .about-contact.apparition-defilement {
     top: 0;
     translate: var(--tw-translate-x, 0) var(--tw-translate-y, 0);
     transition: none;

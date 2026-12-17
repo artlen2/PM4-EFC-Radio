@@ -25,6 +25,8 @@ const revealTargets = document.querySelectorAll(
     "#home-soutenir h2",
     "#home-soutenir .soutenir-accueil-reveal",
     ".communaute-page .communaute-reveal",
+    ".about-page .about-reveal",
+    ".about-page .about-partner-card",
   ].join(", "),
 );
 
