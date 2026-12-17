@@ -3449,6 +3449,15 @@ body.admin-bar #site-header {
   font-size: 1rem;
 }
 
+#site-nav-menu .current-menu-item > a:not([href*="#"]) {
+  color: var(--color-purple);
+  rotate: -6deg;
+}
+
+#site-header.is-menu-open #site-header-bg {
+  background-color: var(--color-orange);
+}
+
 /* Desktop (lg+) : bulle mauve centrée et fluide */
 /* Desktop (lg+) : boutons-pilules dynamiques en cascade sans boîte autour */
 @media (min-width: 1024px) {
