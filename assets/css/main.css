@@ -698,8 +698,6 @@ Version: 1.0
   }
 }
 
-/* Animateurs + Employés : la carte au centre est beaucoup plus grosse
-   (plus d'espace autour pour qu'elle ne touche pas ses voisines ni soit coupée en haut/bas) */
 #animateurs-track,
 #equipe-track {
   --card-gap: 5rem;
@@ -783,7 +781,6 @@ Version: 1.0
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
 }
 
-/* cartes Réseaux : garde la transition du survol en plus de l'apparition */
 .about-partner-card.apparition-defilement {
   transition:
     opacity 650ms ease,
@@ -819,7 +816,7 @@ Version: 1.0
 
 .about-team-section--right .radio-icon {
   height: clamp(9rem, 21vw, 23rem);
-  margin-right: clamp(-8rem, -7vw, -2rem);
+  margin-right: clamp(-3.5rem, -3vw, -0.5rem);
 }
 
 .radio-icon:hover {
@@ -4026,6 +4023,7 @@ body.admin-bar #site-header {
   position: relative;
   flex: none;
   width: 10rem;
+  margin-left: clamp(-4.5rem, -4vw, -1rem);
   padding: 0;
   border: 0;
   background: transparent;
