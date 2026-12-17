@@ -5000,3 +5000,16 @@ img.deco-saut--transform:hover {
     --footer-wave-h: 3.5rem;
   }
 }
+
+@media (min-width: 768px) {
+  .annonceurs-union-card {
+    -webkit-mask-image: url("./assets/objets/Union.png");
+    mask-image: url("./assets/objets/Union.png");
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 70%;
+    mask-size: 100% 70%;
+  }
+}
