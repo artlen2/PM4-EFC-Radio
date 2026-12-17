@@ -344,9 +344,9 @@ $post_type_badges = [
 
                 <!-- 2. Animateurs & Équipe -->
                 <?php foreach ($people_results as $person) : ?>
-                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row md:flex-col xl:flex-row">
                         <?php if ($person['photo']) : ?>
-                            <a href="<?php echo esc_url($person['url']); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0">
+                            <a href="<?php echo esc_url($person['url']); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0 md:h-48 md:w-full md:border-r-0 md:border-b-2 xl:h-auto xl:w-44 xl:border-r-2 xl:border-b-0">
                                 <img src="<?php echo esc_url($person['photo']); ?>"
                                     alt="<?php echo esc_attr($person['name']); ?>"
                                     class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -361,7 +361,7 @@ $post_type_badges = [
                                 </span>
                             </div>
 
-                            <h2 class="mb-1 font-title text-lg font-black uppercase leading-snug text-black sm:text-xl">
+                            <h2 class="mb-1 font-title text-lg font-black uppercase leading-snug text-black sm:text-xl break-words">
                                 <a href="<?php echo esc_url($person['url']); ?>" class="transition-colors hover:text-orange">
                                     <?php echo esc_html($person['name']); ?>
                                 </a>
@@ -425,9 +425,9 @@ $post_type_badges = [
                     }
                     $excerpt = $excerpt_raw ? wp_trim_words(wp_strip_all_tags(strip_shortcodes((string) $excerpt_raw)), 20, '…') : '';
                 ?>
-                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row">
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row md:flex-col xl:flex-row">
                         <?php if ($thumb_url) : ?>
-                            <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0 lg:w-44">
+                            <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="block h-44 w-full shrink-0 overflow-hidden border-b-2 border-black bg-beige sm:h-auto sm:w-40 sm:border-r-2 sm:border-b-0 md:h-48 md:w-full md:border-r-0 md:border-b-2 xl:h-auto xl:w-44 xl:border-r-2 xl:border-b-0">
                                 <img src="<?php echo esc_url($thumb_url); ?>"
                                     alt="<?php echo esc_attr(get_the_title($post_id)); ?>"
                                     class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -445,7 +445,7 @@ $post_type_badges = [
                                 </span>
                             </div>
 
-                            <h2 class="mb-2 font-title text-lg font-black uppercase leading-snug text-black sm:text-xl">
+                            <h2 class="mb-2 font-title text-lg font-black uppercase leading-snug text-black sm:text-xl break-words">
                                 <a href="<?php echo esc_url(get_permalink($post_id)); ?>" class="transition-colors hover:text-orange">
                                     <?php echo esc_html(get_the_title($post_id)); ?>
                                 </a>

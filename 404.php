@@ -11,7 +11,6 @@
         <div class="absolute -right-24 bottom-1/4 size-96 rounded-full bg-violet/25 blur-3xl"></div>
     </div>
 
-
     <!-- Éléments décoratifs flottants dans les marges sur tablette/PC -->
     <div class="pointer-events-none absolute inset-0 z-10 hidden md:block" aria-hidden="true">
         <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Star2.png')); ?>" alt=""
@@ -30,17 +29,17 @@
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <main class="relative z-10 px-4 py-14 sm:px-6 md:py-24">
+    <main class="relative z-10 px-4 py-12 sm:px-6 md:py-20">
         <div class="container mx-auto max-w-5xl">
-            <article class="flex flex-col items-center text-center gap-15">
+            <article class="flex flex-col items-center gap-6 text-center sm:gap-8">
 
-                <div class="relative mb-6 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+                <div class="relative flex flex-wrap items-center justify-center gap-4 sm:gap-8">
                     <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Personnage2.png')); ?>"
                         alt="" aria-hidden="true"
                         class="donation-float hidden w-28 sm:block md:w-36">
 
                     <div class="relative inline-block">
-                        <h1 class="font-title text-[6.5rem] font-black leading-none tracking-tight text-yellow drop-shadow-[0_8px_0_#540d6e] sm:text-[9.5rem] md:text-[12rem]">
+                        <h1 class="font-title text-[5.5rem] font-black leading-none tracking-tight text-yellow drop-shadow-[0_8px_0_#540d6e] sm:text-[9.5rem] md:text-[12rem]">
                             404
                         </h1>
                     </div>
@@ -50,7 +49,7 @@
                         class="donation-float donation-float-delayed w-20 rotate-12 sm:w-28 md:w-32">
                 </div>
 
-                <div class="relative mb-6 flex flex-wrap items-center justify-center">
+                <div class="flex flex-col items-center justify-center text-center">
                     <h2 class="font-title text-3xl font-black uppercase leading-tight text-white sm:text-5xl">
                         Oups… mauvaise fréquence!
                     </h2>
@@ -60,11 +59,10 @@
                     </p>
                 </div>
 
-
-                <!-- Boutons d'action -->
-                <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <!-- Bouton d'action -->
+                <div class="mt-2 flex flex-wrap items-center justify-center gap-4">
                     <a href="<?php echo esc_url(home_url('/')); ?>"
-                        class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-3.5 font-title text-base font-black text-black no-underline hover:bg-orange hover:text-white">
+                        class="inline-flex items-center justify-center rounded-full border-2 border-purple bg-yellow px-7 py-3.5 font-title text-base font-black text-black no-underline shadow-[0_6px_0_#540d6e] transition-[transform,box-shadow,background-color,color] duration-150 hover:translate-y-1.5 hover:bg-orange hover:text-white hover:shadow-none">
                         ← Revenir à l’accueil
                     </a>
                 </div>
