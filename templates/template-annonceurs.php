@@ -186,7 +186,7 @@ get_header(); ?>
                         alt="" aria-hidden="true"
                         class="pointer-events-none hidden xl:block meteo-sun-spin absolute -bottom-10 right-20 z-20 w-56">
 
-                    <div class="annonceurs-union-card mx-auto box-border w-full min-w-0 rounded-3xl border-[3px] border-black bg-violet p-6 shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out md:p-20 sm:p-8 lg:min-h-[30rem] lg:p-14 lg:pb-28 lg:hover:scale-102">
+                    <div class="annonceurs-union-card mx-auto box-border w-full min-w-0 rounded-3xl border-[3px] border-black bg-violet p-6 shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out lg:border-0 md:border-0 md:p-20 sm:p-8 lg:min-h-[30rem] lg:p-14 lg:pb-28 lg:hover:scale-102">
                         <h2 class="mb-6 font-title text-3xl text-beige sm:text-4xl md:text-[2rem] lg:relative lg:z-30 lg:mt-10 lg:mb-8 lg:pr-36 lg:text-4xl lg:text-[2.6rem]">
                             Équipe des ventes :
                         </h2>
