@@ -1,4 +1,4 @@
-<footer class="pt-24 pb-28 md:pt-36 md:pb-32 px-4 bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
+<footer class="pt-24 pb-28 md:pt-36 md:pb-32 px-4 md:px-12 lg:px-14 xl:px-4 bg-[#fff] bg-cover bg-center bg-no-repeat" style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
   <!-- card footer container -->
   <div class="card-container bg-beige max-w-[1440px] mx-auto rounded-3xl md:rounded-4xl p-6 md:p-10 border-t-2 border-x-2 border-b-8 border-black footer-card">
 
