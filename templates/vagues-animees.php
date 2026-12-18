@@ -1,5 +1,5 @@
 <svg class="waves-stack site-header-wave-multi" viewBox="0 0 1440 100" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true">
-    <!-- 3. Vague arrière (25%) -->
+    <!-- vague arriere -->
     <g class="waves-reveal waves-reveal--3">
         <g class="waves-bob--3">
             <g class="waves-stack__layer waves-stack__layer--3">
@@ -9,7 +9,7 @@
         </g>
     </g>
 
-    <!-- 2. Vague milieu (45%) -->
+    <!-- vague milieu -->
     <g class="waves-reveal waves-reveal--2">
         <g class="waves-bob--2">
             <g class="waves-stack__layer waves-stack__layer--2">
@@ -19,7 +19,7 @@
         </g>
     </g>
 
-    <!-- 1. Vague avant (95%, collée au bandeau) -->
+    <!-- vague avant -->
     <g class="waves-reveal waves-reveal--1">
         <g class="waves-bob--1">
             <g class="waves-stack__layer waves-stack__layer--1">

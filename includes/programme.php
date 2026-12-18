@@ -35,10 +35,7 @@ function efc_weekday_aliases(): array
     ];
 }
 
-/**
- * Retourne les slugs de jours (ex: ['lundi', 'mercredi']) d'une émission,
- * qu'elle utilise le champ ACF "jour" (texte/checkbox) ou "date" (Ymd, d/m/Y, etc.).
- */
+// jours d'une emission (ex: ['lundi', 'mercredi']), marche avec le champ jour ou date
 function efc_get_programme_days(int $post_id): array
 {
     if (!function_exists('get_field')) {
@@ -70,7 +67,7 @@ function efc_get_programme_days(int $post_id): array
 
         $text = trim((string) $val);
 
-        // 1. Vérifier si c'est une date formatée (Ymd, d/m/Y, etc.)
+        // si c'est une date
         foreach (['Ymd', 'Y-m-d', 'd/m/Y', 'd-m-Y', 'm/d/Y'] as $fmt) {
             $dt = DateTimeImmutable::createFromFormat('!' . $fmt, $text, $tz);
             $err = DateTimeImmutable::getLastErrors();
@@ -82,7 +79,7 @@ function efc_get_programme_days(int $post_id): array
             }
         }
 
-        // 2. Sinon extraire les noms de jours ("Lundi, Mercredi", "mon", etc.)
+        // sinon on cherche les noms de jours
         $tokens = preg_split('/[^a-z0-9]+/', sanitize_title($text), -1, PREG_SPLIT_NO_EMPTY);
         foreach ($tokens as $token) {
             if (isset($aliases[$token])) {
@@ -94,10 +91,8 @@ function efc_get_programme_days(int $post_id): array
     return array_values(array_unique($slugs));
 }
 
-/**
- * Retourne les émissions du jour triées, et identifie celle en cours (ou la prochaine).
- * Utile autant pour front-page.php que pour le lecteur "En direct".
- */
+// emissions du jour + celle en cours (ou la prochaine)
+// sert pour l'accueil et le lecteur en direct
 function efc_get_today_schedule(): array
 {
     $tz  = wp_timezone();
@@ -129,7 +124,7 @@ function efc_get_today_schedule(): array
             continue;
         }
 
-        // Émission d'hier qui déborde après minuit (ex: 23h -> 01h)
+        // emission d'hier qui depasse minuit (ex: 23h a 1h)
         if ($end <= $start && in_array($yesterday_slug, $days, true) && $now_minutes < $end) {
             $emissions[] = [
                 'id'      => $post->ID,
@@ -191,9 +186,7 @@ function efc_get_current_programme(): ?array
     return $schedule['emissions'][$schedule['current_index']] ?? null;
 }
 
-/**
- * Retourne le permalien de la page qui utilise un template donné (ex: 'templates/template-soutenir.php').
- */
+// lien de la page qui utilise tel template
 function efc_get_template_page_url(string $template_path, string $fallback = '/'): string
 {
     $pages = get_pages([

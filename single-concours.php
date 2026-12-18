@@ -1,10 +1,8 @@
 <?php
-/*
- * Single — Concours
- */
+// page d'un concours
 get_header();
 
-// Convertit une date SCF en DateTimeImmutable
+// date scf -> DateTimeImmutable
 $parse_scf_datetime = static function ($raw): ?DateTimeImmutable {
     if (!$raw || !is_string($raw)) {
         return null;
@@ -21,7 +19,7 @@ $parse_scf_datetime = static function ($raw): ?DateTimeImmutable {
     return $ts ? (new DateTimeImmutable('@' . $ts))->setTimezone($tz) : null;
 };
 
-// Trouve automatiquement la page Communauté (avec ou sans sous-dossier templates/)
+// trouve la page communaute
 $concours_pages = get_pages([
     'meta_key'    => '_wp_page_template',
     'meta_value'  => 'templates/template-concours.php',
@@ -39,9 +37,9 @@ $back_url       = wp_get_referer() ?: $url_concours;
 $now_ts         = current_time('timestamp');
 ?>
 
-<!-- Fond quadrillé beige/orange -->
+<!-- fond quadrille -->
 <div class="bg-beige bg-[linear-gradient(to_right,rgba(255,134,0,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,134,0,0.16)_1px,transparent_1px)] bg-[size:2.75rem_2.75rem]">
-    <!-- Vague supérieure jaune -->
+    <!-- vague du haut -->
     <svg class="hero-wave relative z-10 -mt-px -mb-px block h-16 w-full rotate-180 bg-transparent text-yellow md:h-24"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
@@ -49,7 +47,7 @@ $now_ts         = current_time('timestamp');
     </svg>
 
     <main class="relative isolate overflow-x-clip bg-transparent pb-16 font-sans text-black md:pb-24">
-        <!-- Étoiles décoratives (tablette & PC) -->
+        <!-- etoiles (tablette/pc) -->
         <div class="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt=""
                 class="donation-float absolute top-24 left-[1.5%] w-12 sm:w-16">
@@ -87,7 +85,7 @@ $now_ts         = current_time('timestamp');
 
             $has_image = has_post_thumbnail();
         ?>
-            <!-- Fiche principale du concours -->
+            <!-- fiche concours -->
             <article class="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:py-10">
                 <a href="<?php echo esc_url($back_url); ?>"
                     class="btn-press mb-6 inline-flex items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white no-underline hover:bg-yellow hover:text-black">
@@ -96,7 +94,7 @@ $now_ts         = current_time('timestamp');
 
                 <div class="grid grid-cols-1 items-start gap-8 lg:gap-10 <?php echo $has_image ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : ''; ?>">
                     <?php if ($has_image) : ?>
-                        <!-- Visuel séparé sans rognage (haut sur mobile, droite sur PC) -->
+                        <!-- image -->
                         <figure class="order-1 m-0 overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] lg:order-2">
                             <div class="relative">
                                 <?php the_post_thumbnail('large', [
@@ -110,7 +108,7 @@ $now_ts         = current_time('timestamp');
                         </figure>
                     <?php endif; ?>
 
-                    <!-- Carte d'informations (bas sur mobile, gauche sur PC) -->
+                    <!-- infos -->
                     <div class="order-2 min-w-0 rounded-3xl border-[3px] border-black bg-yellow p-5 shadow-[0_8px_0_#0f0e0f] sm:p-7 lg:order-1 lg:p-9">
                         <header class="mb-6">
                             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -134,7 +132,7 @@ $now_ts         = current_time('timestamp');
                         </header>
 
                         <?php if ($start_dt || $end_dt) : ?>
-                            <!-- Dates de début et de fin -->
+                            <!-- dates -->
                             <dl class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <?php if ($start_dt) : ?>
                                     <div class="rounded-2xl border-2 border-black bg-beige px-4 py-3">
@@ -167,7 +165,7 @@ $now_ts         = current_time('timestamp');
             </article>
         <?php endwhile; ?>
 
-        <!-- Bandeau CTA bas de page -->
+        <!-- bandeau en bas -->
         <section class="relative isolate z-10 mx-4 mt-4 mb-6 overflow-hidden rounded-3xl border-[3px] border-black bg-purple px-5 py-8 text-white shadow-[0_8px_0_#0f0e0f] sm:mx-6 sm:px-8 sm:py-10 lg:mx-auto lg:max-w-5xl" aria-labelledby="concours-cta-title">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Personnage2.png')); ?>" alt="" aria-hidden="true"
                 class="donation-float pointer-events-none absolute -bottom-4 -left-4 z-0 hidden w-32 sm:block md:w-40">

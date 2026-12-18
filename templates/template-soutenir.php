@@ -37,12 +37,12 @@ while (have_posts()) : the_post();
 ?>
 
     <main class="soutenir-page overflow-x-clip bg-violet font-sans text-black">
-        <!-- Section 1 : Devenir membre -->
+        <!-- devenir membre -->
         <section class="relative isolate overflow-hidden bg-white pb-12 md:pb-16" aria-labelledby="member-title">
             <img src="<?php echo esc_url($asset . 'overlay-texturepapier.png'); ?>" alt="" aria-hidden="true"
                 class="pointer-events-none absolute inset-0 size-full object-cover opacity-40">
 
-            <!-- Vague jaune posée sur le papier (fond transparent : la texture continue dessous) -->
+            <!-- vague jaune (fond transparent pour voir la texture) -->
             <svg class="hero-wave relative z-[2] -mt-px block h-16 w-full rotate-180 bg-transparent text-yellow md:h-24"
                 viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor"
@@ -88,7 +88,7 @@ while (have_posts()) : the_post();
                 </div>
             </div>
 
-            <!-- Vague papier -> violet (fond transparent : la texture continue jusqu'à la vague) -->
+            <!-- vague vers le violet -->
             <svg class="pointer-events-none absolute inset-x-0 -bottom-px z-[3] block h-12 w-full text-violet md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M0 40 Q60 0 120 40 T240 40 T360 40 T480 40 T600 40 T720 40 T840 40 T960 40 T1080 40 T1200 40 T1320 40 T1440 40 V100 H0 Z" />
             </svg>
@@ -104,9 +104,9 @@ while (have_posts()) : the_post();
         $partner_url = efc_soutenir_field('partner_url', ($partner_page ? get_permalink($partner_page) : home_url('/annonceurs/')) . '#plan-visibilite');
         ?>
 
-        <!-- Section 2 : Devenir partenaire -->
+        <!-- devenir partenaire -->
         <section class="relative isolate overflow-hidden bg-violet px-5 py-16 sm:px-8 sm:py-20 md:min-h-[38rem] md:py-20" aria-labelledby="partner-cta-title">
-            <!-- Fond pointillé : remplace l'ancien <svg> ici (ajoutez "hidden md:block" si vous voulez le cacher sur mobile) -->
+            <!-- fond pointille (mettre hidden md:block pour le cacher sur mobile) -->
             <svg class="pointer-events-none absolute inset-0 size-full opacity-55" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <path vector-effect="non-scaling-stroke"
                     d="M42 126 C150 38 245 54 330 96 S475 108 550 92 C638 73 700 130 770 202 C818 252 780 301 720 286 C622 262 538 248 450 284 S282 285 220 278 C126 267 56 322 56 386 C56 449 132 477 210 451 C305 420 366 358 480 378 S658 440 770 450 C882 460 934 432 1034 441 C1143 450 1212 514 1318 484 C1360 472 1380 440 1398 404"
@@ -129,7 +129,7 @@ while (have_posts()) : the_post();
                 </article>
 
                 <article class="soutenir-reveal relative mx-auto flex min-h-[18rem] w-full max-w-lg flex-col justify-center px-7 py-10 sm:px-11 sm:py-12 md:mr-0 md:px-8 md:py-10 lg:p-12">
-                    <!-- Blob gardé sur desktop ET mobile, NON draggable -->
+                    <!-- blob, pas draggable -->
                     <img src="<?php echo esc_url($asset . 'union2.png'); ?>" alt="" aria-hidden="true"
                         class="pointer-events-none absolute inset-0 size-full select-none object-fill">
                     <img src="<?php echo esc_url($asset . 'Star.png'); ?>" alt="" aria-hidden="true"
@@ -150,7 +150,7 @@ while (have_posts()) : the_post();
             </div>
         </section>
 
-        <!-- Section 3 : Faites un don -->
+        <!-- faites un don -->
         <section class="donation-scene relative isolate z-10 w-full overflow-hidden bg-orange px-5 py-16 text-black sm:px-8 md:py-20" aria-labelledby="donate-title">
             <svg class="pointer-events-none absolute inset-0 z-0 size-full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
@@ -168,7 +168,7 @@ while (have_posts()) : the_post();
             <div class="donation-spark donation-spark-one" aria-hidden="true"></div>
             <div class="donation-spark donation-spark-two" aria-hidden="true"></div>
 
-            <!-- Étoiles à gauche cachées sous xl pour ne pas chevaucher le titre sur mobile/tablette -->
+            <!-- etoiles cachees sous xl sinon ca cache le titre -->
             <img src="<?php echo esc_url($asset . 'Star3.png'); ?>" alt="" aria-hidden="true"
                 class="soutenir-attraper soutenir-draggable donation-float absolute left-[4%] top-16 z-0 hidden w-28 sm:left-[7%] sm:top-14 sm:w-36 md:w-40 xl:block">
             <svg class="soutenir-attraper soutenir-draggable donation-float absolute left-[1%] top-36 z-0 hidden w-14 sm:left-[2%] sm:top-40 sm:w-20 xl:block"
@@ -190,7 +190,7 @@ while (have_posts()) : the_post();
                         <?php echo esc_html($donate_text); ?>
                     </p>
 
-                    <!-- Mobile/tablette uniquement : collée juste derrière le haut de la carte -->
+                    <!-- mobile/tablette -->
                     <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
                         class="pointer-events-none relative z-[1] -mb-12 mt-4 block h-auto w-full max-w-[24rem] self-center sm:-mb-14 sm:max-w-[28rem] lg:hidden">
                 </div>
@@ -226,7 +226,7 @@ while (have_posts()) : the_post();
                 </div>
             </div>
 
-            <!-- Desktop uniquement (lg+) -->
+            <!-- desktop -->
             <img src="<?php echo esc_url($asset . 'noir_et_blanc.png'); ?>" alt="" aria-hidden="true"
                 class="pointer-events-none absolute bottom-0 left-0 z-[1] hidden h-auto w-[min(46vw,44rem)] max-w-none lg:block xl:w-[min(58vw,46rem)]">
 

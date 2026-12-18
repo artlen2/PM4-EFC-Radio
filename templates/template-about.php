@@ -3,18 +3,6 @@
 Template Name: À propos
 */
 
-get_header();
-
-$query_args = [
-    'post_status' => 'publish',
-    'posts_per_page' => -1,
-    'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC'],
-];
-
-$all_animators = get_posts($query_args + ['post_type' => 'animateur']);
-$all_team_members = get_posts($query_args + ['post_type' => 'equipe']);
-$all_partners = get_posts($query_args + ['post_type' => 'partenaire']);
-
 if (!function_exists('radio_image')) {
     function radio_image($field, $fallback_alt = '')
     {
@@ -62,14 +50,70 @@ if (!function_exists('radio_find_asset')) {
     }
 }
 
+if (!function_exists('radio_asset_url')) {
+    function radio_asset_url($relative)
+    {
+        $rel = radio_find_asset($relative);
+        return $rel ? get_template_directory_uri() . '/' . $rel : null;
+    }
+}
+
+if (!function_exists('radio_wave')) {
+    function radio_wave($classes)
+    {
+    ?>
+        <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 md:h-24 <?php echo esc_attr($classes); ?>" viewBox="0 0 1440 100"
+            preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor"
+                d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
+        </svg>
+    <?php
+    }
+}
+
+if (!function_exists('radio_decorations')) {
+    function radio_decorations($items, $base_class = 'soutenir-attraper donation-float')
+    {
+        foreach ($items as $item) {
+            $url = radio_asset_url('assets/objets/' . $item['asset']);
+            if (!$url) {
+                continue;
+            }
+            printf(
+                '<img src="%s" alt="" aria-hidden="true" class="%s">',
+                esc_url($url),
+                esc_attr($base_class . ' ' . $item['class'])
+            );
+        }
+    }
+}
+
+// numéros de téléphone -> liens tel:
+if (!function_exists('radio_phone_links')) {
+    function radio_phone_links($html)
+    {
+        return preg_replace_callback(
+            '~<a\b[^>]*>.*?</a>(*SKIP)(*F)|(?<![\w/])(\+?1?[\s().-]*\d{3}[\s().-]*\d{3}[\s.-]*\d{4})(?!\w)~is',
+            function ($matches) {
+                if (empty($matches[1])) {
+                    return $matches[0];
+                }
+                $number = trim($matches[1]);
+                $telephone = preg_replace('/[^\d+]/', '', $number);
+                return '<a href="tel:' . esc_attr($telephone) . '">' . esc_html($number) . '</a>';
+            },
+            $html
+        );
+    }
+}
+
 if (!function_exists('radio_member_card')) {
     function radio_member_card($member)
     {
         $uid = 'member-' . $member['id'];
         $img = radio_image($member['photo'], $member['name']);
         $radius = $member['shape'] === 'round' ? 'rounded-full' : 'rounded-3xl';
-?>
-
+    ?>
         <li class="radio-card group shrink-0 snap-center scale-75 opacity-50 transition duration-300 data-[active=true]:scale-115 data-[active=true]:opacity-100" data-card>
 
             <div class="radio-card-head flex flex-col justify-end">
@@ -173,33 +217,32 @@ if (!function_exists('radio_carousel')) {
         if (empty($members)) {
             return;
         }
+        $icon_url = radio_asset_url($icon);
+        $line_url = $line ? radio_asset_url($line) : null;
+        $nav = [
+            -1 => ['label' => 'Afficher le précédent : ', 'arrow' => '←'],
+            1  => ['label' => 'Afficher le suivant : ',   'arrow' => '→'],
+        ];
     ?>
         <section class="about-team-section about-team-section--<?php echo esc_attr($align); ?> relative isolate py-10 md:py-14" aria-labelledby="<?php echo esc_attr($id); ?>">
             <span class="about-team-section__bubble about-team-section__bubble--middle" aria-hidden="true"></span>
-
 
             <div class="about-reveal container relative z-10 mx-auto mb-10 flex items-center gap-4 px-10<?php echo $align === 'right' ? ' flex-row-reverse justify-start' : ''; ?>">
                 <h2 id="<?php echo esc_attr($id); ?>"
                     class="titre-section-accueil font-title text-4xl font-black uppercase text-yellow sm:text-5xl lg:text-6xl">
                     <?php echo esc_html($title); ?>
                 </h2>
-                <?php
-                $icon_rel = radio_find_asset($icon);
-                if ($icon_rel) : ?>
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $icon_rel); ?>"
-                        alt="" class="radio-icon" aria-hidden="true">
+                <?php if ($icon_url) : ?>
+                    <img src="<?php echo esc_url($icon_url); ?>" alt="" class="radio-icon scale-90" aria-hidden="true">
                 <?php else : ?>
                     <?php echo esc_html($icon); ?>
                 <?php endif; ?>
-
             </div>
 
             <div class="about-reveal relative">
-                <?php $line_rel = $line ? radio_find_asset($line) : null; ?>
-                <?php if ($line_rel) : ?>
+                <?php if ($line_url) : ?>
                     <!-- ligne pointillée : moitié de la page, départ juste au-dessus des cercles -->
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $line_rel); ?>"
-                        alt="" aria-hidden="true" class="about-team-line">
+                    <img src="<?php echo esc_url($line_url); ?>" alt="" aria-hidden="true" class="about-team-line">
                 <?php endif; ?>
                 <ul id="<?php echo esc_attr($id); ?>-track" data-track
                     class="radio-track relative z-1 flex snap-x snap-mandatory overflow-x-auto pb-12 pt-10
@@ -211,19 +254,14 @@ if (!function_exists('radio_carousel')) {
             </div>
 
             <div class="about-reveal container mx-auto mt-2 flex justify-center gap-3 px-10">
-                <button type="button" data-scroll="-1" data-target="<?php echo esc_attr($id); ?>-track"
-                    class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
-                           hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
-                           disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
-                    aria-label="<?php echo esc_attr('Afficher le précédent : ' . $title); ?>"
-                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>>←</button>
-                <button type="button" data-scroll="1" data-target="<?php echo esc_attr($id); ?>-track"
-
-                    class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
-                           hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
-                           disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
-                    aria-label="<?php echo esc_attr('Afficher le suivant : ' . $title); ?>"
-                    <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>>→</button>
+                <?php foreach ($nav as $direction => $btn) : ?>
+                    <button type="button" data-scroll="<?php echo $direction; ?>" data-target="<?php echo esc_attr($id); ?>-track"
+                        class="cursor-pointer rounded-full btn-press bg-white size-11 font-bold shadow-[0_4px_0_#0F0E0F]
+                               hover:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple
+                               disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                        aria-label="<?php echo esc_attr($btn['label'] . $title); ?>"
+                        <?php if (count($members) < 2) : ?>disabled title="Ajoutez au moins deux profils pour naviguer." <?php endif; ?>><?php echo $btn['arrow']; ?></button>
+                <?php endforeach; ?>
             </div>
 
             <?php foreach ($members as $member) {
@@ -234,6 +272,27 @@ if (!function_exists('radio_carousel')) {
     }
 }
 
+// mission
+$mission_title = get_field('mission_title') ?: get_the_title();
+$mission_text  = get_field('mission_text');
+$mission_img   = [
+    'vector'    => radio_asset_url('assets/objets/vecteur.png'),
+    'megaphone' => radio_asset_url('assets/objets/megaphone.png'),
+    'mascot'    => radio_asset_url('assets/objets/Personnage2.png'),
+];
+$mission_stars = [
+    ['asset' => 'Star2.png', 'class' => 'about-mission__star--one'],
+    ['asset' => 'Star5.png', 'class' => 'about-mission__star--two'],
+    ['asset' => 'Star3.png', 'class' => 'about-mission__star--three'],
+];
+
+// animateurs + employés
+$query_args = [
+    'post_status'    => 'publish',
+    'posts_per_page' => -1,
+    'orderby'        => ['menu_order' => 'ASC', 'title' => 'ASC'],
+];
+
 $animators = array_map(function ($p) {
     return [
         'id'    => $p->ID,
@@ -243,7 +302,7 @@ $animators = array_map(function ($p) {
         'text'  => get_field('bio', $p->ID),
         'shape' => 'round',
     ];
-}, $all_animators);
+}, get_posts($query_args + ['post_type' => 'animateur']));
 
 $team = array_map(function ($p) {
     return [
@@ -254,103 +313,61 @@ $team = array_map(function ($p) {
         'text'  => get_field('description', $p->ID),
         'shape' => 'squircle',
     ];
-}, $all_team_members);
+}, get_posts($query_args + ['post_type' => 'equipe']));
 
-$mission_title = get_field('mission_title');
-$mission_text = get_field('mission_text');
-$politique_title = get_field('politique_title');
-$politique_texte = get_field('politique_texte');
+// partenaires
+$all_partners = get_posts($query_args + ['post_type' => 'partenaire']);
+$partners_art = [
+    ['asset' => 'Star3.png',     'class' => 'about-section-art__star about-section-art__star--partners-one'],
+    ['asset' => 'Star2.png',     'class' => 'about-section-art__star about-section-art__star--partners-two'],
+    ['asset' => 'Star4.png',     'class' => 'about-section-art__wave about-section-art__wave--partners'],
+    ['asset' => 'Star5.png',     'class' => 'about-section-art__star about-section-art__star--partners-three'],
+    ['asset' => 'Star.png',      'class' => 'about-section-art__star about-section-art__star--partners-four'],
+    ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--partners'],
+    ['asset' => 'vecteur2.png',  'class' => 'about-section-art__wave about-section-art__wave--partners-two'],
+];
+
+// nous joindre
 $nous_joindre_title = get_field('nous_joindre_title');
 $nous_joindre_texte = get_field('nous_joindre_texte');
-$nous_joindre_html = $nous_joindre_texte ? make_clickable(wpautop($nous_joindre_texte)) : '';
-if ($nous_joindre_html) {
-    $nous_joindre_html = preg_replace_callback(
-        '~<a\b[^>]*>.*?</a>(*SKIP)(*F)|(?<![\w/])(\+?1?[\s().-]*\d{3}[\s().-]*\d{3}[\s.-]*\d{4})(?!\w)~is',
-        function ($matches) {
-            if (empty($matches[1])) {
-                return $matches[0];
-            }
-            $number = trim($matches[1]);
-            $telephone = preg_replace('/[^\d+]/', '', $number);
-            return '<a href="tel:' . esc_attr($telephone) . '">' . esc_html($number) . '</a>';
-        },
-        $nous_joindre_html
-    );
-}
-$nos_frequences_title = get_field('nos_frequences_title');
-$nos_frequences_texte = get_field('nos_frequences_texte');
-$about_section_art = [
-    'partners' => [
-        ['asset' => 'Star3.png', 'class' => 'about-section-art__star about-section-art__star--partners-one'],
-        ['asset' => 'Star2.png', 'class' => 'about-section-art__star about-section-art__star--partners-two'],
-        ['asset' => 'Star4.png', 'class' => 'about-section-art__wave about-section-art__wave--partners'],
-        ['asset' => 'Star5.png', 'class' => 'about-section-art__star about-section-art__star--partners-three'],
-        ['asset' => 'Star.png', 'class' => 'about-section-art__star about-section-art__star--partners-four'],
-        ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--partners'],
-        ['asset' => 'vecteur2.png', 'class' => 'about-section-art__wave about-section-art__wave--partners-two'],
-    ],
-    'contact' => [
-        ['asset' => 'Star5.png', 'class' => 'about-section-art__star about-section-art__star--contact-one'],
-        ['asset' => 'Star2.png', 'class' => 'about-section-art__star about-section-art__star--contact-two'],
-        ['asset' => 'Ellipse9.png', 'class' => 'about-section-art__dot about-section-art__dot--contact'],
-
-        ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--contact-two'],
-    ],
+$nous_joindre_html  = $nous_joindre_texte ? radio_phone_links(make_clickable(wpautop($nous_joindre_texte))) : '';
+$contact_art = [
+    ['asset' => 'Star5.png',     'class' => 'about-section-art__star about-section-art__star--contact-one'],
+    ['asset' => 'Star2.png',     'class' => 'about-section-art__star about-section-art__star--contact-two'],
+    ['asset' => 'Ellipse9.png',  'class' => 'about-section-art__dot about-section-art__dot--contact'],
+    ['asset' => 'Ellipse10.png', 'class' => 'about-section-art__dot about-section-art__dot--contact-two'],
 ];
-?>
 
-<?php
-
+get_header();
 ?>
 
 <main class="about-page overflow-x-clip bg-beige pb-12 font-sans text-black">
-    <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24 bg-violet" viewBox="0 0 1440 100"
-        preserveAspectRatio="none" aria-hidden="true">
-        <path fill="currentColor"
-            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-    </svg>
 
-    <?php
-    $mission_mascot_rel = radio_find_asset('assets/objets/Personnage2.png');
-    $mission_megaphone_rel = radio_find_asset('assets/objets/megaphone.png');
-    $mission_vector_rel = radio_find_asset('assets/objets/vecteur.png');
-    $mission_stars = [
-        ['asset' => 'Star2.png', 'class' => 'about-mission__star--one'],
-        ['asset' => 'Star5.png', 'class' => 'about-mission__star--two'],
-        ['asset' => 'Star3.png', 'class' => 'about-mission__star--three'],
-    ];
-    ?>
+    <?php radio_wave('text-[#fdbe00] bg-violet'); ?>
+
     <section class="about-mission relative isolate overflow-hidden bg-violet text-white" aria-labelledby="mission-title">
-        <?php if ($mission_vector_rel) : ?>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_vector_rel); ?>"
-                alt="" aria-hidden="true" class="about-mission__vector">
-        <?php endif; ?>
 
-        <div class="about-mission__sound" aria-hidden="true"></div>
-        <?php if ($mission_megaphone_rel) : ?>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_megaphone_rel); ?>"
-                alt="" aria-hidden="true" class="about-mission__megaphone">
+        <!-- décor -->
+        <?php if ($mission_img['vector']) : ?>
+            <img src="<?php echo esc_url($mission_img['vector']); ?>" alt="" aria-hidden="true" class="about-mission__vector">
         <?php endif; ?>
-        <?php foreach ($mission_stars as $star) :
-            $star_rel = radio_find_asset('assets/objets/' . $star['asset']);
-            if (!$star_rel) {
-                continue;
-            }
-        ?>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $star_rel); ?>"
-                alt="" aria-hidden="true"
-                class="soutenir-attraper soutenir-draggable donation-float about-mission__star <?php echo esc_attr($star['class']); ?>">
-        <?php endforeach; ?>
+        <div class="about-mission__sound" aria-hidden="true"></div>
+        <?php if ($mission_img['megaphone']) : ?>
+            <img src="<?php echo esc_url($mission_img['megaphone']); ?>" alt="" aria-hidden="true" class="about-mission__megaphone">
+        <?php endif; ?>
+        <?php radio_decorations($mission_stars, 'soutenir-attraper soutenir-draggable donation-float about-mission__star'); ?>
+
+        <!-- texte -->
         <div class="container relative z-10 mx-auto px-6 py-14 sm:px-10 md:py-20">
             <div class="about-mission__copy">
                 <div class="about-reveal about-mission__heading mb-5 flex items-center gap-3 sm:gap-6">
                     <h1 id="mission-title" class="titre-section-accueil about-mission__title font-title font-black uppercase">
-                        <?php echo esc_html($mission_title ?: get_the_title()); ?>
+                        <?php echo esc_html($mission_title); ?>
                     </h1>
-                    <?php if ($mission_mascot_rel) : ?>
+
+                    <?php if ($mission_img['mascot']) : ?>
                         <button type="button" class="mascotte-meteo about-mission__mascot" aria-label="Faire sauter la mascotte">
-                            <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $mission_mascot_rel); ?>"
-                                alt="" aria-hidden="true">
+                            <img src="<?php echo esc_url($mission_img['mascot']); ?>" alt="" aria-hidden="true">
                             <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--one" aria-hidden="true">♪</span>
                             <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--two" aria-hidden="true">♫</span>
                             <span class="mascotte-meteo__note-musicale mascotte-meteo__note-musicale--three" aria-hidden="true">♪</span>
@@ -367,11 +384,7 @@ $about_section_art = [
         </div>
     </section>
 
-    <svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-violet md:h-24" viewBox="0 0 1440 100"
-        preserveAspectRatio="none" aria-hidden="true">
-        <path fill="currentColor"
-            d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-    </svg>
+    <?php radio_wave('text-violet'); ?>
 
     <div class="about-team-wrap relative isolate overflow-hidden">
         <?php radio_carousel('animateurs', 'Animateurs', 'assets/objets/micro.png', $animators, 'left', 'assets/objets/vecteur5.png'); ?>
@@ -383,32 +396,25 @@ $about_section_art = [
         <?php if (!empty($all_partners)) : ?>
             <section class="about-reveal about-partners my-20 min-[1580px]:-translate-x-20" aria-labelledby="partenaires-title">
                 <div class="about-section-art about-section-art--partners" aria-hidden="true">
-                    <?php foreach ($about_section_art['partners'] as $art) :
-                        $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
-                        if (!$art_rel) {
-                            continue;
-                        }
-                    ?>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
-                            alt="" class="soutenir-attraper donation-float <?php echo esc_attr($art['class']); ?>">
-                    <?php endforeach; ?>
+                    <?php radio_decorations($partners_art); ?>
                 </div>
+
                 <h2 id="partenaires-title" class="about-partners__title font-title font-black uppercase">
                     NOS RÉSEAUX
                 </h2>
 
                 <ul class="about-partners__grid grid list-none grid-cols-1 gap-6 p-0 m-0 sm:grid-cols-2 lg:grid-cols-4">
                     <?php foreach ($all_partners as $partner) :
-                        $logo = radio_image(get_field('logo', $partner->ID), get_the_title($partner));
+                        $partner_name = get_the_title($partner);
+                        $logo = radio_image(get_field('logo', $partner->ID), $partner_name);
                         $link = get_field('link', $partner->ID);
-
                         if (!$logo || !$logo['url']) {
                             continue;
                         }
                     ?>
                         <li class="about-partner-card">
                             <h3 class="about-partner-card__name font-title font-black uppercase">
-                                <?php echo esc_html(get_the_title($partner)); ?>
+                                <?php echo esc_html($partner_name); ?>
                             </h3>
                             <div class="about-partner-card__body">
                                 <img src="<?php echo esc_url($logo['url']); ?>"
@@ -419,7 +425,7 @@ $about_section_art = [
                                     <a href="<?php echo esc_url($link); ?>"
                                         target="_blank" rel="noopener noreferrer"
                                         class="about-card-button"
-                                        aria-label="<?php echo esc_attr(sprintf('Visiter le site de %s (nouvel onglet)', get_the_title($partner))); ?>">
+                                        aria-label="<?php echo esc_attr(sprintf('Visiter le site de %s (nouvel onglet)', $partner_name)); ?>">
                                         Découvrir
                                     </a>
                                 <?php endif; ?>
@@ -433,20 +439,14 @@ $about_section_art = [
         <?php if ($nous_joindre_title || $nous_joindre_texte) : ?>
             <section class="about-reveal about-contact my-20 min-[1580px]:translate-x-80" aria-labelledby="contact-title">
                 <div class="about-section-art about-section-art--contact" aria-hidden="true">
-                    <?php foreach ($about_section_art['contact'] as $art) :
-                        $art_rel = radio_find_asset('assets/objets/' . $art['asset']);
-                        if (!$art_rel) {
-                            continue;
-                        }
-                    ?>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/' . $art_rel); ?>"
-                            alt="" class="soutenir-attraper donation-float <?php echo esc_attr($art['class']); ?>">
-                    <?php endforeach; ?>
+                    <?php radio_decorations($contact_art); ?>
                 </div>
+
                 <h2 id="contact-title" class="about-contact__title font-title font-black uppercase">
                     <?php echo esc_html($nous_joindre_title ?: 'Nous joindre'); ?>
                 </h2>
-                <?php if ($nous_joindre_texte) : ?>
+
+                <?php if ($nous_joindre_html) : ?>
                     <div class="about-contact__text leading-relaxed">
                         <?php echo wp_kses_post($nous_joindre_html); ?>
                     </div>
@@ -458,184 +458,6 @@ $about_section_art = [
 
 </main>
 
-<script>
-    (function() {
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function makeClone(card) {
-            var clone = card.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            clone.querySelectorAll('button').forEach(function(b) {
-                b.tabIndex = -1;
-            });
-            return clone;
-        }
-
-        document.querySelectorAll('[data-track]').forEach(function(track) {
-            var originals = Array.prototype.slice.call(track.querySelectorAll('[data-card]'));
-            var count = originals.length;
-            if (!count) return;
-            if (count < 2) {
-                originals[0].dataset.active = 'true';
-                return;
-            }
-
-            var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-            var setWidth = count * (originals[0].offsetWidth + gap);
-
-            function jump(left) {
-                track.style.scrollSnapType = 'none';
-                track.scrollLeft = left;
-                track.style.scrollSnapType = '';
-            }
-
-            var perSide = Math.ceil(track.clientWidth / setWidth) + 1;
-            var before = document.createDocumentFragment();
-            var after = document.createDocumentFragment();
-            for (var i = 0; i < perSide; i++) {
-                originals.forEach(function(card) {
-                    before.appendChild(makeClone(card));
-                    after.appendChild(makeClone(card));
-                });
-            }
-            track.insertBefore(before, originals[0]);
-            track.appendChild(after);
-
-            var cards = track.querySelectorAll('[data-card]');
-
-            function updateActive() {
-                var center = track.scrollLeft + track.clientWidth / 2;
-                var best = null;
-                var bestDist = Infinity;
-                cards.forEach(function(card) {
-                    var dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
-                    if (dist < bestDist) {
-                        bestDist = dist;
-                        best = card;
-                    }
-                });
-                cards.forEach(function(card) {
-                    card.dataset.active = card === best ? 'true' : 'false';
-                });
-            }
-
-            var touching = false;
-            var timer = null;
-            var ticking = false;
-
-            function wrap() {
-                if (!touching) {
-                    var start = originals[0].offsetLeft;
-                    var center = track.scrollLeft + track.clientWidth / 2;
-                    var target = null;
-                    if (center < start) {
-                        target = track.scrollLeft + setWidth;
-                    } else if (center >= start + setWidth) {
-                        target = track.scrollLeft - setWidth;
-                    }
-                    if (target !== null) {
-
-                        track.classList.add('is-jumping');
-                        jump(target);
-                        updateActive();
-                        void track.offsetWidth;
-                        requestAnimationFrame(function() {
-                            track.classList.remove('is-jumping');
-                        });
-                        return;
-                    }
-                }
-                updateActive();
-            }
-
-            track.addEventListener('scroll', function() {
-                if (!ticking) {
-                    ticking = true;
-                    requestAnimationFrame(function() {
-                        updateActive();
-                        ticking = false;
-                    });
-                }
-                clearTimeout(timer);
-                timer = setTimeout(wrap, 120);
-            }, {
-                passive: true
-            });
-
-            track.addEventListener('touchstart', function() {
-                touching = true;
-            }, {
-                passive: true
-            });
-            ['touchend', 'touchcancel'].forEach(function(type) {
-                track.addEventListener(type, function() {
-                    touching = false;
-                    clearTimeout(timer);
-                    timer = setTimeout(wrap, 150);
-                }, {
-                    passive: true
-                });
-            });
-
-            jump(originals[0].offsetLeft - (track.clientWidth - originals[0].offsetWidth) / 2);
-            updateActive();
-        });
-
-        document.querySelectorAll('[data-scroll]').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                var track = document.getElementById(btn.dataset.target);
-                if (!track) return;
-
-                var cards = Array.prototype.slice.call(track.querySelectorAll('[data-card]'));
-                if (!cards.length) return;
-
-                var center = track.scrollLeft + track.clientWidth / 2;
-                var currentIndex = 0;
-                var closestDistance = Infinity;
-                cards.forEach(function(card, index) {
-                    var cardCenter = card.offsetLeft + card.offsetWidth / 2;
-                    var distance = Math.abs(cardCenter - center);
-                    if (distance < closestDistance) {
-                        closestDistance = distance;
-                        currentIndex = index;
-                    }
-                });
-
-                var direction = Number(btn.dataset.scroll) < 0 ? -1 : 1;
-                var target = cards[currentIndex + direction];
-                if (!target) return;
-
-                track.scrollTo({
-                    left: target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2,
-                    behavior: reduceMotion ? 'auto' : 'smooth'
-                });
-            });
-        });
-
-        // ---- voir plus pop up ----
-
-        document.addEventListener('click', function(e) {
-            var openBtn = e.target instanceof Element ? e.target.closest('[data-open]') : null;
-            if (!openBtn) return;
-            var dlg = document.getElementById(openBtn.dataset.open);
-            if (dlg instanceof HTMLDialogElement && !dlg.open) dlg.showModal();
-        });
-
-        document.querySelectorAll('dialog').forEach(function(dlg) {
-            dlg.querySelector('[data-close]').addEventListener('click', function() {
-                dlg.close();
-            });
-            dlg.addEventListener('click', function(e) {
-                if (e.target === dlg) dlg.close();
-            });
-        });
-    })();
-</script>
-
-<svg class="hero-wave -mt-px -mb-px block h-16 w-full rotate-180 text-beige md:h-24  bg-transparent" viewBox="0 0 1440 100"
-    preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor"
-        d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
-</svg>
+<?php radio_wave('text-beige bg-transparent'); ?>
 
 <?php get_footer(); ?>

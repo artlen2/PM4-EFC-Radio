@@ -87,8 +87,7 @@ document.querySelectorAll('.carrousel-emissions-accueil').forEach((carousel) => 
     });
   });
 
-  // tablette (carrousel qui défile) : on l'ouvre sur l'émission en cours, pas sur celle d'avant
-  // (sur mobile les cartes sont en colonne, donc rien à faire)
+  // tablette : on commence sur l'emission en cours (mobile = en colonne, rien a faire)
   const enCours = carousel.querySelector('.est-en-cours');
   if (enCours && carousel.scrollWidth > carousel.clientWidth) {
     carousel.scrollLeft += enCours.getBoundingClientRect().left - carousel.getBoundingClientRect().left - 16;

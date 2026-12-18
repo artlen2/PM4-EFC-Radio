@@ -162,7 +162,7 @@ function efc_register_equipe()
         "label" => "Équipe",
         "labels" => $labels,
         "description" => "Employés et membres du conseil d'administration",
-        "public" => false,                  // Pas de page individuelle, listé sur « Notre équipe »
+        "public" => false,                  // pas de page single, juste dans notre equipe
         "publicly_queryable" => false,
         "hierarchical" => false,
         "has_archive" => false,
@@ -224,7 +224,7 @@ function efc_register_animateur()
         "label" => "Animateurs",
         "labels" => $labels,
         "description" => "Animateurs et animatrices des émissions",
-        "public" => false,                  // Pas de page individuelle, affiché dans les programmes et « Notre équipe »
+        "public" => false,                  // pas de page single, dans les programmes + notre equipe
         "publicly_queryable" => false,
         "hierarchical" => false,
         "has_archive" => false,
@@ -286,7 +286,7 @@ function efc_register_partenaire()
         "label" => "Partenaires",
         "labels" => $labels,
         "description" => "Commerces et organismes partenaires de la station",
-        "public" => false,                  // Pas de page individuelle, affiché en bandeau de logos
+        "public" => false,                  // pas de page single, juste les logos
         "publicly_queryable" => false,
         "hierarchical" => false,
         "has_archive" => false,
@@ -348,7 +348,7 @@ function efc_register_vitrine()
         "label" => "Vitrine locale",
         "labels" => $labels,
         "description" => "Commerces, avis de décès, anniversaires, emplois et annonces de la région",
-        "public" => true,                   // Page individuelle (single-vitrine.php) pour le « Voir plus »
+        "public" => true,                   // page single-vitrine.php pour le voir plus
         "hierarchical" => false,
         "has_archive" => false,
         "exclude_from_search" => false,

@@ -40,7 +40,7 @@ get_header();
                 <?php the_title(); ?>
             </h2>
 
-            <!-- Assets décoratifs ancrés à la section (identiques au rendu PC 2xl) -->
+            <!-- deco -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star2.png"
                 alt="" aria-hidden="true"
                 class="pointer-events-none max-2xl:hidden absolute left-48 top-4 w-20 -rotate-15 donation-float">
@@ -67,7 +67,7 @@ get_header();
                         <p class="w-full max-w-2xl text-base leading-relaxed sm:text-lg"><?php echo esc_html($description); ?></p>
                     <?php endif; ?>
 
-                    <!-- Card logos -->
+                    <!-- card logos -->
                     <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-3xl border-4 border-b-12 border-yellow bg-white p-5 shadow-md rotate-1 sm:rotate-2 sm:p-6">
                         <?php if ($image_logo) : ?>
                             <img src="<?php echo esc_url($image_logo); ?>" alt="Logo de la station" class="h-auto w-44 max-w-full transition-transform duration-300 hover:scale-105 sm:w-48">
@@ -80,7 +80,7 @@ get_header();
                         <?php endif; ?>
                     </article>
 
-                    <!-- Card assets graphiques -->
+                    <!-- card assets -->
                     <article class="news-card flex flex-col items-center justify-center space-y-4 rounded-3xl border-4 border-b-12 border-yellow bg-white p-5 shadow-md -rotate-1 sm:-rotate-2 sm:p-6">
                         <?php if ($image_asset) : ?>
                             <img src="<?php echo esc_url($image_asset); ?>" alt="Asset graphique" class="h-auto w-44 max-w-full transition-transform duration-300 hover:scale-105 sm:w-48">
@@ -92,7 +92,7 @@ get_header();
                         <?php endif; ?>
                     </article>
 
-                    <!-- Palette de couleurs -->
+                    <!-- couleurs -->
                     <article class="news-card flex flex-col items-center justify-center space-y-3 rounded-3xl border-4 border-b-12 border-yellow bg-white p-5 shadow-md rotate-1 sm:rotate-2 sm:p-6">
                         <div class="identite-palette-items my-4 max-w-full flex-wrap sm:my-6 md:scale-100 xl:scale-125 2xl:scale-150" aria-label="Couleurs de la charte">
                             <button type="button" class="identite-palette-item" style="--color: #0f0e0f" data-color="#0f0e0f" data-name="Noir" aria-label="Copier le noir, #0f0e0f"></button>

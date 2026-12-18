@@ -1,9 +1,5 @@
 <?php
-/*
- * ============================================================
- *  ACTUALITÉS - list of news (regular WordPress posts)
- * ============================================================
- */
+// page actualites
 
 get_header();
 
@@ -155,7 +151,7 @@ $news = $wp_query;
                 <?php endwhile; ?>
             </div>
 
-            <!-- Pagination -->
+            <!-- pagination -->
             <nav class="actualites-pagination mt-12 flex flex-wrap justify-center gap-3" aria-label="Pagination">
                 <?php
                 echo paginate_links([

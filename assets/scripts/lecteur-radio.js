@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         volume.addEventListener('input', appliquerVolume);
     }
 
-    // coupe un texte trop long avec « … » (le titre complet reste dans l'infobulle)
+    // coupe le texte trop long avec ...
     const raccourcir = (texte, max) =>
         texte.length > max ? texte.slice(0, max - 1).trimEnd() + '…' : texte;
 
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : { titre: morceaux[0] };
         }
 
-        // Radio Paradise (ou tout JSON simple avec title / artist / cover)
+        // radio paradise ou autre json simple
         if (data?.title || data?.artist) {
             return {
                 titre: data.title,

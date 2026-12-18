@@ -56,7 +56,7 @@ if ($has_query) {
         return false;
     };
 
-    // 1. Accès directs aux sections clés (Météo, Routes, Bingo, Vitrine, etc.)
+    // raccourcis vers les sections (meteo, routes, bingo...)
     $meteo_live_desc = 'Consultez les prévisions pour Matane, les vents, l’humidité, les marées et le lever/coucher du soleil.';
     $meteo_thumb     = '';
     if (function_exists('efc_get_meteo')) {
@@ -165,7 +165,7 @@ if ($has_query) {
         }
     }
 
-    // 2. Recherche dans Animateurs & Équipe (non indexés par défaut par WP)
+    // animateurs + equipe (wp les cherche pas tout seul)
     $people_posts = get_posts([
         'post_type'      => ['animateur', 'equipe'],
         'post_status'    => 'publish',
@@ -207,7 +207,7 @@ if ($has_query) {
         ];
     }
 
-    // 3. Contenus WordPress (requête WP + champs SCF de programme / vitrine / concours)
+    // le reste du contenu wp + champs scf
     $found_ids = [];
     if (have_posts()) {
         while (have_posts()) {
@@ -267,7 +267,7 @@ $post_type_badges = [
 <main class="overflow-x-clip bg-beige font-sans text-black">
     <div class="container mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16">
 
-        <!-- Barre de recherche sur la page -->
+        <!-- barre de recherche -->
         <section class="mb-10 rounded-3xl border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] sm:p-7" aria-label="Nouvelle recherche">
             <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
                 class="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -313,7 +313,7 @@ $post_type_badges = [
 
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
 
-                <!-- 1. Sections du site (Météo, Routes, Bingo, etc.) -->
+                <!-- sections du site -->
                 <?php foreach ($section_results as $sec) : ?>
                     <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white p-5 shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:p-6">
                         <div class="mb-2.5 flex items-center justify-between gap-2">
@@ -342,7 +342,7 @@ $post_type_badges = [
                     </article>
                 <?php endforeach; ?>
 
-                <!-- 2. Animateurs & Équipe -->
+                <!-- animateurs + equipe -->
                 <?php foreach ($people_results as $person) : ?>
                     <article class="group flex flex-col overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_6px_0_#0f0e0f] transition-transform duration-200 hover:-translate-y-1 sm:flex-row md:flex-col xl:flex-row">
                         <?php if ($person['photo']) : ?>
@@ -383,7 +383,7 @@ $post_type_badges = [
                     </article>
                 <?php endforeach; ?>
 
-                <!-- 3. Articles, Émissions, Concours, Vitrine & Pages -->
+                <!-- articles, emissions, concours... -->
                 <?php foreach ($post_results as $res_post) :
                     $post_id = $res_post->ID;
                     $ptype   = get_post_type($post_id);

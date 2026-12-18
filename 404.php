@@ -2,7 +2,7 @@
 
 <div class="relative isolate overflow-hidden bg-black text-white">
 
-    <!-- Fond texture + halos violets/oranges plus larges -->
+    <!-- fond texture + halos -->
     <div class="pointer-events-none absolute inset-0 z-0 [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" aria-hidden="true">
         <img src="<?php echo esc_url(efc_theme_asset('assets/objets/vecteur.png')); ?>" alt=""
             class="size-full object-cover opacity-5">
@@ -11,7 +11,7 @@
         <div class="absolute -right-24 bottom-1/4 size-96 rounded-full bg-violet/25 blur-3xl"></div>
     </div>
 
-    <!-- Éléments décoratifs flottants dans les marges sur tablette/PC -->
+    <!-- deco qui flotte dans les marges (tablette/pc) -->
     <div class="pointer-events-none absolute inset-0 z-10 hidden md:block" aria-hidden="true">
         <img src="<?php echo esc_url(efc_theme_asset('assets/objets/Star2.png')); ?>" alt=""
             class="soutenir-attraper donation-float pointer-events-auto absolute left-[6%] top-[18%] w-20 lg:w-28">
@@ -59,7 +59,7 @@
                     </p>
                 </div>
 
-                <!-- Bouton d'action -->
+                <!-- bouton -->
                 <div class="mt-2 flex flex-wrap items-center justify-center gap-4">
                     <a href="<?php echo esc_url(home_url('/')); ?>"
                         class="inline-flex items-center justify-center rounded-full border-2 border-purple bg-yellow px-7 py-3.5 font-title text-base font-black text-black no-underline shadow-[0_6px_0_#540d6e] transition-[transform,box-shadow,background-color,color] duration-150 hover:translate-y-1.5 hover:bg-orange hover:text-white hover:shadow-none">

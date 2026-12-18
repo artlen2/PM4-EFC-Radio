@@ -4,7 +4,7 @@ const copyHexColor = async (text) => {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Passe au fallback si l'API Clipboard est bloquée
+      // fallback si le clipboard marche pas
     }
   }
 

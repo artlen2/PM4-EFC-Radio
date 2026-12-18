@@ -10,18 +10,18 @@
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
 
-    <!-- Accueil / Hero -->
+    <!-- header -->
     <div class="relative overflow-x-clip">
 
         <header id="site-header" class="text-beige">
-            <!-- Fond unique + vagues animées du bas (couvre tout le header, menu mobile et recherche) -->
+            <!-- fond + vagues animees -->
             <div id="site-header-bg" aria-hidden="true">
                 <?php get_template_part('templates/vagues-animees'); ?>
             </div>
 
             <nav class="relative flex w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2 md:px-8 md:py-2.5 lg:flex-nowrap" aria-label="Navigation principale">
 
-                <!-- Logo à gauche -->
+                <!-- logo -->
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="order-1 shrink-0 [&_img]:size-10 [&_img]:object-contain md:[&_img]:size-15">
                     <?php
                     if (has_custom_logo()) {
@@ -32,7 +32,7 @@
                     ?>
                 </a>
 
-                <!-- Recherche + bouton burger à droite -->
+                <!-- recherche + burger -->
                 <div class="order-2 flex shrink-0 items-center gap-3 lg:order-3">
                     <button type="button"
                         id="header-search-btn"
@@ -61,7 +61,7 @@
                     </button>
                 </div>
 
-                <!-- Menu principal (glisse vers le bas avec les vagues sur mobile) -->
+                <!-- menu -->
                 <div id="site-nav-menu" class="order-3 w-full text-beige lg:order-2 lg:w-auto">
                     <div class="site-nav-inner">
                         <?php
@@ -76,7 +76,7 @@
 
             </nav>
 
-            <!-- Barre de recherche dépliante (PC et mobile, en dehors de #site-nav-menu) -->
+            <!-- barre de recherche -->
             <div id="site-search-panel" class="w-full px-4 md:px-8">
                 <div class="site-search-inner">
                     <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
@@ -208,19 +208,19 @@
             <!-- bg -->
             <img class="absolute inset-0 size-full object-cover" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/background.png'); ?>" alt="">
 
-            <!-- Titre mobile -->
+            <!-- titre mobile -->
             <div class="relative z-10 mx-auto w-[88vw] max-w-[420px] md:hidden">
                 <img class="block h-auto w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title-mobile.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
             </div>
 
-            <!-- Titre desktop (inchangé) -->
+            <!-- titre desktop -->
             <div class="hidden md:block md:absolute md:left-1/2 md:top-[10%] md:z-10 md:aspect-[1440/900] md:w-[min(77vw,130svh)] md:-translate-x-1/2 lg:scale-115">
                 <img class="size-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/title.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
             </div>
 
             <?php if (!is_front_page()) : ?>
                 <?php $is_single_entry = is_singular() && !is_page(); ?>
-                <!-- Titre des autres pages -->
+                <!-- titre autres pages -->
                 <div class="relative z-10 -mt-3 px-6 md:absolute md:inset-x-0 <?php echo $is_single_entry ? 'md:bottom-[12%] lg:bottom-[14%]' : 'md:bottom-[calc(14%+20px)] lg:bottom-[calc(18%+20px)]'; ?> md:mt-0 md:pl-[20%] md:pr-8">
                     <p class="inter max-w-[min(90vw,48rem)] break-words -rotate-3 font-extrabold leading-tight text-violet <?php echo $is_single_entry ? 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl md:text-6xl'; ?>">
                         <?php
@@ -243,7 +243,7 @@
             <?php endif; ?>
         </section>
 
-        <!-- Boule (cachée sur mobile, visible dès md) -->
+        <!-- boule disco (pas sur mobile) -->
         <div class="disco-fixed-page hidden md:block">
             <button type="button" class="disco-confettis-trigger disco-fixed cursor-pointer border-0 bg-transparent p-0" aria-label="Faire exploser des confettis depuis la boule disco">
                 <img class="disco-swing block w-full" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball.png'); ?>" alt="">

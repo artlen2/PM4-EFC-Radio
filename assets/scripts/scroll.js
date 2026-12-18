@@ -48,7 +48,7 @@ if (!("IntersectionObserver" in window)) {
     },
   );
 
-  // le délai repart à 0 dans chaque section, pour que les cartes apparaissent une après l'autre
+  // delai remis a 0 a chaque section
   const indexParSection = new Map();
 
   revealTargets.forEach((target) => {

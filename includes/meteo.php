@@ -1,6 +1,6 @@
 <?php
 
-// Météo de Matane (Open-Meteo) et marées (Pêches et Océans Canada)
+// meteo de matane (open-meteo) + marees (peches et oceans)
 // doc Open-Meteo : https://open-meteo.com/en/docs
 // doc API marées : https://api-iwls.dfo-mpo.gc.ca/swagger-ui/index.html
 
@@ -9,7 +9,7 @@ define('EFC_METEO_LON', -67.5333);
 define('EFC_METEO_FUSEAU', 'America/Toronto');
 define('EFC_MAREE_STATION', '5cebf1e43d0f4a073c4bc364'); // station Matane : https://tides.gc.ca/fr/stations/02955
 
-// Retourne toutes les données météo (gardées en cache 30 min)
+// toutes les donnees meteo (cache 30 min)
 // doc transients : https://developer.wordpress.org/apis/transients/
 function efc_get_meteo()
 {
@@ -37,7 +37,7 @@ function efc_get_meteo()
     return $meteo;
 }
 
-// Appel à l'API et décodage du JSON
+// appel api + json
 // doc : https://developer.wordpress.org/reference/functions/wp_remote_get/
 // doc : https://www.php.net/manual/fr/function.json-decode.php
 function efc_api_json($url)
@@ -115,7 +115,7 @@ function efc_fetch_meteo()
     ];
 }
 
-// Marées montante ou descendante et prochaine pleine/basse mer
+// maree monte ou descend + prochaine haute/basse
 // wlp-hilo = prédictions des pleines et basses mers : https://api-iwls.dfo-mpo.gc.ca/swagger-ui/index.html
 function efc_fetch_maree()
 {
@@ -153,14 +153,14 @@ function efc_fetch_maree()
     ];
 }
 
-// Degrés, nom de la direction du vent
+// degres -> direction du vent
 function efc_meteo_direction($degres)
 {
     $directions = ['Nord', 'Nord-est', 'Est', 'Sud-est', 'Sud', 'Sud-ouest', 'Ouest', 'Nord-ouest'];
     return $directions[round($degres / 45) % 8];
 }
 
-// Heure au format « 7 h 12 »
+// heure genre 7 h 12
 // doc wp_date : https://developer.wordpress.org/reference/functions/wp_date/
 // lettres du format : https://www.php.net/manual/fr/datetime.format.php
 function efc_meteo_heure($temps)

@@ -1,7 +1,5 @@
 <?php
-/*
- * Single — Programme
- */
+// page d'une emission
 get_header();
 
 while (have_posts()) :

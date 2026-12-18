@@ -7,7 +7,7 @@ Version: 1.0
 /* tailwind -> style.css (npm run dev / npm run build) */
 
 @import "tailwindcss";
-@source "../../**/*.php"; /* Fichiers à scanner pour les classes Tailwind */
+@source "../../**/*.php"; /* fichiers a scanner */
 
 /* Fonts titres */
 @font-face {
@@ -50,7 +50,7 @@ Version: 1.0
   --color-white: #fefdfd;
   --color-blue: #639ed1;
 
-  /* Échelle des coins arrondis : plus l’élément est gros, plus le rayon est grand */
+  /* coins arrondis : plus c'est gros plus c'est rond */
   --radius-lg: 0.5rem; /* badges, liens, pastilles */
   --radius-xl: 1rem; /* champs, petits boutons, petites cartes imbriquées */
   --radius-2xl: 1.5rem; /* tuiles, images dans une carte */
@@ -159,7 +159,7 @@ Version: 1.0
   background: transparent;
 }
 
-/* Boule disco du hero */
+/* boule disco hero */
 .disco-swing {
   transform-origin: 50% 0;
   animation: disco-swing 3s ease-in-out infinite alternate;
@@ -195,7 +195,7 @@ Version: 1.0
     transform 250ms ease-out;
 }
 
-/* Mobile : boule disco en bas à droite du titre empilé */
+/* mobile : boule disco sous le titre */
 .disco-fixed-page {
   position: absolute;
   inset: 0;
@@ -213,7 +213,7 @@ Version: 1.0
   pointer-events: auto;
 }
 
-/* Desktop (md+) : positionnement d'origine sur title.png */
+/* desktop : position sur title.png */
 @media (min-width: 768px) {
   .disco-fixed-page {
     inset: auto;
@@ -552,7 +552,7 @@ Version: 1.0
   }
 }
 
-/* Carte des routes : cadre blanc arrondi comme la carte d'annonce (maquette Figma) */
+/* carte des routes : cadre blanc comme la maquette */
 .carte-routes {
   position: relative;
   padding: 0.75rem;
@@ -568,7 +568,7 @@ Version: 1.0
   isolation: isolate;
 }
 
-/* Bouton Québec 511 par-dessus le bouton « Ouvrir dans Maps » de Google */
+/* btn quebec 511 par dessus le btn ouvrir dans maps */
 .carte-routes .btn-quebec511 {
   position: absolute;
   top: 0;
@@ -652,8 +652,8 @@ Version: 1.0
   animation-delay: -2.4s;
 }
 
-/* ligne pointillée violette qui relie animateurs et employés (vecteur5) */
-/* largeur = moitié de la page, le haut part juste au-dessus des cercles des animateurs */
+/* ligne pointillee entre animateurs et employes (vecteur5) */
+/* moitie de la page, part juste au dessus des cercles */
 .about-team-line {
   position: absolute;
   z-index: 0;
@@ -668,6 +668,13 @@ Version: 1.0
 @media (min-width: 1024px) {
   .about-team-line {
     top: 5rem;
+  }
+}
+
+/* cacher la ligne vecteur5 sur iPad */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .about-team-line {
+    display: none;
   }
 }
 
@@ -717,12 +724,11 @@ Version: 1.0
   }
 }
 
-/* petit zoom qui s'ajoute à la taille actuelle (0.8 ou 1) au lieu de la remplacer */
+/* petit zoom en plus de la taille actuelle */
 .radio-card:hover {
   transform: scale(1.03);
 }
-/* photo des cartes : même look que les cartes de la programmation
-   (bordure + ombre décalée noires, légère rotation, pas de changement de couleur au survol) */
+/* photo des cards : meme look que dans la programmation */
 .radio-card__photo {
   border: 3px solid var(--color-black);
   box-shadow: -5px 6px 0 var(--color-black);
@@ -760,8 +766,7 @@ Version: 1.0
   filter: saturate(1.08);
 }
 
-/* Réseaux / Nous joindre ont un translate-x Tailwind (à partir de 1580px) : l'apparition
-   au défilement les fait monter avec top pour garder ce décalage */
+/* reseaux / nous joindre ont deja un translate-x, donc l'apparition passe par top */
 .about-partners.apparition-defilement,
 .about-contact.apparition-defilement {
   top: 1.5rem;
@@ -794,7 +799,7 @@ Version: 1.0
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms;
 }
 
-/* vecteurs des sections Réseaux / Nous joindre : attrapables aussi */
+/* vecteurs reseaux / nous joindre : on peut les attraper aussi */
 .about-section-art > img.soutenir-attraper {
   pointer-events: auto;
 }
@@ -848,12 +853,6 @@ Version: 1.0
 @media (prefers-reduced-motion: reduce) {
   .actualites-title-spotlight {
     animation: none;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1199px) {
-  .about-mission__copy {
-    width: min(100%, 36rem);
   }
 }
 
@@ -1061,7 +1060,7 @@ Version: 1.0
 
 .radio-dialog {
   width: min(92vw, 48rem);
-  height: fit-content; /* s'adapte au texte, plafonné par max-h 85dvh */
+  height: fit-content; /* hauteur selon le texte (max 85dvh) */
   scrollbar-width: none;
 }
 
@@ -1078,7 +1077,7 @@ Version: 1.0
   font-weight: 600;
 }
 
-/* la bulle déco ne doit pas agrandir le pop-up (sinon scroll inutile) */
+/* la bulle agrandit pas le pop-up */
 .radio-dialog__inner {
   overflow: clip;
 }
@@ -1589,7 +1588,7 @@ main.programme-single {
   }
 }
 
-/* Tablette (md) : marges réduites pour garder le texte lisible, puis 10%/22% sur PC (lg+) */
+/* tablette : marges plus petites, pc : 10%/22% */
 @media (min-width: 768px) and (max-width: 1023px) {
   .programme-card {
     margin-left: 4%;
@@ -1967,55 +1966,8 @@ main.programme-single {
 }
 
 @media (max-width: 767px) {
-  .about-mission {
-    min-height: 34rem;
-  }
-
-  .about-mission__copy {
-    padding-bottom: 9rem;
-  }
-
-  .about-mission__megaphone {
-    top: auto;
-    right: -7rem;
-    bottom: -6rem;
-    width: clamp(22rem, 88vw, 31rem);
-    transform: rotate(-8deg) scaleX(-1);
-    opacity: 0.65;
-  }
-
-  .about-mission__sound {
-    top: auto;
-    right: 7rem;
-    bottom: 3rem;
-    width: 15rem;
-    translate: none;
-  }
-
-  .about-mission__star--one {
-    top: 10%;
-    right: 10%;
-  }
-
-  .about-mission__star--two {
-    top: auto;
-    right: 2%;
-    bottom: 28%;
-  }
-
-  .about-mission__star--three {
-    right: 43%;
-    bottom: 6%;
-  }
-
   .programme-side-art {
     display: none;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1199px) {
-  .about-mission__copy {
-    width: min(100%, 28rem);
   }
 }
 
@@ -2062,7 +2014,7 @@ main.programme-single {
   }
 }
 
-/* ---------- Single article ---------- */
+/* page article */
 
 .news-single {
   --news-purple: var(--color-purple, #752a90);
@@ -2076,7 +2028,7 @@ main.programme-single {
   box-shadow: 0 5px 0 var(--news-purple);
 }
 
-/* Article body typography */
+/* texte de l'article */
 .news-single .news-single__content {
   font-size: clamp(1rem, 1.3vw, 1.125rem);
   line-height: 1.8;
@@ -2190,7 +2142,7 @@ main.programme-single {
   overflow-x: auto;
 }
 
-/* ---------- Return button ---------- */
+/* bouton retour */
 
 .news-single .news-return {
   margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
@@ -2247,7 +2199,7 @@ main.programme-single {
   outline-offset: 6px;
 }
 
-/* ---------- Calm, editorial article heading ---------- */
+/* titre de l'article */
 
 .news-single .news-story__header {
   position: relative;
@@ -2263,7 +2215,7 @@ main.programme-single {
   margin-bottom: 1.4rem;
 }
 
-/* Categories are labels, not miniature buttons. */
+/* categories */
 
 .news-single .news-story__categories {
   display: flex;
@@ -2311,7 +2263,7 @@ main.programme-single {
   line-height: 1.8;
 }
 
-/* ---------- Reading panel ---------- */
+/* zone de lecture */
 
 .news-single .news-story__body {
   margin-top: clamp(3rem, 7vw, 5rem);
@@ -2327,7 +2279,7 @@ main.programme-single {
     0 16px 40px rgb(62 37 19 / 4%);
 }
 
-/* Override the previous inner padding and width. */
+/* remplace le padding et la largeur d'avant */
 
 .news-single .news-story__body .news-single__content {
   width: 100%;
@@ -2346,7 +2298,7 @@ main.programme-single {
   margin-block: 0 1.35em;
 }
 
-/* Keep body headings distinct, but less shouty. */
+/* sous-titres moins gros */
 
 .news-single .news-single__content h2,
 .news-single .news-single__content h3,
@@ -2380,7 +2332,7 @@ main.programme-single {
   margin-bottom: 0;
 }
 
-/* Small interaction, without moving the whole return button. */
+/* petite anim au hover */
 
 @media (hover: hover) {
   .news-single .news-return__link:hover .news-return__arrow {
@@ -2407,7 +2359,7 @@ main.programme-single {
   }
 }
 
-/* Bold editorial treatment for individual news stories. */
+/* style des pages nouvelle */
 .news-single .news-return {
   margin-bottom: 1.5rem;
 }
@@ -2981,7 +2933,7 @@ main.programme-single {
 
 /* ----- Accueil - Vagues ------- */
 
-/* Vagues animées de la carte marée */
+/* vagues carte maree */
 .maree-parallax > use {
   animation: maree-vague 12s linear infinite;
 }
@@ -3009,7 +2961,7 @@ main.container {
   max-width: none;
   margin-inline: 0;
   padding-inline: 0;
-  overflow-x: clip; /* évite le scroll horizontal (scale-110, rotate…) */
+  overflow-x: clip; /* pas de scroll horizontal */
 
   @media (width >= 40rem) {
     --container-w: 40rem;
@@ -3042,12 +2994,12 @@ main.container > *:not(.w-screen, .full-bleed) {
   background-color: var(--color-orange);
 }
 
-/* section avec vagues en haut et en bas (clip-path), même courbe que .hero-wave */
+/* section avec vagues en haut et en bas (meme courbe que .hero-wave) */
 .clip-waves {
   --wave-h: 1.6rem; /* 40% de h-16 */
   padding-block: calc(
     var(--wave-h) + 3rem
-  ); /* le contenu commence sous les vagues */
+  ); /* contenu sous les vagues */
   clip-path: polygon(
     0% calc(var(--wave-h) * 0.5),
     1.042% calc(var(--wave-h) * 0.281),
@@ -3251,12 +3203,12 @@ main.container > *:not(.w-screen, .full-bleed) {
   } /* 40% de md:h-24 */
 }
 
-/* comme .clip-waves, mais vagues en haut seulement (bas droit) */
+/* comme .clip-waves mais juste en haut */
 .clip-waves2 {
   --wave-h: 1.6rem; /* 40% de h-16 */
   padding-block: calc(
     var(--wave-h) + 3rem
-  ); /* le contenu commence sous les vagues */
+  ); /* contenu sous les vagues */
   clip-path: polygon(
     0% calc(var(--wave-h) * 0.5),
     1.042% calc(var(--wave-h) * 0.281),
@@ -3373,7 +3325,7 @@ main.container > *:not(.w-screen, .full-bleed) {
   overflow-y: visible;
 }
 
-/* footer qui remonte sous la vague juste avant lui (le fond texturé passe derrière la vague) */
+/* footer remonte sous la vague d'avant */
 .hero-wave:has(+ footer) {
   position: relative;
   z-index: 1;
@@ -3403,7 +3355,7 @@ main.container > *:not(.w-screen, .full-bleed) {
   }
 }
 
-/* ========== Header sticky & vagues animées multi-couleurs ========== */
+/* header + vagues animees */
 #site-header {
   position: fixed;
   inset-inline: 0;
@@ -3458,7 +3410,7 @@ body.admin-bar #site-header {
   }
 }
 
-/* Apparition en cascade au scroll */
+/* apparition au scroll */
 .waves-reveal {
   opacity: 0;
   transform: translateY(-10px);
@@ -3484,7 +3436,7 @@ body.admin-bar #site-header {
   transform: translateY(0);
 }
 
-/* Barre de recherche dépliante dans le header */
+/* barre de recherche header */
 #site-search-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -3514,7 +3466,7 @@ body.admin-bar #site-header {
   padding: 0.75rem 0 1rem;
 }
 
-/* Mouvement vertical haut / bas */
+/* monte / descend */
 .waves-bob--1 {
   animation: rcm-wave-bob 3.4s ease-in-out infinite;
 }
@@ -3525,7 +3477,7 @@ body.admin-bar #site-header {
   animation: rcm-wave-bob 3.8s ease-in-out -2.2s infinite;
 }
 
-/* Mouvement horizontal + opacités (95%, 45%, 25%) */
+/* gauche / droite + opacite */
 .waves-stack__layer--1 {
   color: var(--color-orange);
   opacity: 0.95;
@@ -3563,7 +3515,7 @@ body.admin-bar #site-header {
   }
 }
 
-/* Mobile : ouverture fluide vers le bas qui pousse les vagues */
+/* mobile : le menu ouvre vers le bas et pousse les vagues */
 @media (max-width: 1023px) {
   #site-nav-menu {
     display: grid;
@@ -3617,12 +3569,12 @@ body.admin-bar #site-header {
   }
 }
 
-/* Sous-menus */
+/* sous-menus */
 #site-nav-menu .menu-item-has-children {
   position: relative;
 }
 
-/* Mobile : sous-menu indenté proprement dans le menu burger */
+/* mobile : sous-menu dans le burger */
 #site-nav-menu .sub-menu {
   display: flex;
   flex-direction: column;
@@ -3643,8 +3595,7 @@ body.admin-bar #site-header {
   background-color: var(--color-orange);
 }
 
-/* Desktop (lg+) : bulle mauve centrée et fluide */
-/* Desktop (lg+) : boutons-pilules dynamiques en cascade sans boîte autour */
+/* desktop : sous-menu en pilules */
 @media (min-width: 1024px) {
   #site-nav-menu {
     display: block;
@@ -3662,7 +3613,7 @@ body.admin-bar #site-header {
     display: none;
   }
 
-  /* Léger rebond dynamique sur les liens principaux au survol */
+  /* petit rebond au hover */
   #site-nav-menu .site-nav-inner > ul > li > a {
     transition:
       color 220ms ease,
@@ -3673,7 +3624,7 @@ body.admin-bar #site-header {
     transform: translateY(-2px) rotate(-3deg);
   }
 
-  /* Conteneur transparent (zéro boîte) */
+  /* pas de boite */
   #site-nav-menu .sub-menu {
     position: absolute;
     top: calc(100% + 0.35rem);
@@ -3692,7 +3643,7 @@ body.admin-bar #site-header {
     transform: translateX(-50%);
   }
 
-  /* Pont invisible pour garder le survol fluide */
+  /* zone invisible pour pas perdre le hover */
   #site-nav-menu .sub-menu::before {
     content: "";
     position: absolute;
@@ -3702,7 +3653,7 @@ body.admin-bar #site-header {
     height: 1rem;
   }
 
-  /* Chaque lien apparaît en cascade avec effet ressort */
+  /* les liens apparaissent un apres l'autre */
   #site-nav-menu .sub-menu > li {
     opacity: 0;
     transform: translateY(-10px) scale(0.8);
@@ -3754,7 +3705,7 @@ body.admin-bar #site-header {
     transition-delay: 165ms;
   }
 
-  /* Style pilule .btn-press sur chaque sous-lien */
+  /* sous-liens en pilule */
   #site-nav-menu .sub-menu a {
     display: inline-block;
     padding: 0.42rem 1.1rem;
@@ -3784,7 +3735,7 @@ body.admin-bar #site-header {
   }
 }
 
-/* ========== Météo dynamique ========== */
+/* meteo */
 .section-meteo {
   isolation: isolate;
   /* images passées en variables par front-page.php */
@@ -3851,8 +3802,7 @@ body.admin-bar #site-header {
   opacity: 0.9;
 }
 
-/* étoiles à leur position (--pos), mais ramenées dans la marge à gauche
-   des cartes si elles risquent de les toucher */
+/* etoiles a leur --pos, mais ramenees dans la marge si elles touchent les cartes */
 .vecteur-route--marge {
   --gouttiere: calc((100vw - var(--container-w, 100vw)) / 2 + 2rem);
   --largeur: min(var(--taille, 5rem), max(0px, calc(var(--gouttiere) - 1rem)));
@@ -3923,8 +3873,8 @@ body.admin-bar #site-header {
   z-index: -1;
   top: 50%;
   translate: 0 -35%;
-  right: clamp(9rem, 22vw, 22rem);
-  width: clamp(14rem, 30vw, 28rem);
+  right: clamp(12rem, 30vw, 30rem);
+  width: clamp(19rem, 40vw, 38rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background-image: radial-gradient(
@@ -3942,8 +3892,8 @@ body.admin-bar #site-header {
   position: absolute;
   z-index: 0;
   top: 50%;
-  right: -5rem;
-  width: clamp(34rem, 60vw, 56rem);
+  right: -7rem;
+  width: clamp(46rem, 81vw, 76rem);
   height: auto;
   transform: translateY(-50%) rotate(-8deg) scaleX(-1);
   pointer-events: none;
@@ -4006,7 +3956,7 @@ body.admin-bar #site-header {
   }
 }
 
-/* desktop : le titre garde sa largeur, la mascotte se place à côté (comme en mobile) */
+/* desktop : mascotte a cote du titre */
 @media (min-width: 768px) {
   .about-mission__heading {
     width: max-content;
@@ -4023,7 +3973,7 @@ body.admin-bar #site-header {
   position: relative;
   flex: none;
   width: 10rem;
-  margin-left: clamp(-4.5rem, -4vw, -1rem);
+  margin-left: clamp(-2.5rem, -3.5vw, -1rem);
   padding: 0;
   border: 0;
   background: transparent;
@@ -4088,6 +4038,65 @@ body.admin-bar #site-header {
 
 .about-mission__text > :not(:first-child) {
   margin-top: 1rem;
+}
+
+/* mission - mobile */
+@media (max-width: 767px) {
+  .about-mission {
+    min-height: 34rem;
+  }
+
+  .about-mission__copy {
+    padding-bottom: 9rem;
+  }
+
+  .about-mission__megaphone {
+    top: auto;
+    right: -10rem;
+    bottom: -8rem;
+    width: clamp(30rem, 119vw, 42rem);
+    transform: rotate(-8deg) scaleX(-1);
+    opacity: 0.65;
+  }
+
+  .about-mission__sound {
+    top: auto;
+    right: 9rem;
+    bottom: 4rem;
+    width: 20rem;
+    translate: none;
+  }
+
+  .about-mission__star--one {
+    top: 10%;
+    right: 10%;
+  }
+
+  .about-mission__star--two {
+    top: auto;
+    right: 2%;
+    bottom: 28%;
+  }
+
+  .about-mission__star--three {
+    right: 43%;
+    bottom: 6%;
+  }
+}
+
+/* mission - tablette et ordi : texte centre avec le megaphone */
+@media (min-width: 768px) {
+  .about-mission {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* mission - ipad */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .about-mission__copy {
+    width: min(100%, 28rem);
+  }
 }
 
 .section-meteo .mascotte-meteo {
@@ -4198,7 +4207,7 @@ body.admin-bar #site-header {
     width: 18.5%;
   }
 
-  /* prend juste l'espace restant : 3 cartes de 18.5% + 3 gaps (gap-3) + ses marges */
+  /* prend le reste de la place */
   .carrousel-emissions-accueil .carte-emission-accueil.est-en-cours {
     width: calc(100% - 3 * 18.5% - 3 * 0.75rem - 1.5rem);
   }
@@ -4301,7 +4310,7 @@ body.admin-bar #site-header {
   width: 100%;
 }
 
-/* note : écrase les classes translate-* de Tailwind sur les cibles (utiliser relative + left/top à la place) */
+/* attention : ca ecrase les translate-* de tailwind (utiliser relative + left/top) */
 .apparition-defilement {
   opacity: 0;
   translate: 0 1.5rem;
@@ -4338,8 +4347,7 @@ body.admin-bar #site-header {
     scale 420ms ease-in-out;
 }
 
-/* cartes Vie locale : elles ont des translate-x Tailwind, donc on les fait monter avec top
-   (elles sont en relative) et on garde les transitions de btn-press */
+/* cartes vie locale : deja un translate-x donc on monte avec top */
 .carte-vie-locale-reveal.apparition-defilement {
   top: 1.5rem;
   translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -4365,8 +4373,7 @@ body.admin-bar #site-header {
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms;
 }
 
-/* page Communauté : certaines cibles ont des translate-* Tailwind (cartes concours),
-   donc on les garde et on fait monter l'élément avec top */
+/* page communaute : meme affaire, les cartes concours ont deja un translate */
 .communaute-reveal.apparition-defilement {
   position: relative;
   top: 1.5rem;
@@ -4385,7 +4392,7 @@ body.admin-bar #site-header {
 
 .programme-card.apparition-defilement {
   animation: none;
-  /* garde la transition fluide du survol (sinon .apparition-defilement l'écrase) */
+  /* garde la transition du hover sinon apparition-defilement l'ecrase */
   transition:
     opacity 650ms ease,
     translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -4532,7 +4539,7 @@ body.admin-bar #site-header {
   }
 }
 
-/* Saut au survol des images décoratives (même effet que la mascotte cassette de la météo) */
+/* les images deco sautent au hover comme la cassette */
 img.deco-saut {
   pointer-events: auto;
   transition: filter 220ms ease;
@@ -4543,7 +4550,7 @@ img.deco-saut:hover {
   animation: mascotte-meteo-hop 900ms cubic-bezier(0.2, 0.8, 0.25, 1) infinite;
 }
 
-/* images qui ont déjà un translate Tailwind : le saut passe par transform pour ne pas l'écraser */
+/* si deja un translate, le saut passe par transform */
 img.deco-saut--transform:hover {
   animation-name: deco-saut-transform;
 }
@@ -4593,7 +4600,7 @@ img.deco-saut--transform:hover {
   transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* apparition : animation (avec délai par carte), hover : transition (sans délai) */
+/* apparition avec delai, hover sans delai */
 .meteo-hour-card {
   opacity: 0;
   transform: scale(1);
@@ -4627,7 +4634,7 @@ img.deco-saut--transform:hover {
   transform: scale(1.12) rotate(-6deg);
 }
 
-/* tuiles vent → soleil : scale fluide au hover */
+/* tuiles meteo : scale au hover */
 .meteo-tile {
   transform: scale(1);
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -5094,7 +5101,7 @@ img.deco-saut--transform:hover {
   transform: scale(1.12);
 }
 
-/* Zoom macOS + infobulle : souris uniquement (pas de zoom bloqué sur mobile) */
+/* zoom style mac + infobulle, souris seulement */
 @media (hover: hover) and (pointer: fine) {
   .identite-palette-item {
     transition: transform 800ms cubic-bezier(0.175, 0.885, 0.32, 1.1);
@@ -5155,9 +5162,8 @@ img.deco-saut--transform:hover {
     var(--delai-defilement, 0ms), var(--delai-defilement, 0ms), 0ms, 0ms, 0ms;
 }
 
-/* footer : même grandeur que l'ancien scale-120 en lg, mais zoom change vraiment la taille
-   (contrairement à scale), et la largeur max est divisée par 1.2 pour ne jamais dépasser l'écran */
-/* portable (1280 à 1535px) : un peu moins grossi pour que le texte ne se coupe pas ; pas de zoom sous 1280px */
+/* footer : zoom au lieu de scale-120 pour que ca prenne vraiment la place (largeur max / 1.2) */
+/* entre 1280 et 1535px un peu moins gros sinon le texte coupe */
 @media (width >= 80rem) {
   .footer-card {
     zoom: 1.1;
@@ -5187,8 +5193,7 @@ img.deco-saut--transform:hover {
   }
 }
 
-/* Soutenir : le footer (papier) remonte sur la section orange et son haut est découpé en vague,
-   pour que la texture papier soit continue (pas de bande blanche entre la vague et le footer) */
+/* soutenir : le footer remonte sur la section orange avec une vague en haut */
 .soutenir-page ~ footer {
   --footer-wave-h: 2.5rem;
   position: relative;

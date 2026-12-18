@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<!-- Vague supérieure (jaune -> beige) -->
+<!-- vague du haut -->
 <svg class="hero-wave relative z-10 -mt-px -mb-px block h-16 w-full rotate-180 text-[#fdbe00] md:h-24" style="background-color: transparent;" viewBox="0 0 1440 100"
     preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
@@ -8,7 +8,7 @@
 </svg>
 
 <main class="container mx-auto bg-beige px-4">
-    <!-- Section 1 : Météo et État des routes -->
+    <!-- meteo + etat des routes -->
     <?php
     $meteo_announcement = get_field('meteo-announcement');
     $meteo_date         = get_field('meteo-date');
@@ -17,7 +17,7 @@
     <section id="section-meteo" class="section-meteo flow-root relative z-0 -mt-14 pt-14 md:-mt-22 md:pt-28"
         style="--fond-meteo: url('<?php echo esc_url(get_template_directory_uri() . '/images/fond-meteo.png'); ?>'); --fond-meteo-mobile: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/ciel mobile.png'); ?>');">
         <div class="grid grid-cols-1 items-start gap-10 px-4 py-10 lg:grid-cols-[28rem_1fr] lg:gap-16 lg:py-12">
-            <!-- Colonne gauche : Titre + mascotte + intro -->
+            <!-- gauche : titre, mascotte, intro -->
             <div class="mt-3 mb-6 -rotate-2 lg:mb-0 lg:-rotate-3">
                 <div>
                     <h2 class="titre-section-accueil titre-section-accueil--meteo text-right uppercase text-orange">En direct de la région</h2>
@@ -34,7 +34,7 @@
                 </p>
             </div>
 
-            <!-- Colonne droite : Widget météo -->
+            <!-- droite : widget meteo -->
             <?php if ($meteo) :
                 $wind_deg_map = [
                     'N' => 0,
@@ -93,9 +93,9 @@
                     <h2 class="titre-section-accueil mb-3 text-4xl uppercase text-orange-light sm:text-5xl">Météo</h2>
 
                     <div class="flex flex-col gap-4">
-                        <!-- Carte météo actuelle + prévisions horaires -->
+                        <!-- carte meteo + heures -->
                         <div class="grid grid-cols-1 gap-8 rounded-3xl bg-blue p-5 text-white lg:p-6 xl:grid-cols-[2fr_3fr] xl:gap-10">
-                            <!-- Conditions actuelles -->
+                            <!-- maintenant -->
                             <div class="flex flex-col justify-between gap-2">
                                 <div>
                                     <h3 class="text-2xl uppercase leading-none">Matane, QC</h3>
@@ -110,7 +110,7 @@
                                 <p class="text-xs opacity-90 sm:-mt-3">Ressenti <?php echo esc_html($meteo['ressenti']); ?>° · Max <?php echo esc_html($meteo['max']); ?>° · Min <?php echo esc_html($meteo['min']); ?>°</p>
                             </div>
 
-                            <!-- Prochaines heures -->
+                            <!-- prochaines heures -->
                             <div class="flex flex-col gap-3">
                                 <h4 class="font-title text-sm font-black uppercase tracking-wide text-white">Prochaines heures</h4>
                                 <ul class="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -137,9 +137,9 @@
                             </div>
                         </div>
 
-                        <!-- 4 tuiles détaillées (vent, humidité, marée, soleil) -->
+                        <!-- les 4 tuiles -->
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                            <!-- Tuile Vent -->
+                            <!-- vent -->
                             <div class="meteo-tile flex min-h-44 flex-col gap-4 rounded-3xl bg-[#EFF0F4] p-5">
                                 <div>
                                     <div class="mb-2 flex items-center justify-between">
@@ -160,7 +160,7 @@
                                 <p class="mt-auto text-sm text-black/60">Rafales <?php echo esc_html($meteo['rafales']); ?> km/h · <?php echo esc_html($meteo['direction']); ?></p>
                             </div>
 
-                            <!-- Tuile Humidité -->
+                            <!-- humidite -->
                             <div class="meteo-tile flex min-h-44 flex-col gap-4 rounded-3xl bg-[#3d3b3b] p-5 text-white">
                                 <div>
                                     <h4 class="mb-2 font-title text-sm font-black uppercase tracking-wide text-blue">Humidité</h4>
@@ -177,7 +177,7 @@
                                 </div>
                             </div>
 
-                            <!-- Tuile Marée -->
+                            <!-- maree -->
                             <?php if ($meteo['maree']) : ?>
                                 <div class="meteo-tile relative flex min-h-44 min-w-0 flex-col gap-4 overflow-hidden rounded-3xl bg-blue p-5 text-white">
                                     <div class="relative">
@@ -208,7 +208,7 @@
                                 </div>
                             <?php endif; ?>
 
-                            <!-- Tuile Soleil + lien Environnement Canada -->
+                            <!-- soleil + lien env canada -->
                             <div class="flex flex-col gap-4">
                                 <div class="meteo-tile flex flex-col gap-2 rounded-3xl bg-yellow p-5">
                                     <div class="flex items-start justify-between gap-2">
@@ -297,9 +297,9 @@
             <?php endif; ?>
         </div>
 
-        <!-- Sous-section : État des routes -->
+        <!-- etat des routes -->
         <div id="etat-routes" class="vecteurs-routes relative isolate mb-20 grid grid-cols-1 items-stretch gap-10 px-4 pt-8 pb-12 lg:box-content lg:h-[600px] lg:grid-cols-2 lg:gap-16 lg:pt-16">
-            <!-- Étoiles flottantes dans la marge (PC uniquement) -->
+            <!-- etoiles dans la marge (pc) -->
             <div class="vecteurs-routes__calque pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/Star2.png'); ?>" alt=""
                     class="vecteur-route soutenir-attraper donation-float vecteur-route--marge absolute top-[-4%]" style="--pos: 1%; --taille: 5rem;">
@@ -318,7 +318,7 @@
                 <div class="vecteur-route vecteur-route--orange-pale soutenir-attraper donation-float vecteur-route--libre absolute top-[-3rem]" style="--pos: 43%; --taille: 2.75rem;"></div>
             </div>
 
-            <!-- Carte d'avertissement routier -->
+            <!-- avertissement routes -->
             <div class="relative z-10 min-w-0 overflow-hidden rounded-4xl bg-white p-6 lg:p-8">
                 <?php if ($meteo_date) : ?>
                     <h2 class="titre-section-accueil relative z-10 mt-3 mb-3 w-auto text-4xl uppercase text-orange-light sm:text-5xl lg:w-70">État des routes</h2>
@@ -347,7 +347,7 @@
                 <?php endif; ?>
             </div>
 
-            <!-- Carte Google Maps + bouton Québec 511 -->
+            <!-- google maps + btn quebec 511 -->
             <div class="relative z-10 h-[360px] sm:h-[420px] lg:h-full">
                 <div class="carte-routes h-full">
                     <div class="carte-routes__inner">
@@ -365,14 +365,14 @@
         </div>
     </section>
 
-    <!-- Boule disco entre Météo et Prochaines émissions (tablette & PC) -->
+    <!-- boule disco (tablette/pc) -->
     <div class="relative z-20 hidden h-0 md:block">
         <div class="disco-swing pointer-events-none absolute top-0 left-24 h-72 w-48 -translate-y-[38%] lg:left-50 lg:h-85 lg:w-55">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/disco-ball2.png'); ?>" alt="" aria-hidden="true" class="h-full w-full -scale-x-100 object-cover object-bottom">
         </div>
     </div>
 
-    <!-- Section 2 : Prochaines émissions -->
+    <!-- prochaines emissions -->
     <section id="home-upcoming" class="clip-waves2 relative z-10 -mt-(--wave-h) bg-[#fff] bg-cover bg-center pb-28 md:h-[916px] md:pb-0"
         style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex items-center justify-end gap-2">
@@ -478,17 +478,17 @@
         </div>
     </section>
 
-    <!-- Vague Prochaines émissions -> Dernières nouvelles -->
+    <!-- vague -->
     <svg class="hero-wave full-bleed relative z-10 -mt-16 -mb-px block h-16 w-full text-violet md:-mt-24 md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <!-- Section 3 : Dernières nouvelles -->
+    <!-- dernieres nouvelles -->
     <section id="home-news" class="relative z-10 overflow-x-clip bg-violet bg-cover bg-center pb-16 md:pb-24">
         <div class="grid grid-cols-1 items-start gap-10 px-4 py-12 lg:grid-cols-[28rem_1fr] lg:gap-16">
-            <!-- Colonne gauche : Titre + intro + bouton -->
+            <!-- gauche : titre + btn -->
             <div class="mt-3 -rotate-2 lg:-rotate-3">
                 <div class="mb-6 flex items-end gap-3 md:mb-12">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/megaphone-orange.png'); ?>" alt="" aria-hidden="true"
@@ -508,7 +508,7 @@
                 </div>
             </div>
 
-            <!-- Colonne droite : 3 dernières nouvelles -->
+            <!-- droite : les 3 dernieres -->
             <div class="w-full min-w-0 max-w-[800px] justify-self-end self-start">
                 <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-3">
                     <?php
@@ -547,7 +547,7 @@
         </div>
     </section>
 
-    <!-- Section 4 : Concours et Radio Bingo -->
+    <!-- concours + bingo -->
     <section id="home-contests" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-beige pb-12!">
         <?php
         $maintenant       = current_time('timestamp');
@@ -569,14 +569,14 @@
             ?: get_pages(['meta_key' => '_wp_page_template', 'meta_value' => 'template-concours.php']);
         $url_concours = !empty($pages_concours) ? get_permalink($pages_concours[0]->ID) : home_url('/');
         ?>
-        <!-- Fond plage (PC à gauche / Mobile plein écran) -->
+        <!-- fond plage -->
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-1/3 object-cover lg:block">
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage mobile.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top lg:hidden">
 
         <div class="relative grid grid-cols-1 items-center gap-10 px-4 py-12 lg:grid-cols-[1fr_34rem] lg:gap-16">
-            <!-- Cartes des concours (gauche sur PC, bas sur mobile) -->
+            <!-- cards concours -->
             <div class="order-2 flex w-full max-w-[800px] min-w-0 flex-col gap-5 justify-self-start lg:order-none lg:w-[80%] lg:gap-6">
                 <?php if ($concours_accueil) : ?>
                     <?php foreach ($concours_accueil as $concours) : ?>
@@ -602,9 +602,9 @@
                 <?php endif; ?>
             </div>
 
-            <!-- Titre, mascotte et bouton (droite sur PC, haut sur mobile) -->
+            <!-- titre + mascotte + btn -->
             <div class="relative order-1 flex flex-col items-start text-left text-black lg:order-none lg:items-end lg:text-right">
-                <!-- Radio et points (PC) -->
+                <!-- radio + points -->
                 <div class="relative hidden h-[200px] w-[220px] lg:mr-24 lg:block lg:h-[300px] lg:w-[340px]">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true"
                         class="meteo-sun-spin absolute inset-0 h-full w-full translate-x-30 translate-15 scale-135 object-contain">
@@ -612,7 +612,7 @@
                         class="deco-saut deco-saut--transform absolute top-[35%] left-1/2 w-[100px] -translate-x-1/2 -translate-y-25 rotate-20 lg:w-[140px]">
                 </div>
 
-                <!-- Titre + flèches -->
+                <!-- titre + fleches -->
                 <div class="relative flex items-center gap-3 lg:-mt-36 lg:-translate-x-25">
                     <h2 class="titre-section-accueil text-left text-4xl leading-[0.95] uppercase text-black sm:text-5xl lg:whitespace-nowrap lg:text-right lg:text-6xl">
                         Concours<br>&amp; Radio Bingo
@@ -625,7 +625,7 @@
                     Tentez votre chance au Radio Bingo en direct sur nos ondes et participez aux concours offerts par nos partenaires ! De beaux prix vous attendent, et chaque participation aide à faire vivre votre radio communautaire.
                 </p>
 
-                <!-- Mascotte + bouton Voir plus -->
+                <!-- mascotte + voir plus -->
                 <div class="mt-6 flex w-full items-center justify-between gap-4 lg:mt-2 lg:pl-12">
                     <button type="button" class="programme-hero__mascot mascotte-concours-accueil !w-24 !basis-24 sm:!w-32 sm:!basis-32 lg:!w-[150px] lg:!basis-[150px]" aria-label="Faire sauter la mascotte">
                         <img class="programme-hero__mascot-image lg:translate-x-20 lg:translate-y-18"
@@ -644,7 +644,7 @@
         </div>
     </section>
 
-    <!-- Section 5 : Vie locale -->
+    <!-- vie locale -->
     <?php
     $vie_locale_slugs = static function ($raw): array {
         $slugs = [];
@@ -734,9 +734,9 @@
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/bouledisco2.png'); ?>" alt="" aria-hidden="true"
                     class="deco-saut absolute -top-78 -right-75 z-0 hidden w-130 -scale-x-100 md:block">
 
-                <!-- Colonne gauche -->
+                <!-- gauche -->
                 <div class="flex flex-col gap-8 md:gap-12">
-                    <!-- Anniversaires -->
+                    <!-- anniversaires -->
                     <div class="carte-vie-locale-reveal btn-press relative z-10 -rotate-1 rounded-3xl bg-white p-5 sm:-rotate-3 sm:p-8 md:p-12">
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/sun 1.png'); ?>" alt="" aria-hidden="true"
                             class="pointer-events-none meteo-sun-spin absolute -top-40 -right-40 z-20 hidden w-90 md:block">
@@ -771,7 +771,7 @@
                     </div>
                 </div>
 
-                <!-- Colonne droite (décalée sur tablette & PC) -->
+                <!-- droite -->
                 <div class="flex flex-col gap-8 md:gap-12 md:pt-48">
                     <?php $carte_vie_locale('annonces', 'rotate-1 sm:rotate-3'); ?>
                     <?php $carte_vie_locale('emplois', 'rotate-1 sm:rotate-2 md:translate-x-6'); ?>
@@ -780,14 +780,14 @@
         </div>
     </section>
 
-    <!-- Vague Vie locale -> Espace publicitaires -->
+    <!-- vague -->
     <svg class="hero-wave full-bleed relative z-20 -mt-5 -mb-12 block h-16 w-full rotate-180 text-yellow md:-mb-24 md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
             d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
     </svg>
 
-    <!-- Section 6 : Espace publicitaires -->
+    <!-- pubs -->
     <section id="home-publicitaires" class="relative z-10 min-h-[500px] bg-[#fff] bg-cover bg-center pt-20 pb-24 md:min-h-[600px] md:pt-36 md:pb-32"
         style="background-image: url('<?php echo esc_url(get_template_directory_uri() . '/assets/objets/overlay-texturepapier.png'); ?>');">
         <div class="flex flex-col gap-10 px-4 lg:flex-row-reverse lg:items-center lg:justify-between">
@@ -819,10 +819,10 @@
         </div>
     </section>
 
-    <!-- Section 7 : Nous soutenir -->
+    <!-- nous soutenir -->
     <section id="home-soutenir" class="clip-waves2 relative z-10 -mt-(--wave-h) overflow-hidden bg-orange pb-16!">
         <div class="relative grid grid-cols-1 items-center gap-12 px-4 pt-12 lg:grid-cols-2 lg:gap-20 lg:pt-20">
-            <!-- Texte + bouton -->
+            <!-- texte + btn -->
             <div class="relative flex flex-col items-start">
                 <div class="mb-4 -rotate-1 sm:mb-6 sm:-rotate-2">
                     <h2 class="titre-section-accueil relative mb-6 inline-block text-4xl leading-none uppercase text-white sm:text-5xl md:mb-8 md:text-6xl md:leading-14">
@@ -838,7 +838,7 @@
                 </a>
             </div>
 
-            <!-- Photo studio + antenne + Merci -->
+            <!-- photo studio + merci -->
             <div class="soutenir-accueil-reveal relative mt-8 mb-10 lg:mt-0 lg:mb-0">
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/antenne.png'); ?>" alt="" aria-hidden="true"
                     class="pointer-events-none absolute -top-14 left-4 z-20 w-24 sm:-top-20 sm:left-10 sm:w-32 md:-top-24 md:w-40">
@@ -853,7 +853,7 @@
         </div>
     </section>
 
-    <!-- Vague inférieure (orange -> pied de page) -->
+    <!-- vague du bas -->
     <svg class="hero-wave full-bleed relative z-10 -mt-px -mb-16 block h-16 w-full rotate-180 text-orange md:-mb-24 md:h-24" viewBox="0 0 1440 100"
         preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"

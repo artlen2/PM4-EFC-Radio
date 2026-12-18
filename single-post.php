@@ -1,8 +1,6 @@
 <?php
 
-/**
- * Individual news articles - regular WordPress posts.
- */
+// page d'une nouvelle
 
 get_header();
 

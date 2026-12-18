@@ -1,8 +1,6 @@
 <?php
-/**
- * Mot de passe TEMPORAIRE pour bloquer l'accès au site.
- * Pour l'enlever : supprimer ce fichier et la ligne require_once dans functions.php.
- */
+// mot de passe temporaire pour bloquer le site
+// pour l'enlever : supprime ce fichier + le require_once dans functions.php
 
 add_action('template_redirect', function () {
     $password = 'Salopelemdp';

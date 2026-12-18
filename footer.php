@@ -24,7 +24,7 @@
 
       <!-- contact -->
       <?php
-      // Infos « Nous joindre » tirées de la page À propos (champ ACF), une ligne = un paragraphe
+      // on prend le texte nous joindre de la page a propos (1 ligne = 1 paragraphe)
       $footer_contact_lines = [];
       $footer_about_pages = get_pages([
         'meta_key'    => '_wp_page_template',

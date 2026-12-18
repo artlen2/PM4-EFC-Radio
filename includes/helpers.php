@@ -1,9 +1,7 @@
 <?php
 // includes/helpers.php
 
-/**
- * Normalise un champ image ACF/SCF (ID, tableau ou URL) en ['id', 'url', 'alt'].
- */
+// champ image acf/scf (id, tableau ou url) -> ['id', 'url', 'alt']
 function efc_get_image_data($field, string $fallback_alt = '', string $size = 'large'): ?array
 {
     if (!$field) {
@@ -47,9 +45,7 @@ function efc_get_image_data($field, string $fallback_alt = '', string $size = 'l
     return null;
 }
 
-/**
- * Affiche une image ACF/SCF (utilise wp_get_attachment_image pour srcset/lazy-loading quand l'ID existe).
- */
+// affiche une image acf/scf (srcset + lazy si on a l'id)
 function efc_render_image($field, string $size = 'large', array $attrs = [], string $fallback_alt = ''): string
 {
     $img = efc_get_image_data($field, $fallback_alt, $size);
@@ -74,9 +70,7 @@ function efc_render_image($field, string $size = 'large', array $attrs = [], str
     return sprintf('<img src="%s"%s>', esc_url($img['url']), $attr_html);
 }
 
-/**
- * Récupère l'URL sécurisée d'un asset du thème (gère la casse et les accents).
- */
+// url d'un fichier du theme (gere majuscules et accents)
 function efc_theme_asset(string $relative_path): string
 {
     $relative_path = ltrim($relative_path, '/');

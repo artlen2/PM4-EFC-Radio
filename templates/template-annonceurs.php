@@ -2,7 +2,7 @@
 /* Template Name: Annonceurs */
 get_header(); ?>
 
-<!-- Vague supérieure (jaune -> orange) -->
+<!-- vague du haut -->
 <svg class="hero-wave relative z-20 -mt-px -mb-px block h-16 w-full rotate-180 bg-orange text-[#fdbe00] md:h-24" viewBox="0 0 1440 100"
     preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"
@@ -11,7 +11,7 @@ get_header(); ?>
 
 <main class="annonceurs-page w-full overflow-x-clip">
     <?php
-    // Récupère l'URL d'un champ fichier/image SCF ou WP
+    // url d'un champ fichier/image
     function annonceurs_url($champ)
     {
         if (is_array($champ)) {
@@ -27,9 +27,9 @@ get_header(); ?>
         $courriel  = get_field('courriel');
         $telephone = get_field('telephone');
     ?>
-        <!-- Section : Plan de visibilité 2026 -->
+        <!-- plan de visibilite -->
         <section id="plan-visibilite" class="relative bg-orange px-4 pt-10 pb-12 md:px-8 md:pt-16 md:pb-16">
-            <!-- Assets décoratifs (PC xl+) -->
+            <!-- deco (pc) -->
             <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/Star.png"
                 alt="" aria-hidden="true"
                 class="pointer-events-none hidden xl:block w-24 absolute top-14 left-12 -rotate-15 meteo-sun-spin z-20">
@@ -44,7 +44,7 @@ get_header(); ?>
                 class="hidden xl:block w-56 absolute bottom-2 left-8 -rotate-12 z-20 deco-saut">
 
             <div class="container relative z-10 mx-auto max-w-6xl">
-                <!-- En-tête de section -->
+                <!-- titre -->
                 <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h2 class="titre-section-accueil titre-section-accueil--meteo font-title text-4xl uppercase leading-none text-white sm:text-5xl md:text-6xl">
@@ -70,9 +70,9 @@ get_header(); ?>
                 ];
                 ?>
 
-                <!-- Tableau des paliers de visibilité -->
+                <!-- tableau des paliers -->
                 <div class="annonceurs-plan-table overflow-hidden rounded-3xl border-[3px] border-black bg-white shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out md:hover:scale-102">
-                    <!-- Vagues décoratives en haut de la carte -->
+                    <!-- vagues -->
                     <div class="relative bg-orange pt-3">
                         <svg class="block h-6 w-full text-yellow" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
                             <path fill="currentColor" d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V100 H0 Z" />
@@ -82,7 +82,7 @@ get_header(); ?>
                         </svg>
                     </div>
 
-                    <!-- Mobile (< md) : cartes empilées par palier -->
+                    <!-- mobile : une carte par palier -->
                     <div class="md:hidden">
                         <div class="bg-purple px-5 py-3.5 text-center font-title text-base font-black text-white">
                             Une radio accessible et inclusive!
@@ -110,7 +110,7 @@ get_header(); ?>
                         </div>
                     </div>
 
-                    <!-- Tablette & PC (md+) : tableau complet -->
+                    <!-- tablette/pc : le tableau -->
                     <div class="hidden overflow-x-auto md:block">
                         <table class="w-full min-w-[680px] border-collapse text-left">
                             <thead>
@@ -149,23 +149,23 @@ get_header(); ?>
             </div>
         </section>
 
-        <!-- Vague intermédiaire (orange -> beige) -->
+        <!-- vague -->
         <svg class="hero-wave relative z-20 -mt-px -mb-px block h-16 w-full rotate-180 bg-beige text-orange md:h-24" viewBox="0 0 1440 100"
             preserveAspectRatio="none" aria-hidden="true">
             <path fill="currentColor"
                 d="M0 40 Q 60 0 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 960 40 T 1080 40 T 1200 40 T 1320 40 T 1440 40 V100 H0 Z" />
         </svg>
 
-        <!-- Section : Nous joindre (équipe des ventes) -->
+        <!-- nous joindre -->
         <section class="relative overflow-hidden bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
             <div class="annonceurs-contact container relative mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
-                <!-- Colonne gauche : Titre + téléphone -->
+                <!-- gauche : titre + tel -->
                 <div class="relative flex w-full flex-col items-center text-center md:w-1/2 md:items-start md:text-left">
                     <h2 class="titre-section-accueil relative z-10 w-auto rotate-[-3deg] text-center font-title text-5xl text-violet md:text-left md:text-6xl lg:text-7xl">
                         On jase?
                     </h2>
                     <div class="relative mt-2 flex w-full items-center justify-center py-6 md:mt-2 md:w-auto md:py-0 md:pl-10 lg:pl-20">
-                        <!-- Halo de points (max-w-none pour ne pas être bridé à la largeur du téléphone sur mobile) -->
+                        <!-- halo de points (max-w-none sinon trop petit sur mobile) -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="" aria-hidden="true"
                             class="pointer-events-none absolute left-1/2 top-1/2 w-80 max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[30deg] brightness-1000 mix-blend-overlay sm:w-96 lg:w-105">
@@ -175,13 +175,13 @@ get_header(); ?>
                     </div>
                 </div>
 
-                <!-- Colonne droite : Coordonnées de l'équipe des ventes -->
+                <!-- droite : coordonnees -->
                 <div class="relative z-10 w-full max-w-md md:w-1/2 md:max-w-xl">
-                    <!-- Boule disco (tablette & PC) -->
+                    <!-- boule disco -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                         alt="" aria-hidden="true"
                         class="pointer-events-none hidden md:block md:absolute md:-top-14 md:right-6 md:z-20 md:w-36 lg:right-8 lg:w-42">
-                    <!-- Soleil décoratif (PC xl+) -->
+                    <!-- soleil -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/soleil.png"
                         alt="" aria-hidden="true"
                         class="pointer-events-none hidden xl:block meteo-sun-spin absolute -bottom-10 right-20 z-20 w-56">
@@ -215,7 +215,7 @@ get_header(); ?>
     <?php endwhile; ?>
 </main>
 
-<!-- Vague inférieure (beige -> pied de page) -->
+<!-- vague du bas -->
 <svg class="hero-wave -mt-px -mb-px block h-12 w-full rotate-180 text-beige md:h-16" viewBox="0 20 1440 80"
     preserveAspectRatio="none" aria-hidden="true">
     <path fill="currentColor"

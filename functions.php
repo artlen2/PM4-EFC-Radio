@@ -159,6 +159,15 @@ function efc_enqueue_scripts()
             filemtime($about_mascot_script),
             true
         );
+
+        $about_carousel_script = get_template_directory() . '/assets/scripts/carousel-equipe.js';
+        wp_enqueue_script(
+            'efc-about-carousel',
+            get_template_directory_uri() . '/assets/scripts/carousel-equipe.js',
+            [],
+            filemtime($about_carousel_script),
+            true
+        );
     }
 
     if (is_page_template('templates/template-identite.php')) {
@@ -278,7 +287,7 @@ function efc_enqueue_scripts()
     );
     wp_localize_script('efc-lecteur-radio', 'efcLecteur', [
         'flux'        => get_theme_mod('efc_lecteur_flux') ?: EFC_FLUX_DEFAUT,
-        // on passe par notre route REST (le navigateur bloque souvent l'API de la radio : CORS)
+        // passe par notre route rest sinon cors bloque
         'meta'        => efc_lecteur_meta_url() ? rest_url('efc/v1/en-ondes') : '',
         'photoDefaut' => get_template_directory_uri() . '/assets/objets/kim_et_madame2.webp',
     ]);
@@ -358,7 +367,7 @@ function efc_enqueue_scripts()
 }
 add_action("wp_enqueue_scripts", "efc_enqueue_scripts");
 
-// lecteur radio : flux et métadonnées par défaut (Boxradio.nl, pop, sur AzuraCast : titre, artiste, pochette et progression)
+// lecteur radio : flux par defaut (boxradio sur azuracast)
 define('EFC_FLUX_DEFAUT', 'https://a1.asurahosting.com/listen/boxradio.nl/radio.mp3');
 define('EFC_META_DEFAUT', 'https://a1.asurahosting.com/api/nowplaying/boxradio.nl');
 
@@ -367,7 +376,7 @@ function efc_lecteur_meta_url()
     return get_theme_mod('efc_lecteur_meta') ?: EFC_META_DEFAUT;
 }
 
-// route REST qui va chercher les métadonnées côté serveur (cache de 10 s)
+// route rest pour les infos de la chanson (cache 10s)
 // doc : https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/
 add_action('rest_api_init', function () {
     register_rest_route('efc/v1', '/en-ondes', [
@@ -414,9 +423,7 @@ function efc_lecteur_customizer($wp_customize)
 }
 add_action('customize_register', 'efc_lecteur_customizer');
 
-/*
- * Actualités : pagination et filtres de la requête principale.
- */
+// actualites : pagination + filtres
 add_action('pre_get_posts', function ($query) {
     if (
         is_admin() ||
@@ -529,7 +536,7 @@ function efc_handle_project_submission()
 add_action('admin_post_efc_submit_project', 'efc_handle_project_submission');
 add_action('admin_post_nopriv_efc_submit_project', 'efc_handle_project_submission');
 
-// Expose les champs SCF dans la REST API
+// champs scf dans l'api rest
 add_filter('acf/rest/format_value_for_rest', '__return_true');
 
 function efc_setup_scripts()
@@ -567,10 +574,7 @@ function efc_setup_scripts()
     register_nav_menu("main-menu", __("Menu principal"));
 }
 
-/**
- * Convertit une heure en minutes depuis minuit
- * Retourne null si l'heure est vide
- */
+// heure -> minutes depuis minuit (null si vide)
 function efc_heure_en_minutes($heure)
 {
     if (!is_string($heure) || trim($heure) === '') {

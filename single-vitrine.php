@@ -1,7 +1,5 @@
 <?php
-/*
- * Single — Vitrine locale
- */
+// page vitrine locale
 get_header();
 
 $get_acf = static function (string $key, $post_id = false, $default = '') {
@@ -20,7 +18,7 @@ $vitrine_categories = [
     'annonces'      => ['label' => 'Annonces',      'class' => 'bg-violet text-white'],
 ];
 
-// Trouve automatiquement la page Communauté (avec ou sans sous-dossier templates/)
+// trouve la page communaute
 $communaute_pages = get_pages([
     'meta_key'    => '_wp_page_template',
     'meta_value'  => 'templates/template-concours.php',
@@ -36,9 +34,9 @@ $url_vitrine = !empty($communaute_pages) ? get_permalink($communaute_pages[0]->I
 $back_url    = wp_get_referer() ?: $url_vitrine;
 ?>
 
-<!-- Fond quadrillé beige/orange -->
+<!-- fond quadrille -->
 <div class="bg-beige bg-[linear-gradient(to_right,rgba(255,134,0,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,134,0,0.16)_1px,transparent_1px)] bg-[size:2.75rem_2.75rem]">
-    <!-- Vague supérieure jaune -->
+    <!-- vague du haut -->
     <svg class="hero-wave relative z-10 -mt-px -mb-px block h-16 w-full rotate-180 bg-transparent text-yellow md:h-24"
         viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor"
@@ -46,7 +44,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
     </svg>
 
     <main class="vitrine-single-scene relative isolate overflow-x-clip bg-transparent pb-20 font-sans text-black md:pb-28">
-        <!-- Étoiles attrapables (tablette & PC) -->
+        <!-- etoiles qu'on peut attraper (tablette/pc) -->
         <div class="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block" aria-hidden="true">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/Star2.png')); ?>" alt=""
                 class="soutenir-attraper soutenir-draggable donation-float pointer-events-auto absolute top-24 left-[1%] z-0 w-12 sm:w-16">
@@ -63,7 +61,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
         <?php while (have_posts()) : the_post();
             $post_id = get_the_ID();
 
-            // Catégories
+            // categories
             $raw_cats  = $get_acf('vitrine_categorie', $post_id, []);
             $cat_items = is_array($raw_cats) ? $raw_cats : [$raw_cats];
             $badges    = [];
@@ -78,7 +76,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
                 }
             }
 
-            // Image
+            // image
             $v_img     = $get_acf('vitrine_image', $post_id);
             $v_img_url = is_array($v_img) ? ($v_img['url'] ?? '') : $v_img;
             if (!$v_img_url && has_post_thumbnail($post_id)) {
@@ -96,7 +94,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
             $v_newsletter_description = $get_acf('vitrine_newsletter_description', $post_id, 'Recevez les nouvelles de la communauté, les rendez-vous à venir et les histoires de chez nous.');
             $mailpoet_form_id         = absint(get_option('efc_mailpoet_form_id', 0));
         ?>
-            <!-- Fiche Vitrine locale -->
+            <!-- fiche vitrine -->
             <article class="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:py-8">
                 <a href="<?php echo esc_url($back_url); ?>"
                     class="vitrine-reveal vitrine-back-link btn-press mb-6 inline-flex items-center gap-2 rounded-full bg-orange px-4 py-2 text-sm font-bold text-white hover:bg-yellow hover:text-black">
@@ -106,7 +104,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
                 <div class="overflow-hidden rounded-3xl border-[3px] border-black bg-yellow shadow-[0_8px_0_#0f0e0f]">
                     <div class="vitrine-single-layout<?php echo $v_img_url ? ' vitrine-single-layout--with-image' : ''; ?>">
                         <?php if ($v_img_url) : ?>
-                            <!-- Image (gauche sur PC, haut sur mobile) -->
+                            <!-- image -->
                             <figure class="vitrine-reveal group relative m-0 aspect-[16/10] overflow-hidden border-b-[3px] border-black bg-yellow sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[36rem] lg:self-stretch lg:border-b-0 lg:border-r-[3px]">
                                 <img src="<?php echo esc_url($v_img_url); ?>"
                                     alt="<?php echo esc_attr($v_img_alt); ?>"
@@ -118,7 +116,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
                             </figure>
                         <?php endif; ?>
 
-                        <!-- Contenu texte (droite sur PC) -->
+                        <!-- texte -->
                         <div class="flex min-h-[35vh] min-w-0 flex-col p-5 sm:p-6 lg:p-8">
                             <header class="vitrine-reveal mb-5">
                                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -189,7 +187,7 @@ $back_url    = wp_get_referer() ?: $url_vitrine;
             </article>
         <?php endwhile; ?>
 
-        <!-- Section Infolettre -->
+        <!-- infolettre -->
         <section class="vitrine-reveal relative isolate z-10 mx-4 mt-8 mb-10 overflow-hidden rounded-3xl border-[3px] border-black bg-orange px-4 py-8 text-white shadow-[0_8px_0_#0f0e0f] sm:mx-6 sm:px-8 sm:py-10 lg:mx-auto lg:max-w-5xl" aria-labelledby="vitrine-newsletter-title">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/objets/cd.png')); ?>" alt="" aria-hidden="true"
                 class="meteo-sun-spin pointer-events-auto absolute top-auto -bottom-8 -left-7 z-0 w-24 transition-[filter] duration-300 hover:brightness-125 sm:-bottom-10 sm:-left-9 sm:w-36 md:-bottom-14 md:-left-12 md:w-56">
