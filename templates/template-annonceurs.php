@@ -157,8 +157,8 @@ get_header(); ?>
         </svg>
 
         <!-- nous joindre -->
-        <section class="relative overflow-hidden bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
-            <div class="annonceurs-contact container relative mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
+        <section class="relative overflow-hidden md:overflow-x-clip md:overflow-y-visible bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
+            <div class="annonceurs-contact container relative md:z-30 mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
                 <!-- gauche : titre + tel -->
                 <div class="relative flex w-full flex-col items-center text-center md:w-1/2 md:items-start md:text-left">
                     <h2 class="titre-section-accueil relative z-10 w-auto rotate-[-3deg] text-center font-title text-5xl text-violet md:text-left md:text-6xl lg:text-7xl">
@@ -176,11 +176,11 @@ get_header(); ?>
                 </div>
 
                 <!-- droite : coordonnees -->
-                <div class="relative z-10 w-full max-w-md md:w-1/2 md:max-w-xl">
-                    <!-- boule disco -->
+                <div class="relative z-10 w-full max-w-md md:z-30 md:w-1/2 md:max-w-xl">
+                    <!-- boule disco  -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                         alt="" aria-hidden="true"
-                        class="pointer-events-none hidden md:block md:absolute md:-top-14 md:right-6 md:z-20 md:w-36 lg:right-8 lg:w-42">
+                        class="pointer-events-none hidden md:block md:absolute md:-top-32 md:right-6 md:z-20 md:w-36 lg:-top-25 lg:right-8 lg:w-42">
                     <!-- soleil -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/soleil.png"
                         alt="" aria-hidden="true"

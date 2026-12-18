@@ -228,7 +228,7 @@ $project_copy = [
 
                 <div class="mt-5 rounded-3xl border-2 border-black bg-beige p-4 text-sm font-bold text-black">
                     Seuls les membres pourront réaliser un projet d'émission.
-                    <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="inline-block whitespace-nowrap underline hover:text-orange">
+                    <a href="<?php echo esc_url($soutenir_url . '#member-title'); ?>" class="inline-block whitespace-nowrap underline transition-colors duration-200 hover:text-orange">
                         Devenir membre →
                     </a>
                 </div>

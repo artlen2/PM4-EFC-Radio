@@ -575,7 +575,7 @@
         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/plage mobile.png'); ?>" alt="" aria-hidden="true"
             class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top lg:hidden">
 
-        <div class="relative grid grid-cols-1 items-center gap-10 px-4 py-12 lg:grid-cols-[1fr_34rem] lg:gap-16">
+        <div class="relative grid grid-cols-1 items-center gap-10 px-4 py-12 lg:grid-cols-[1fr_34rem] lg:gap-24">
             <!-- cards concours -->
             <div class="order-2 flex w-full max-w-[800px] min-w-0 flex-col gap-5 justify-self-start lg:order-none lg:w-[80%] lg:gap-6">
                 <?php if ($concours_accueil) : ?>
@@ -605,7 +605,7 @@
             <!-- titre + mascotte + btn -->
             <div class="relative order-1 flex flex-col items-start text-left text-black lg:order-none lg:items-end lg:text-right">
                 <!-- radio + points -->
-                <div class="relative hidden h-[200px] w-[220px] lg:mr-24 lg:block lg:h-[300px] lg:w-[340px]">
+                <div class="relative hidden h-[200px] w-[220px] lg:mr-16 lg:block lg:h-[300px] lg:w-[340px]">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/rond-points.png'); ?>" alt="" aria-hidden="true"
                         class="meteo-sun-spin absolute inset-0 h-full w-full translate-x-30 translate-15 scale-135 object-contain">
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/radio.png'); ?>" alt="" aria-hidden="true"
@@ -613,7 +613,7 @@
                 </div>
 
                 <!-- titre + fleches -->
-                <div class="relative flex items-center gap-3 lg:-mt-36 lg:-translate-x-25">
+                <div class="relative flex items-center gap-3 lg:-mt-28 lg:-translate-x-12">
                     <h2 class="titre-section-accueil text-left text-4xl leading-[0.95] uppercase text-black sm:text-5xl lg:whitespace-nowrap lg:text-right lg:text-6xl">
                         Concours<br>&amp; Radio Bingo
                     </h2>

@@ -99,7 +99,7 @@ while (have_posts()) :
             aria-hidden="true">
         <div class="relative z-10 mx-auto w-full max-w-screen-2xl">
             <a href="<?php echo esc_url($back_url); ?>"
-                class="mb-10 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 font-bold bg-orange text-white no-underline transition-colors duration-200 btn-border hover:bg-yellow hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
+                class="mb-10 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 font-bold bg-orange text-white no-underline btn-border hover:bg-yellow hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
                 <span aria-hidden="true">&larr;</span> Retour aux programmes
             </a>
 
@@ -121,17 +121,17 @@ while (have_posts()) :
                         <figure class="relative mx-auto w-full max-w-2xl p-0">
 
 
-                            <div class="relative z-10 overflow-hidden rounded-3xl border-4 border-violet bg-white/5">
+                            <div class="group relative z-10 overflow-hidden rounded-3xl border-4 border-violet bg-white/5">
                                 <?php if ($image_id) : ?>
                                     <?php echo wp_get_attachment_image($image_id, 'large', false, [
                                         'alt' => $image_alt,
-                                        'class' => 'block h-auto w-full transform-none object-cover object-center',
+                                        'class' => 'block h-auto w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105',
                                         'loading' => 'eager',
                                     ]); ?>
                                 <?php else : ?>
                                     <img src="<?php echo esc_url($image_url); ?>"
                                         alt="<?php echo esc_attr($image_alt); ?>"
-                                        class="block h-auto w-full object-cover object-center"
+                                        class="block h-auto w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                                         loading="eager">
                                 <?php endif; ?>
                             </div>
@@ -142,7 +142,7 @@ while (have_posts()) :
                 <div class="programme-details relative mt-12">
                     <div class="grid gap-4 sm:grid-cols-2">
                         <?php if ($date || $time_start || $time_end) : ?>
-                            <section class="btn-border rounded-3xl bg-orange p-6 text-purple sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300" aria-labelledby="programme-schedule">
+                            <section class="btn-border rounded-3xl bg-orange p-6 text-purple sm:p-8 hover:bg-yellow hover:text-black" aria-labelledby="programme-schedule">
                                 <p class="mb-3 text-sm font-extrabold uppercase tracking-[0.18em]">Le rendez-vous</p>
                                 <h2 id="programme-schedule" class="font-title text-3xl font-black uppercase sm:text-4xl">
                                     <?php echo $date ? esc_html($date) : 'Horaire'; ?>
@@ -160,7 +160,7 @@ while (have_posts()) :
 
                         <!-- partie pour les animateurs qui font l'émission -->
                         <?php if ($animateurs) : ?>
-                            <section class="rounded-3xl bg-purple p-6 sm:p-8 hover:bg-yellow hover:text-black transition-colors duration-300 btn-border" aria-labelledby="programme-hosts">
+                            <section class="rounded-3xl bg-purple p-6 sm:p-8 hover:bg-yellow hover:text-black btn-border" aria-labelledby="programme-hosts">
 
                                 <h2 id="programme-hosts" class="font-title text-3xl font-black uppercase sm:text-4xl">Animateurs</h2>
                                 <ul class="mt-4 flex flex-wrap gap-2">

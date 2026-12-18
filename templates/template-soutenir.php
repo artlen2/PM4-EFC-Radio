@@ -195,10 +195,10 @@ while (have_posts()) : the_post();
                         class="pointer-events-none relative z-[1] -mb-12 mt-4 block h-auto w-full max-w-[24rem] self-center sm:-mb-14 sm:max-w-[28rem] lg:hidden">
                 </div>
 
-                <div class="relative z-10 mx-auto w-full max-w-xl lg:ml-auto lg:mr-0">
+                <div class="relative z-10 mx-auto w-full max-w-2xl lg:ml-auto lg:mr-0">
                     <img src="<?php echo esc_url($asset . 'phone1.png'); ?>" alt="" aria-hidden="true"
                         class="soutenir-attraper soutenir-draggable absolute right-3 -top-7 z-20 w-14 -rotate-6 sm:-right-4 sm:w-20">
-                    <div class="soutenir-reveal btn-press relative rounded-3xl bg-white/95 p-5 sm:rounded-3xl sm:p-7 md:p-8">
+                    <div class="soutenir-reveal relative rounded-3xl bg-white/95 px-6 py-10 sm:px-10 sm:py-14 md:px-12 md:py-16">
                         <?php if ($donate_form_shortcode !== '') : ?>
                             <div class="mb-5">
                                 <span class="inline-flex rounded-full bg-purple px-6 py-2 text-sm font-black uppercase text-white shadow-sm sm:px-7 sm:py-2.5 sm:text-base">
