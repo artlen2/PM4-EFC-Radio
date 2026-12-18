@@ -685,7 +685,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                 <!-- titre + cards concours -->
                 <div class="order-1 lg:order-2 lg:col-span-8">
-                    <div class="lg:-translate-x-1/2">
+                    <div class="concours-content lg:-translate-x-1/2">
                         <div class="mb-2 inline-flex max-w-full items-center gap-2 sm:gap-3">
                             <svg class="pointer-events-none w-7 shrink-0 -translate-y-2 rotate-3 text-violet sm:w-12 sm:-translate-y-4" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
                                 <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
@@ -704,7 +704,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                     </div>
 
                     <?php if ($concours_count > 0) : ?>
-                        <div class="flex flex-col gap-6 lg:-mb-40">
+                        <div class="concours-card-list flex flex-col gap-6 lg:-mb-40">
                             <?php foreach ($concours_actifs as $idx => $item) :
                                 $c_post    = $item['post'];
                                 $end_dt    = $item['end_dt'];
@@ -718,7 +718,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
                                     $offset = ($idx % 2 === 0) ? 'lg:ml-12 lg:mr-0' : 'lg:ml-0 lg:mr-12';
                                 }
                             ?>
-                                <article class="communaute-reveal relative rounded-3xl bg-white p-4 sm:p-5 lg:scale-85 lg:-translate-y-40 lg:translate-x-20 <?php echo esc_attr($offset); ?>">
+                                <article class="concours-card communaute-reveal relative rounded-3xl bg-white p-4 sm:p-5 lg:scale-85 lg:-translate-y-40 lg:translate-x-20 <?php echo esc_attr($offset); ?>">
                                     <div class="flex flex-col sm:flex-row sm:items-center">
                                         <?php if (has_post_thumbnail($c_post->ID)) : ?>
                                             <div class="h-44 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-44">
@@ -765,7 +765,7 @@ $benevolat_status = isset($_GET['benevolat']) ? sanitize_key(wp_unslash($_GET['b
 
                                     <div class="mt-4 flex justify-end lg:-mb-8 lg:mr-2 lg:mt-1">
                                         <a href="<?php echo esc_url(get_permalink($c_post->ID)); ?>"
-                                            class="btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white lg:scale-135 lg:translate-x-20">
+                                            class="concours-card__link btn-press inline-flex items-center justify-center rounded-full bg-yellow px-7 py-2.5 text-sm font-bold leading-none text-black hover:bg-orange hover:text-white lg:scale-135 lg:translate-x-20">
                                             Voir plus
                                         </a>
                                     </div>

@@ -157,37 +157,37 @@ get_header(); ?>
         </svg>
 
         <!-- nous joindre -->
-        <section class="relative overflow-hidden md:overflow-x-clip md:overflow-y-visible bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
-            <div class="annonceurs-contact container relative md:z-30 mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between md:gap-8 lg:gap-16">
+        <section class="relative overflow-hidden lg:overflow-x-clip lg:overflow-y-visible bg-beige bg-[linear-gradient(to_right,rgba(255,102,0,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,102,0,0.14)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] px-4 py-10 md:px-8 md:py-16">
+            <div class="annonceurs-contact container relative lg:z-30 mx-auto flex max-w-6xl flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:gap-16">
                 <!-- gauche : titre + tel -->
-                <div class="relative flex w-full flex-col items-center text-center md:w-1/2 md:items-start md:text-left">
-                    <h2 class="titre-section-accueil relative z-10 w-auto rotate-[-3deg] text-center font-title text-5xl text-violet md:text-left md:text-6xl lg:text-7xl">
+                <div class="relative flex w-full flex-col items-center text-center lg:w-1/2 lg:items-start lg:text-left">
+                    <h2 class="titre-section-accueil relative z-10 w-auto rotate-[-3deg] text-center font-title text-5xl text-violet lg:text-left lg:text-6xl lg:text-7xl">
                         On jase?
                     </h2>
-                    <div class="relative mt-2 flex w-full items-center justify-center py-6 md:mt-2 md:w-auto md:py-0 md:pl-10 lg:pl-20">
+                    <div class="relative mt-2 flex w-full items-center justify-center py-6 lg:mt-2 lg:w-auto lg:py-0 lg:pl-10 lg:pl-20">
                         <!-- halo de points (max-w-none sinon trop petit sur mobile) -->
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/rond-points.png"
                             alt="" aria-hidden="true"
                             class="pointer-events-none absolute left-1/2 top-1/2 w-80 max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[30deg] brightness-1000 mix-blend-overlay sm:w-96 lg:w-105">
                         <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/phone2.png"
                             alt="Main qui tient un téléphone"
-                            class="donation-float relative z-10 w-44 rotate-[30deg] sm:w-48 md:w-52 lg:w-60">
+                            class="donation-float relative z-10 w-44 rotate-[30deg] sm:w-48 lg:w-52 lg:w-60">
                     </div>
                 </div>
 
                 <!-- droite : coordonnees -->
-                <div class="relative z-10 w-full max-w-md md:z-30 md:w-1/2 md:max-w-xl">
+                <div class="relative z-10 w-full max-w-md lg:z-30 lg:w-1/2 lg:max-w-xl">
                     <!-- boule disco  -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/disco-ball2.png"
                         alt="" aria-hidden="true"
-                        class="pointer-events-none hidden md:block md:absolute md:-top-32 md:right-6 md:z-20 md:w-36 lg:-top-25 lg:right-8 lg:w-42">
+                        class="pointer-events-none hidden lg:block lg:absolute lg:-top-32 lg:right-6 lg:z-20 lg:w-36 lg:-top-25 lg:right-8 lg:w-42">
                     <!-- soleil -->
                     <img src="<?php echo esc_url(get_stylesheet_directory_uri()); ?>/assets/objets/soleil.png"
                         alt="" aria-hidden="true"
                         class="pointer-events-none hidden xl:block meteo-sun-spin absolute -bottom-10 right-20 z-20 w-56">
 
-                    <div class="annonceurs-union-card w-full rounded-3xl border-[3px] border-black bg-violet p-6 shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out md:min-h-72 md:rounded-none md:border-0 md:p-12 md:pb-24 md:pr-[32%] md:shadow-none md:hover:scale-102 lg:p-14 lg:pb-24 lg:pr-[35%]">
-                        <h2 class="mb-6 font-title text-3xl text-beige sm:text-4xl md:mt-20 md:mb-8 md:text-4xl lg:text-[2.6rem]">
+                    <div class="annonceurs-union-card mx-auto box-border w-full min-w-0 rounded-3xl border-[3px] border-black bg-violet p-6 shadow-[0_8px_0_#0f0e0f] transition-transform duration-300 ease-out md:p-20 sm:p-8 lg:min-h-[30rem] lg:p-14 lg:pb-28 lg:hover:scale-102">
+                        <h2 class="mb-6 font-title text-3xl text-beige sm:text-4xl md:text-[2rem] lg:relative lg:z-30 lg:mt-10 lg:mb-8 lg:pr-36 lg:text-4xl lg:text-[2.6rem]">
                             Équipe des ventes :
                         </h2>
                         <ul class="flex flex-col items-start gap-4 md:gap-6">
