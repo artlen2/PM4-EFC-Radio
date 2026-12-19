@@ -719,13 +719,13 @@
             class="pointer-events-none absolute inset-x-0 top-35 z-0 hidden w-350 max-w-none translate-x-100 opacity-85 lg:block">
 
         <div class="relative px-4 py-12">
-            <h2 class="titre-section-accueil mb-10 -rotate-2 text-3xl leading-tight uppercase text-white sm:mb-12 sm:-rotate-3 sm:text-6xl sm:leading-14">
-                <span class="inline-flex items-center gap-2 whitespace-nowrap sm:gap-3">
-                    <svg class="w-8 shrink-0 -translate-y-3 text-violet sm:w-16 sm:-translate-y-5" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+            <h2 class="titre-section-accueil mb-10 -rotate-2 text-[10.5vw] leading-tight uppercase text-white max-sm:-mx-2 max-sm:text-center sm:mb-12 sm:-rotate-3 sm:text-6xl sm:leading-14">
+                <span class="inline-flex items-center gap-[1.5vw] whitespace-nowrap sm:gap-3">
+                    <svg class="w-[11vw] shrink-0 -translate-y-3 text-violet sm:w-16 sm:-translate-y-5" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
                         <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
                     </svg>
                     <span><?php echo esc_html(get_field('accueil_vie_locale_titre')); ?></span>
-                    <svg class="w-8 shrink-0 -translate-y-3 -scale-x-100 text-violet sm:w-16 sm:-translate-y-5" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
+                    <svg class="w-[11vw] shrink-0 -translate-y-3 -scale-x-100 text-violet sm:w-16 sm:-translate-y-5" viewBox="-5 -5 60 96" fill="none" aria-hidden="true">
                         <path d="M25 3L44 19M4 40L30 47M1 78L25 74" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
                     </svg>
                 </span>

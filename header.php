@@ -204,7 +204,7 @@
         </script>
 
         <!-- hero -->
-        <section class="relative overflow-hidden pt-16 <?php echo is_front_page() ? 'pb-8' : 'pb-12'; ?> <?php echo is_front_page() ? 'md:h-[min(58vw,100svh)] xl:h-svh' : ((is_singular() && !is_page()) ? 'md:h-[min(60vw,100svh)] xl:h-svh' : 'md:h-[min(82vw,100svh)] lg:h-svh'); ?> md:p-0">
+        <section class="relative overflow-hidden pt-16 <?php echo is_front_page() ? 'pb-8' : 'pb-12'; ?> <?php echo is_front_page() ? 'md:h-[min(58vw,100svh)] xl:h-svh' : 'md:h-[min(60vw,100svh)] xl:h-svh'; ?> md:p-0">
             <!-- bg -->
             <img class="absolute inset-0 size-full object-cover" src="<?php echo esc_url(get_template_directory_uri() . '/assets/objets/background.png'); ?>" alt="">
 
@@ -221,8 +221,8 @@
             <?php if (!is_front_page()) : ?>
                 <?php $is_single_entry = is_singular() && !is_page(); ?>
                 <!-- titre autres pages -->
-                <div class="relative z-10 -mt-3 px-6 md:absolute md:inset-x-0 <?php echo $is_single_entry ? 'md:top-[calc(10%+min(77vw,130svh)*0.5)] lg:top-[calc(10%+min(77vw,130svh)*0.54)] xl:top-auto xl:bottom-[14%]' : 'md:bottom-[calc(14%+20px)] lg:bottom-[calc(18%+20px)]'; ?> md:mt-0 md:pl-[20%] md:pr-8">
-                    <p class="inter max-w-[min(90vw,48rem)] break-words -rotate-3 font-extrabold leading-tight text-violet <?php echo $is_single_entry ? 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl md:text-6xl'; ?>">
+                <div class="relative z-10 mx-auto -mt-3 w-[88vw] max-w-[420px] pl-[5%] md:absolute md:inset-x-0 md:top-[calc(10%+min(77vw,130svh)*0.5)] md:mt-0 md:w-auto md:max-w-none md:pl-[20%] md:pr-8 lg:top-[calc(10%+min(77vw,130svh)*0.54)] xl:top-auto xl:bottom-[14%]">
+                    <p class="inter max-w-[min(90vw,48rem)] break-words -rotate-3 text-left text-2xl font-extrabold leading-tight text-violet sm:text-3xl md:text-4xl lg:text-5xl">
                         <?php
                         if ($is_single_entry) {
                             echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_title()), 3, '…'));
