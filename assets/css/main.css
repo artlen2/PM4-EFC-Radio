@@ -1416,8 +1416,11 @@ main.programme-single {
   pointer-events: none;
 }
 
-.programme-hero__glows {
+/* blobs : restent dans la section noire (pas de debordement sur le header / section suivante) */
+.programme-hero > .programme-hero__glows {
+  position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
 }
 
@@ -1438,7 +1441,7 @@ main.programme-single {
 }
 
 .programme-hero__glow--violet {
-  top: -4rem;
+  top: 3rem;
   left: 28%;
   background: radial-gradient(
     ellipse,
@@ -1448,7 +1451,7 @@ main.programme-single {
 }
 
 .programme-hero__glow--orange {
-  top: 0;
+  top: 5rem;
   left: -12%;
   background: radial-gradient(
     ellipse,
@@ -1459,7 +1462,7 @@ main.programme-single {
 }
 
 .programme-hero__glow--yellow {
-  top: 1rem;
+  top: 6rem;
   right: -15%;
   background: radial-gradient(ellipse, rgba(253, 190, 0, 0.3), transparent 70%);
   animation-delay: -10s;
